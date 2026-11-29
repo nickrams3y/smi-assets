@@ -69,6 +69,19 @@ var SMI_DOM_RUNNER=(function(){
   const weights = [8, 7, 6, 5, 4, 3, 2, 10, 0, 9, 8, 7, 6, 5, 4, 3, 2];
   const letters = 'ABCDEFGHJKLMNPRSTUVWXYZ';
   const values =  '12345678123457923456789';
+  const completeKits = '.ec-store__product-page--438297220, .ec-store__product-page--438667764';
+  const modelField = 'select[aria-label="Vehicle Model"]';
+  // Only listed passenger cars and model families known to stay at or below 10,000 lb GVWR.
+  // A Super Duty or Transit model name alone does not establish its weight class.
+  const fiveDigitModels = new Set([
+    'Ford C-Max', 'Ford C-Max Energi', 'Ford C-Max Hybrid', 'Ford Edge', 'Ford Escape',
+    'Ford Expedition', 'Ford Explorer', 'Ford F-150', 'Ford F-150 Raptor', 'Ford Flex',
+    'Ford Fiesta', 'Ford Fiesta ST', 'Ford Focus', 'Ford Focus ST', 'Ford Focus Electric',
+    'Ford Fusion', 'Ford Fusion Energi', 'Ford Fusion Hybrid', 'Ford Mustang', 'Ford Mustang Shelby GT',
+    'Ford Police Interceptor Sedan', 'Ford Police Interceptor Utility', 'Ford Ranger', 'Ford Taurus',
+    'Lincoln MKC', 'Lincoln MKS', 'Lincoln MKT', 'Lincoln MKX', 'Lincoln MKZ', 'Lincoln MKZ Hybrid',
+    'Lincoln Navigator',
+  ]);
   let nextNotice = 0;
 
   function issue(field) {
@@ -82,6 +95,15 @@ var SMI_DOM_RUNNER=(function(){
       return 'Use letters and numbers only. VINs never contain I, O, or Q.';
     }
     if (vin.length !== 17) return 'Your VIN must contain exactly 17 characters.';
+    const kit = field.closest(completeKits);
+    if (kit) {
+      if (/^(.)\1{16}$/.test(vin)) return 'Please enter the VIN from your vehicle. A repeated character is a placeholder.';
+      if (/[0UZ]/.test(vin[9])) return 'Check the 10th character of your VIN. The model-year code cannot be 0, U, or Z.';
+      const model = field.closest('.details-product-options').querySelector(modelField)?.value.split(' (')[0].trim();
+      if (fiveDigitModels.has(model) && !/\d{5}$/.test(vin)) {
+        return 'The last five characters of the VIN for this vehicle must be numbers.';
+      }
+    }
     // The last four positions are numeric across vehicle classes, including heavy trucks.
     if (!/\d{4}$/.test(vin)) return 'The last four characters of your VIN must be numbers.';
     let sum = 0;
@@ -134,7 +156,8 @@ var SMI_DOM_RUNNER=(function(){
       field.value = clean;
       field.setSelectionRange(start, end);
     }
-    if (field.value.length >= 17 || field.closest('.details-product-option').querySelector('.sm-vin-notice')) {
+    if (field.value.length >= 17 || (event.inputType?.startsWith('delete') && field.closest(completeKits)) ||
+        field.closest('.details-product-option').querySelector('.sm-vin-notice')) {
       notice(field, issue(field));
     }
   }
@@ -157,6 +180,11 @@ var SMI_DOM_RUNNER=(function(){
 
   document.addEventListener('input', edited, true);
   document.addEventListener('change', edited, true);
+  document.addEventListener('change', event => {
+    if (!event.target.matches?.(modelField) || !event.target.closest(completeKits)) return;
+    const field = event.target.closest('.details-product-options')?.querySelector(fields);
+    if (field && field.value.length >= 17) notice(field, issue(field));
+  }, true);
   document.addEventListener('compositionend', edited, true);
   document.addEventListener('keyup', event => {
     const field = event.target;

@@ -45,11 +45,26 @@ for (const kit of ['with', 'without']) {
     const vin = box.getByRole('textbox', { name: 'VIN', exact: true });
     const notice = box.locator('.sm-vin-notice:visible');
     const add = page.getByRole('button', { name: 'Add to Bag', exact: true });
-    await box.getByRole('combobox', { name: 'Vehicle Model', exact: true }).selectOption(kit === 'with' ? 'Ford F-150 (2015-2020) Standard Display' : 'Ford F-150 (2015+) Standard Display');
+    const model = box.getByRole('combobox', { name: 'Vehicle Model', exact: true });
+    const f150 = kit === 'with' ? 'Ford F-150 (2015-2020) Standard Display' : 'Ford F-150 (2015+) Standard Display';
+    const f350 = kit === 'with' ? 'Ford F-350 (2013-2021) Recessed Display' : 'Ford F-350 (2013+) Recessed Display';
+    const fourDigits = '1FTEX1CB7KKEA0001'; // Checksum-correct, letter in position 13.
+    await vin.fill(fourDigits);
+    assert.equal(await notice.count(), 0, 'Unknown class uses four digits');
+    await model.selectOption(f150);
+    assert.match(await notice.innerText(), /last five/);
+    await model.selectOption(f350);
+    assert.equal(await notice.count(), 0, 'Changing to a mixed weight class clears the five-digit warning');
+    await vin.fill(fourDigits.slice(0, -1) + 'A');
+    assert.match(await notice.innerText(), /last four/);
+    await model.selectOption(f150);
     await box.getByRole('combobox', { name: 'Model Year', exact: true }).selectOption('2019');
     for (const [value, warning] of [
       ['', /enter your 17/i], ['1FT', /17 characters/], [valid + '0', /17 characters/],
       ...['I', 'O', 'Q', '-'].map(ch => [ch + valid.slice(1), /letters and numbers/]),
+      ...['0', '1', 'X'].map(ch => [ch.repeat(17), /placeholder/]),
+      ...['1FTEX1CB50KE00001', '1FTEX1CB8UKE00001', '1FTEX1CB9ZKE00001'].map(v => [v, /10th character/]),
+      [fourDigits, /last five/],
       ['1FTEX1CB0KKE00014', /check digit/],
     ]) {
       await vin.fill(value);
@@ -68,6 +83,10 @@ for (const kit of ['with', 'without']) {
 
     await vin.fill('');
     await vin.pressSequentially(editVin);
+    await vin.press('Backspace');
+    assert.match(await notice.innerText(), /17 characters/, 'Show the short VIN warning before blur');
+    await vin.press('1');
+    assert.equal(await notice.count(), 0);
     await vin.press('Tab');
     await vin.focus();
     async function replaceLast(key) {
@@ -75,7 +94,7 @@ for (const kit of ['with', 'without']) {
       await vin.press(key);
       assert.equal(await vin.inputValue(), editVin.slice(0, -1) + key);
     }
-    for (const [key, reason] of [['5', /check digit/], ['A', /last four.*numbers/i]]) {
+    for (const [key, reason] of [['5', /check digit/], ['A', /last five.*numbers/i]]) {
       await replaceLast(key);
       assert.match(await notice.innerText(), reason);
       await add.click();
