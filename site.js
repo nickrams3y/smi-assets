@@ -60,6 +60,112 @@ var SMI_DOM_RUNNER=(function(){
   mobile.addEventListener('change', syncFooter);
 })();
 
+/* Validate VIN text options before Ecwid handles a product-page purchase. */
+(function () {
+  const option = '.details-product-options .details-product-option';
+  const fields = ['VIN', 'VIN:', 'New VIN'].map(label =>
+    option + ' input[type="text"][aria-label="' + label + '" i]').join(',');
+  const addButton = '.details-product-purchase__add-to-bag, .details-product-purchase__add-more';
+  const weights = [8, 7, 6, 5, 4, 3, 2, 10, 0, 9, 8, 7, 6, 5, 4, 3, 2];
+  const letters = 'ABCDEFGHJKLMNPRSTUVWXYZ';
+  const values =  '12345678123457923456789';
+  let nextNotice = 0;
+
+  function issue(field) {
+    const vin = field.value.trim().replace(/[a-z]/g, ch => ch.toUpperCase());
+    if (!vin) {
+      const required = field.required || field.getAttribute('aria-required') === 'true' ||
+        field.closest('.details-product-option').querySelector('.marker-required');
+      return required ? 'Enter your 17-character VIN.' : '';
+    }
+    if (!/^[A-HJ-NPR-Z0-9]+$/.test(vin)) {
+      return 'Use letters and numbers only. VINs never contain I, O, or Q.';
+    }
+    if (vin.length !== 17) return 'Your VIN must contain exactly 17 characters.';
+    let sum = 0;
+    for (let i = 0; i < vin.length; i++) {
+      const letter = letters.indexOf(vin[i]);
+      const value = letter < 0 ? Number(vin[i]) : Number(values[letter]);
+      sum += value * weights[i];
+    }
+    const remainder = sum % 11;
+    return vin[8] === (remainder === 10 ? 'X' : String(remainder)) ? '' :
+      'This VIN didn’t pass the check digit test. Please double-check all 17 characters against your vehicle.';
+  }
+
+  function notice(field, message) {
+    const row = field.closest('.details-product-option');
+    let note = row.querySelector('.sm-vin-notice');
+    if (!note && !message) return;
+    if (!note) {
+      note = document.createElement('p');
+      note.id = 'sm-vin-notice-' + (++nextNotice);
+      note.className = 'sm-vin-notice';
+      note.setAttribute('role', 'status');
+      note.style.cssText = 'margin:6px 0 0;font-size:14px;line-height:1.4;color:#9d3020;';
+      row.append(note);
+      const ids = (field.getAttribute('aria-describedby') || '').split(/\s+/).filter(Boolean);
+      field.setAttribute('aria-describedby', [...ids, note.id].join(' '));
+    }
+    note.hidden = !message;
+    if (note.textContent !== message) note.textContent = message;
+    if (message) field.setAttribute('aria-invalid', 'true');
+    else field.removeAttribute('aria-invalid');
+  }
+
+  function edited(event) {
+    const field = event.target;
+    if (!field.matches?.(fields) || event.isComposing) return;
+    // Keep the native option (and therefore the cart) in sync on typing or paste.
+    const clean = field.value.trim().replace(/[a-z]/g, ch => ch.toUpperCase());
+    if (clean !== field.value) {
+      const offset = field.value.length - field.value.trimStart().length;
+      const start = Math.max(0, field.selectionStart - offset);
+      const end = Math.max(0, field.selectionEnd - offset);
+      field.value = clean;
+      field.setSelectionRange(start, end);
+    }
+    if (field.value.length >= 17 || field.getAttribute('aria-invalid') === 'true') {
+      notice(field, issue(field));
+    }
+  }
+
+  function guard(event) {
+    const product = event.target.closest?.('.product-details');
+    if (!product) return;
+    for (const field of product.querySelectorAll(fields)) {
+      if (field.disabled || !field.getClientRects().length) continue;
+      const message = issue(field);
+      if (!message) continue;
+      event.preventDefault();
+      event.stopImmediatePropagation();
+      notice(field, message);
+      field.focus();
+      field.scrollIntoView({ block: 'center' });
+      return;
+    }
+  }
+
+  document.addEventListener('input', edited, true);
+  document.addEventListener('change', edited, true);
+  document.addEventListener('focusout', event => {
+    if (event.target.matches?.(fields)) notice(event.target, issue(event.target));
+  }, true);
+  function onPurchase(event) {
+    if (event.button === 0 && event.target.closest?.(addButton)) guard(event);
+  }
+  // Validate before blur can move the button under the pointer, and also handle
+  // keyboard or assistive-technology clicks that have no preceding mousedown.
+  document.addEventListener('mousedown', onPurchase, true);
+  document.addEventListener('click', onPurchase, true);
+  document.addEventListener('keydown', event => {
+    if (event.key === 'Enter' && !event.isComposing && event.target.matches?.(option + ' input[type="text"]')) guard(event);
+  }, true);
+  document.addEventListener('submit', event => {
+    if (event.target.querySelector(addButton) || event.submitter?.closest(addButton)) guard(event);
+  }, true);
+})();
+
 /* Match the display to the fitment printed in the kit's Vehicle Model menu. */
 (function () {
   const modelSelector = 'select[aria-label="Vehicle Model"]';
