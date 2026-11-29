@@ -3,15 +3,26 @@
 const assert = require('node:assert/strict');
 const path = require('node:path');
 const { before, after, test } = require('node:test');
-const { chromium, webkit } = require('playwright');
+const { chromium, webkit, errors } = require('playwright');
 
 const store = 'https://simplymichigan.co/products/';
 const valid = '1FTEX1CBXKKE00014'; // Synthetic example with an X check digit.
+const editVin = '1FTEX1CB1KKE00001'; // Synthetic VIN ending in 1, which has the same numeric value as A in the checksum.
 let browser;
 before(async () => {
   browser = process.env.BROWSER === 'webkit' ? await webkit.launch() : await chromium.launch({ channel: 'chrome' });
 });
 after(async () => { await browser?.close(); });
+
+async function visit(page, url) {
+  const options = { waitUntil: 'commit' };
+  try {
+    await page.goto(url, options);
+  } catch (error) {
+    if (!(error instanceof errors.TimeoutError)) throw error;
+    await page.goto(url, options);
+  }
+}
 
 async function openProduct(t, slug, width = 1280) {
   const page = await browser.newPage({ viewport: { width, height: 800 } });
@@ -22,7 +33,7 @@ async function openProduct(t, slug, width = 1280) {
       headers: { 'access-control-allow-origin': '*' },
     }));
   }
-  await page.goto(store + slug, { waitUntil: 'commit' });
+  await visit(page, store + slug);
   return page;
 }
 
@@ -54,13 +65,51 @@ for (const kit of ['with', 'without']) {
     await vin.fill('  ' + valid.toLowerCase() + '  ');
     assert.equal(await vin.inputValue(), valid);
     assert.equal(await notice.count(), 0);
+
+    await vin.fill('');
+    await vin.pressSequentially(editVin);
+    await vin.press('Tab');
+    await vin.focus();
+    async function replaceLast(key) {
+      await vin.evaluate(el => el.setSelectionRange(16, 17));
+      await vin.press(key);
+      assert.equal(await vin.inputValue(), editVin.slice(0, -1) + key);
+    }
+    for (const [key, reason] of [['5', /check digit/], ['A', /last four.*numbers/i]]) {
+      await replaceLast(key);
+      assert.match(await notice.innerText(), reason);
+      await add.click();
+      assert.equal(await page.evaluate(() => new Promise(resolve => Ecwid.Cart.get(c => resolve(c.productsQuantity)))), 0);
+      await replaceLast('1');
+      assert.equal(await notice.count(), 0, 'Correcting one character must clear the warning immediately');
+      assert.equal(await vin.getAttribute('aria-invalid'), null);
+    }
+    // A browser can commit a composed edit without a further non-composing input.
+    await replaceLast('5');
+    await vin.evaluate((el, value) => {
+      el.value = value;
+      el.dispatchEvent(new InputEvent('input', { bubbles: true, isComposing: true }));
+      el.dispatchEvent(new CompositionEvent('compositionend', { bubbles: true }));
+    }, editVin);
+    assert.equal(await notice.count(), 0);
+    // Ecwid can restore a field's value as part of a redraw without an input event.
+    await replaceLast('5');
+    await vin.evaluate((el, value) => {
+      el.value = value;
+      el.after(document.createTextNode(''));
+    }, editVin);
+    await notice.waitFor({ state: 'hidden' });
+    assert.equal(await vin.getAttribute('aria-invalid'), null);
+    // Finish via a real keyboard edit so the cart observes the corrected value.
+    await replaceLast('5');
+    await replaceLast('1');
     await add.click();
     await page.getByRole('button', { name: 'Add More', exact: true }).waitFor();
-    await page.goto(store + 'cart', { waitUntil: 'commit' });
+    await visit(page, store + 'cart');
     const item = page.locator('.ec-cart-item:not(.ec-cart-item--summary)');
     await item.first().waitFor();
     assert.equal(await item.count(), 1);
-    assert.ok((await item.locator('.ec-cart-item__option').filter({ hasText: /^VIN\s*:/i }).innerText()).includes(valid));
+    assert.ok((await item.locator('.ec-cart-item__option').filter({ hasText: /^VIN\s*:/i }).innerText()).includes(editVin));
   });
 }
 

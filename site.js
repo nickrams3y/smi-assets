@@ -82,6 +82,8 @@ var SMI_DOM_RUNNER=(function(){
       return 'Use letters and numbers only. VINs never contain I, O, or Q.';
     }
     if (vin.length !== 17) return 'Your VIN must contain exactly 17 characters.';
+    // The last four positions are numeric across vehicle classes, including heavy trucks.
+    if (!/\d{4}$/.test(vin)) return 'The last four characters of your VIN must be numbers.';
     let sum = 0;
     for (let i = 0; i < vin.length; i++) {
       const letter = letters.indexOf(vin[i]);
@@ -96,7 +98,16 @@ var SMI_DOM_RUNNER=(function(){
   function notice(field, message) {
     const row = field.closest('.details-product-option');
     let note = row.querySelector('.sm-vin-notice');
-    if (!note && !message) return;
+    if (!message) {
+      if (note) {
+        const ids = (field.getAttribute('aria-describedby') || '').split(/\s+/).filter(id => id && id !== note.id);
+        if (ids.length) field.setAttribute('aria-describedby', ids.join(' '));
+        else field.removeAttribute('aria-describedby');
+        field.removeAttribute('aria-invalid');
+        note.remove();
+      }
+      return;
+    }
     if (!note) {
       note = document.createElement('p');
       note.id = 'sm-vin-notice-' + (++nextNotice);
@@ -104,13 +115,11 @@ var SMI_DOM_RUNNER=(function(){
       note.setAttribute('role', 'status');
       note.style.cssText = 'margin:6px 0 0;font-size:14px;line-height:1.4;color:#9d3020;';
       row.append(note);
-      const ids = (field.getAttribute('aria-describedby') || '').split(/\s+/).filter(Boolean);
-      field.setAttribute('aria-describedby', [...ids, note.id].join(' '));
     }
-    note.hidden = !message;
+    const ids = (field.getAttribute('aria-describedby') || '').split(/\s+/).filter(Boolean);
+    if (!ids.includes(note.id)) field.setAttribute('aria-describedby', [...ids, note.id].join(' '));
     if (note.textContent !== message) note.textContent = message;
-    if (message) field.setAttribute('aria-invalid', 'true');
-    else field.removeAttribute('aria-invalid');
+    field.setAttribute('aria-invalid', 'true');
   }
 
   function edited(event) {
@@ -125,7 +134,7 @@ var SMI_DOM_RUNNER=(function(){
       field.value = clean;
       field.setSelectionRange(start, end);
     }
-    if (field.value.length >= 17 || field.getAttribute('aria-invalid') === 'true') {
+    if (field.value.length >= 17 || field.closest('.details-product-option').querySelector('.sm-vin-notice')) {
       notice(field, issue(field));
     }
   }
@@ -136,10 +145,10 @@ var SMI_DOM_RUNNER=(function(){
     for (const field of product.querySelectorAll(fields)) {
       if (field.disabled || !field.getClientRects().length) continue;
       const message = issue(field);
+      notice(field, message);
       if (!message) continue;
       event.preventDefault();
       event.stopImmediatePropagation();
-      notice(field, message);
       field.focus();
       field.scrollIntoView({ block: 'center' });
       return;
@@ -148,6 +157,21 @@ var SMI_DOM_RUNNER=(function(){
 
   document.addEventListener('input', edited, true);
   document.addEventListener('change', edited, true);
+  document.addEventListener('compositionend', edited, true);
+  document.addEventListener('keyup', event => {
+    const field = event.target;
+    if (!event.isComposing && field.matches?.(fields) && field.closest('.details-product-option').querySelector('.sm-vin-notice')) {
+      notice(field, issue(field));
+    }
+  }, true);
+  // Ecwid may redraw a field after the input handler. Reconcile existing warnings
+  // with the value in the current control, without flagging untouched fields.
+  SMI_DOM_RUNNER.add(function () {
+    for (const note of document.querySelectorAll('.sm-vin-notice')) {
+      const field = note.closest('.details-product-option')?.querySelector(fields);
+      if (field) notice(field, issue(field));
+    }
+  });
   document.addEventListener('focusout', event => {
     if (event.target.matches?.(fields)) notice(event.target, issue(event.target));
   }, true);
