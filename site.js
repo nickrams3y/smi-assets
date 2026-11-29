@@ -1039,18 +1039,33 @@ var SMI_PROCESSING_POLICY=(function(){
  return{read:read};
 })();
 
-/* Reuse the product-description photos in the connectivity question-mark dialog. */
+/* Keep the wireless hub details consistent across both complete-kit popups. */
 (function(){
+ var hubNote='This hub replaces wired Apple CarPlay and Android Auto with a wireless connection for one phone at a time. The USB-C port supports 30W fast charging, and the USB-A port lets you play music from a flash drive or another compatible USB media device.';
  var photos=[
   {file:'usb-c-wireless-hub.jpg',alt:'USB-C and USB-A hub with built-in wireless Apple CarPlay and Android Auto'},
   {file:'oem-usb-c-upgrade.jpg',alt:'Ford OEM USB-C and USB-A hub with vehicle-specific bezels'},
   {file:'wireless-adapter.jpg',alt:'Wireless Apple CarPlay and Android Auto USB adapter'}
  ];
  document.addEventListener('click',function(event){
-  if(!event.target.closest('.sm-po-help-button[data-help="c"]'))return;
+  var hubCard=event.target.closest('[data-sm-upgrade-open="sm-upgrade-nav-hub"], [data-sm-upgrade-open="sm-upgrade-non-nav-hub"]');
+  if(hubCard){
+   var body=document.getElementById(hubCard.dataset.smUpgradeOpen)?.querySelector('.sm-upgrade-modal__body');
+   if(body&&!body.querySelector('.sm-wireless-hub-note')){
+    var note=document.createElement('p');
+    note.className='sm-wireless-hub-note';note.textContent=hubNote;
+    body.querySelector('p')?.after(note);
+   }
+   return;
+  }
+  var help=event.target.closest('.sm-po-help-button[data-help="c"]');
+  if(!help)return;
   // The existing help handler creates fresh paragraphs before this listener runs.
   var dialog=document.querySelector('.sm-po-dialog[open][data-help="c"]');
   if(!dialog)return;
+  if(help.closest('.ec-store__product-page--438297220, .ec-store__product-page--438667764')){
+   dialog.querySelector('.sm-po-copy:first-child span').textContent=hubNote+' No separate adapter is needed.';
+  }
   var sources=document.querySelectorAll('.product-details .sm-upgrade-card__image img, .product-details .sm-upgrade-modal__image img');
   dialog.querySelectorAll('.sm-po-copy').forEach(function(paragraph,index){
    var photo=photos[index];if(!photo||paragraph.querySelector('img'))return;

@@ -2222,7 +2222,7 @@ html.sm-po-modal-open {
   content: "USB-C Upgrade with built-in Wireless Apple CarPlay and Android Auto: ";
 }
 
-.sm-po-dialog[data-help="c"] .sm-po-copy:nth-child(1) span::before {
+.sm-po-dialog[data-help="c"] .sm-po-copy:nth-child(1) span:empty::before {
   content: "Includes a USB-C and USB-A port, has wireless connectivity built in and it also fast charges your device at 30W. No dongle/adapter needed.";
 }
 
