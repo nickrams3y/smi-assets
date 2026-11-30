@@ -2884,6 +2884,17 @@ dialog.sm-upgrade-modal[open] {
   display: block !important;
 }
 
+/* Keep the display comparison scrollable inside the capped dialog at any viewport height. */
+dialog.sm-upgrade-modal[id$="-display"][open] {
+  display: grid !important;
+  grid-template-rows: auto minmax(0, 1fr);
+  max-height: min(82dvh, 760px) !important;
+}
+dialog.sm-upgrade-modal[id$="-display"] .sm-upgrade-modal__body {
+  max-height: none !important;
+  overscroll-behavior-y: contain;
+}
+
 dialog.sm-upgrade-modal::backdrop {
   background: rgba(18, 18, 18, 0.58) !important;
 }
