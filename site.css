@@ -4844,7 +4844,7 @@ html.sm-product-pending #tile-product-details .product-details__sidebar::before{
   #tile-product-details .sm-accessory .sm-accessory__facts { grid-template-columns: 1fr; gap: 18px; padding: 16px; }
 }
 /* Accessory listings. Keep Ecwid's native PayPal message, logo and Learn more action. */
-:is(.ec-store__product-page--587616114, .ec-store__product-page--508212443) .product-details__product-price-row #ecwid-paypal-pay-later-product-message {
+:is(.ec-store__product-page--587616114, .ec-store__product-page--508212443, .ec-store__product-page--573781530) .product-details__product-price-row #ecwid-paypal-pay-later-product-message {
   box-sizing: border-box !important;
   width: 100% !important;
   margin: 0 !important;
@@ -4852,3 +4852,36 @@ html.sm-product-pending #tile-product-details .product-details__sidebar::before{
   border-radius: 8px !important;
   background: #173b63 !important;
 }
+
+/* Vehicle fitment in the OEM USB-C hub description. */
+#tile-product-details .sm-accessory-fit { margin: 20px 0 32px; }
+#tile-product-details .sm-accessory-fit > h3 { margin: 0 0 6px; font-size: 19px; line-height: 1.4; }
+#tile-product-details .sm-accessory-fit > p { margin: 8px 0 12px; }
+#tile-product-details .sm-accessory-fit details {
+  margin: 8px 0;
+  background: #fff;
+  border: 1px solid #dee2d9;
+  border-radius: 10px;
+}
+#tile-product-details .sm-accessory-fit summary {
+  display: list-item;
+  padding: 12px 16px;
+  cursor: pointer;
+  font-weight: 700;
+}
+#tile-product-details .sm-accessory-fit table {
+  width: 100%;
+  table-layout: fixed;
+  border-collapse: collapse;
+  font-size: 14px;
+  line-height: 1.4;
+}
+#tile-product-details .sm-accessory-fit :is(th, td) {
+  padding: 8px;
+  border-top: 1px solid #dee2d9;
+  text-align: left;
+  vertical-align: top;
+  overflow-wrap: break-word;
+}
+#tile-product-details .sm-accessory-fit thead th { background: #f5f6f3; }
+#tile-product-details .sm-accessory-fit details p { margin: 0; padding: 12px; }
