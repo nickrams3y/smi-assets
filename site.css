@@ -4855,7 +4855,7 @@ html.sm-product-pending #tile-product-details .product-details__sidebar::before{
   #tile-product-details .sm-accessory .sm-accessory__facts { grid-template-columns: 1fr; gap: 18px; padding: 16px; }
 }
 /* Accessory listings. Keep Ecwid's native PayPal message, logo and Learn more action. */
-:is(.ec-store__product-page--587616114, .ec-store__product-page--508212443, .ec-store__product-page--573781530, .ec-store__product-page--559340575, .ec-store__product-page--678742642, .ec-store__product-page--493963518, .ec-store__product-page--493975003) .product-details__product-price-row #ecwid-paypal-pay-later-product-message {
+:is(.ec-store__product-page--587616114, .ec-store__product-page--508212443, .ec-store__product-page--573781530, .ec-store__product-page--559340575, .ec-store__product-page--678742642, .ec-store__product-page--493963518, .ec-store__product-page--493975003, .ec-store__product-page--853210257) .product-details__product-price-row #ecwid-paypal-pay-later-product-message {
   box-sizing: border-box !important;
   width: 100% !important;
   margin: 0 !important;
