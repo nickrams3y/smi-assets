@@ -45,6 +45,13 @@
  #smi-ai-contact-card h2{font-size:18px}
  #smi-ai-contact-card .smi-ai-open{grid-column:1/-1;width:100%;min-height:44px}
  .sm-contact-description:has(+ #smi-ai-contact-card) p:has(> a[href="${chatURL}"]:only-child){display:none}
+
+ #smi-ai-contact-card{--forest:#315b40;display:block;padding:0;border:0;background:transparent}
+#smi-ai-contact-card #contact-ai-option-a{border-radius:16px;overflow:hidden;text-align:left;isolation:isolate}#smi-ai-contact-card #contact-ai-option-a .widget-head{display:flex;gap:12px;align-items:flex-start}#smi-ai-contact-card #contact-ai-option-a .widget-icon{width:36px;height:36px;display:grid;place-items:center;flex:none;background:#e4ede2;color:var(--forest);border-radius:11px}#smi-ai-contact-card #contact-ai-option-a .widget-icon svg{width:20px;height:20px}#smi-ai-contact-card #contact-ai-option-a h2{font-size:18px;line-height:1.3;letter-spacing:-.35px;margin:2px 0 7px;font-weight:700}#smi-ai-contact-card #contact-ai-option-a .subtitle{font-size:14px;line-height:1.5;margin:0;color:#586457}#smi-ai-contact-card #contact-ai-option-a .eyebrow{font-size:10px;font-weight:700;letter-spacing:1.25px;text-transform:uppercase;margin:0 0 10px;color:#6c776b}#smi-ai-contact-card #contact-ai-option-a .examples{position:relative;margin-top:21px}#smi-ai-contact-card #contact-ai-option-a .bubble{display:flex;align-items:center;position:relative;width:100%;height:120px;text-align:left;padding:17px 19px;border-radius:17px 17px 5px 17px;border:1px solid #dce4d9;background:white;box-shadow:0 3px 8px #1d382405;font-size:16px;line-height:1.45;letter-spacing:-.15px;color:#293b2d;transition:background .2s,box-shadow .2s}#smi-ai-contact-card #contact-ai-option-a .bubble:hover{box-shadow:0 3px 12px #28483212}#smi-ai-contact-card #contact-ai-option-a .question{display:block;transition:opacity .22s,transform .22s}#smi-ai-contact-card.changing #contact-ai-option-a .question{opacity:0;transform:translateY(7px)}#smi-ai-contact-card #contact-ai-option-a .bubble:after{content:'';position:absolute;bottom:-6px;right:13px;width:11px;height:11px;background:inherit;border-right:inherit;border-bottom:inherit;transform:rotate(45deg);border-bottom-right-radius:2px}#smi-ai-contact-card #contact-ai-option-a .carousel-bar{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:10px 0 10px;min-height:30px}#smi-ai-contact-card #contact-ai-option-a .dots{display:flex;gap:0;align-items:center}#smi-ai-contact-card #contact-ai-option-a .dot{border:0;background:none;width:22px;height:30px;display:grid;place-items:center;padding:0}#smi-ai-contact-card #contact-ai-option-a .dot:after{content:'';width:5px;height:5px;border-radius:8px;background:#b9c4b7;transition:width .2s,background .2s}#smi-ai-contact-card #contact-ai-option-a .dot[aria-pressed=true]:after{width:14px;background:var(--forest)}#smi-ai-contact-card #contact-ai-option-a .pause{display:grid;place-items:center;border:0;background:transparent;border-radius:6px;width:30px;height:30px;color:#667462}#smi-ai-contact-card #contact-ai-option-a .pause svg{width:14px;height:14px}#smi-ai-contact-card #contact-ai-option-a .pause:hover{background:#315b400d}#smi-ai-contact-card #contact-ai-option-a .open-chat{display:flex;align-items:center;justify-content:center;gap:10px;border:1px solid var(--forest);border-radius:10px;width:100%;height:46px;background:var(--forest);color:white;font-weight:600;font-size:14px}#smi-ai-contact-card #contact-ai-option-a .open-chat svg{width:16px;height:16px}#smi-ai-contact-card #contact-ai-option-a .open-chat:hover{background:#244a31}#smi-ai-contact-card #contact-ai-option-a .widget-foot{font-size:11px;color:#747e71;text-align:center;margin:10px 0 0;line-height:1.5}#smi-ai-contact-card #contact-ai-option-a.design-a{padding:18px 16px 16px;border:1px solid #d6e0d4;background:#f3f6f1}#smi-ai-contact-card #contact-ai-option-a.design-a .bubble{margin:0 0 0 auto}#smi-ai-contact-card #contact-ai-option-a.design-a .examples{margin-top:21px}
+ #smi-ai-contact-card #contact-ai-option-a,#smi-ai-contact-card #contact-ai-option-a *{box-sizing:border-box}
+ #smi-ai-contact-card #contact-ai-option-a button{font-family:inherit;cursor:pointer}
+ #smi-ai-contact-card #contact-ai-option-a button:focus-visible{outline:3px solid #de7747;outline-offset:3px}
+ @media(prefers-reduced-motion:reduce){#smi-ai-contact-card *{transition:none!important;animation:none!important}}
  `;document.head.append(style);
  var launcher=document.createElement('a');launcher.className='smi-ai-launcher';launcher.href=fullPageURL;launcher.target='_blank';launcher.rel='noopener';launcher.setAttribute('aria-haspopup','dialog');launcher.setAttribute('aria-controls','smi-ai-dialog');launcher.setAttribute('aria-expanded','false');launcher.innerHTML=icon+'<span>Ask a question</span>';if(!fullPage)document.body.append(launcher);
  var dialog,frame,previousFocus,savedOverflow,resizeObserver,observedContacts,scheduled=false;
@@ -241,11 +248,16 @@
    if(activeLauncherVisit)report(activeLauncherVisit,'sent',e.data.test===true);
    else if(e.data.test===true)report(visit(),'seen',true);
   }
+  if(e.data?.type==='smi-chat-draft-ready' && pendingSample?.id===e.data.id){
+   pendingSample=undefined;
+   setLoadStatus(e.data.accepted ? '' : 'You already have a draft or a reply in progress. Send or clear your draft before choosing a sample question.');
+  }
   if(e.data?.type==='smi-chat-close')close();
   if(e.data?.type==='smi-chat-start-page'){
    if(!frameReady){
     frameReady=true;
     if(pressedRecovery===undefined)setLoadStatus('');
+    deliverSample();
     // An open on a second product can happen before the iframe installs its listener.
     frame.contentWindow.postMessage({type:'smi-chat-page',product:openingProduct},chatOrigin);
    }
@@ -253,12 +265,49 @@
    if(link)link.href=withProduct(panelURL(),typeof slug==='string'&&/^[a-z0-9-]{1,180}$/.test(slug)?slug:'');
   }
  });
+ // Contact-page sample questions. Selecting one creates a draft, never a sent message.
+ const contactQuestions=[
+  'My vehicle came with factory navigation. Do I need to keep it?',
+  'Are your APIM modules preprogrammed?',
+  'Will I keep my vehicle’s existing features after the upgrade?',
+  'Which Sync upgrade kit fits my vehicle?',
+  'Do I need factory navigation to use Google Maps?',
+  'Will my factory backup camera still work after the upgrade?',
+  'Do I need FORScan to install my upgrade?',
+  'How long will my order take to ship?'
+ ];
+ let pendingSample;
+ function deliverSample(){
+  if(pendingSample && frameReady && dialog?.open)frame.contentWindow.postMessage({type:'smi-chat-draft',...pendingSample},chatOrigin);
+ }
+ function createContactCard(card){
+  const arrow='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M5 12h14m-5-5 5 5-5 5"/></svg>';
+  card.innerHTML='<div id="contact-ai-option-a" class="widget design-a"><div class="widget-head"><div class="widget-icon">'+icon+'</div><div><h2 id="smi-ai-contact-title">Ask our AI support assistant</h2><p class="subtitle">Find the right part or troubleshoot your Sync system.</p></div></div><div class="examples"><p class="eyebrow">Try asking something like…</p><button type="button" class="bubble" aria-haspopup="dialog" aria-controls="smi-ai-dialog"><span class="question"></span></button><div class="carousel-bar"><div class="dots" role="group" aria-label="Sample questions">'+contactQuestions.map((q,i)=>'<button class="dot" type="button" aria-label="Show sample question '+(i+1)+'"></button>').join('')+'</div><button class="pause" type="button"></button></div></div><div class="actions"><a class="open-chat smi-ai-open" href="'+fullPageURL+'" target="_blank" rel="noopener" aria-haspopup="dialog" aria-controls="smi-ai-dialog">Open chat '+arrow+'</a><p class="widget-foot">Tap a sample question, or ask your own.</p></div></div>';
+  const reduced=matchMedia('(prefers-reduced-motion: reduce)'),bubble=card.querySelector('.bubble'),text=card.querySelector('.question'),dots=[...card.querySelectorAll('.dot')],pause=card.querySelector('.pause');
+  let index=0,timer,transition,paused=reduced.matches,hover=false,focused=false;
+  const events=new AbortController();
+  function render(){text.textContent=contactQuestions[index];bubble.setAttribute('aria-label','Ask: '+contactQuestions[index]);dots.forEach((d,i)=>d.setAttribute('aria-pressed',String(i===index)));card.dataset.question=String(index);pause.innerHTML='<svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">'+(paused?'<path d="m5 3 8 5-8 5z"/>':'<rect x="4" y="3" width="2" height="10" rx="1"/><rect x="10" y="3" width="2" height="10" rx="1"/>')+'</svg>';pause.setAttribute('aria-label',paused?'Play sample questions':'Pause sample questions');pause.setAttribute('aria-pressed',String(paused))}
+  function cleanup(){clearTimeout(timer);clearTimeout(transition);events.abort()}
+  function schedule(){clearTimeout(timer);if(!paused&&!hover&&!focused&&!document.hidden&&!dialog?.open)timer=setTimeout(()=>{if(!card.isConnected){cleanup();return}change((index+1)%contactQuestions.length)},6500)}
+  function change(next,manual=false){clearTimeout(timer);clearTimeout(transition);card.classList.remove('changing');index=next;if(manual||reduced.matches){render();schedule();return}card.classList.add('changing');transition=setTimeout(()=>{render();card.classList.remove('changing');schedule()},220)}
+  dots.forEach((d,i)=>d.addEventListener('click',()=>change(i,true)));
+  pause.addEventListener('click',()=>{paused=!paused;render();schedule()});
+  card.addEventListener('mouseenter',()=>{hover=true;schedule()});card.addEventListener('mouseleave',()=>{hover=false;schedule()});
+  card.addEventListener('focusin',()=>{focused=true;schedule()});card.addEventListener('focusout',()=>setTimeout(()=>{focused=card.contains(document.activeElement);schedule()},0));
+  document.addEventListener('visibilitychange',schedule,{signal:events.signal});
+  reduced.addEventListener('change',e=>{if(e.matches){paused=true;render();schedule()}},{signal:events.signal});
+  bubble.addEventListener('click',event=>{paused=true;render();schedule();pendingSample={id:crypto.randomUUID(),text:contactQuestions[index]};open(event);deliverSample()});
+  card.querySelector('.smi-ai-open').addEventListener('click',open);
+  card.cleanupSamples=cleanup;render();schedule();return card;
+ }
+
  function createCard(page){
   const card=document.createElement('section');
   const titleId='smi-ai-'+page+'-title';
   card.id='smi-ai-'+page+'-card';
   card.className='smi-ai-card';
   card.setAttribute('aria-labelledby',titleId);
+  if(page==='contact')return createContactCard(card);
   card.innerHTML='<div class="smi-ai-card-icon">'+icon+'</div><div class="smi-ai-card-copy"><h2 id="'+titleId+'">Ask our AI support assistant</h2><p>Find the right part or troubleshoot your Sync system.</p></div><a class="smi-ai-open" href="'+fullPageURL+'" target="_blank" rel="noopener" aria-haspopup="dialog" aria-controls="smi-ai-dialog">Open chat</a>';
   card.querySelector('a').addEventListener('click',open);
   return card;
@@ -267,7 +316,8 @@
   const href=withProduct(launcherURL,pageProduct());
   if(launcher.href!==href)launcher.href=href;
  }
- function position(){scheduled=false;updateLauncherLink();var contacts=document.getElementById('tile-contacts-widget');if(contacts!==observedContacts){resizeObserver?.disconnect();observedContacts=contacts;if(contacts&&window.ResizeObserver){resizeObserver=new ResizeObserver(queue);resizeObserver.observe(contacts)}}var rect=contacts?.getBoundingClientRect(),visible=rect&&rect.height>0&&rect.bottom>0&&getComputedStyle(contacts).visibility!=='hidden';launcher.hidden=!!(visible&&rect.height>110);var bottom=visible?Math.max(16,innerHeight-rect.top+12):20;var value=bottom+'px';if(launcher.style.bottom!==value)launcher.style.bottom=value;
+ let contactCard;
+ function position(){scheduled=false;if(contactCard && !contactCard.isConnected){contactCard.cleanupSamples();contactCard=undefined;}updateLauncherLink();var contacts=document.getElementById('tile-contacts-widget');if(contacts!==observedContacts){resizeObserver?.disconnect();observedContacts=contacts;if(contacts&&window.ResizeObserver){resizeObserver=new ResizeObserver(queue);resizeObserver.observe(contacts)}}var rect=contacts?.getBoundingClientRect(),visible=rect&&rect.height>0&&rect.bottom>0&&getComputedStyle(contacts).visibility!=='hidden';launcher.hidden=!!(visible&&rect.height>110);var bottom=visible?Math.max(16,innerHeight-rect.top+12):20;var value=bottom+'px';if(launcher.style.bottom!==value)launcher.style.bottom=value;
  if(!seen && !fullPage && !launcher.hidden && document.visibilityState==='visible'){
   const bounds=launcher.getBoundingClientRect();
   if(bounds.width && bounds.bottom>0 && bounds.top<innerHeight){seen=true;report(visit(),'seen')}
@@ -277,7 +327,7 @@
  const description=document.querySelector('.sm-contact-description');
  if(description?.querySelector('a[href="'+chatURL+'"]') && !document.getElementById('smi-ai-contact-card')){
   // WebKit can attach the widget before its stylesheet participates in layout.
-  if(getComputedStyle(launcher).position === 'fixed') description.after(createCard('contact'));
+  if(getComputedStyle(launcher).position === 'fixed'){contactCard=createCard('contact');description.after(contactCard)}
   else if(document.documentElement.classList.contains('sm-contact-loading')) queue();
  }
  }
