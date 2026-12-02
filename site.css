@@ -4898,6 +4898,15 @@ html.sm-product-pending #tile-product-details .product-details__sidebar::before{
 #tile-product-details .sm-accessory-fit details p { margin: 0; padding: 12px; }
 
 /* Compact evergreen holiday ticket. The original gray coupon remains available. */
+.sm-price-promo--evergreen {
+ --sm-ticket-stub-width: 84px;
+ /* Center the cuts on the perforation, including the outer border. */
+ --sm-ticket-seam: calc(var(--sm-ticket-stub-width) + .5px);
+ --sm-ticket-mask: radial-gradient(circle at var(--sm-ticket-seam) top, transparent 4px, black 5px) top / 100% 51% no-repeat,
+                   radial-gradient(circle at var(--sm-ticket-seam) bottom, transparent 4px, black 5px) bottom / 100% 51% no-repeat;
+ -webkit-mask: var(--sm-ticket-mask);
+ mask: var(--sm-ticket-mask);
+}
 .product-details__product-price-row .sm-price-promo--evergreen .sm-price-ticket__discount {
  position: relative;
  gap: 2px !important;
@@ -4906,12 +4915,6 @@ html.sm-product-pending #tile-product-details .product-details__sidebar::before{
              repeating-linear-gradient(0deg,transparent 0 18px,#b5b58228 18px 19px,#0d221e55 19px 27px),#13372e !important;
  border-right: 1px dashed #acc0a8 !important;
 }
-.sm-price-promo--evergreen .sm-price-ticket__discount::before,
-.sm-price-promo--evergreen .sm-price-ticket__discount::after {
- content: ""; position: absolute; right: -5px; width: 9px; height: 9px; border-radius: 50%; background: white;
-}
-.sm-price-promo--evergreen .sm-price-ticket__discount::before { top: -5px; }
-.sm-price-promo--evergreen .sm-price-ticket__discount::after { bottom: -5px; }
 .product-details__product-price-row .sm-price-promo--evergreen .sm-price-ticket__amount { font-size: 28px !important; color: #fbdeb0 !important; }
 .product-details__product-price-row .sm-price-promo--evergreen .sm-price-ticket__details { padding: 8px 12px !important; }
 .product-details__product-price-row .sm-price-promo--evergreen .sm-price-ticket__label { display: flex !important; gap: 6px; align-items: center; color: #fffaf0 !important; }
