@@ -847,52 +847,55 @@ function bannerPromo(text){
  var savingsFirst=text.match(/save\s+(\d+(?:\.\d+)?%)[^%]*?\b(?:with|use)\s+code\s+([a-z0-9_-]+)/i);
  return savingsFirst?{code:savingsFirst[2].toUpperCase(),amount:savingsFirst[1]}:null;
 }
-// Switch to "gray" after the sale; the original gray markup and styles remain below.
-var PRICE_PROMO_THEME="black-friday";
-function pricePromoTheme(code){return PRICE_PROMO_THEME==="black-friday"&&/^(BF26|BF26-12)$/.test(code)?"ticket":"gray"}
-// Both offers end after November 30, 2026 in Michigan (Eastern Standard Time).
-var PRICE_PROMO_END=Date.parse("2026-12-01T00:00:00-05:00"),pricePromoClock=null;
-function pricePromoRemaining(now){
- var seconds=Math.max(0,Math.ceil((PRICE_PROMO_END-now)/1000));
- if(!seconds)return "Sale ended";
- var days=Math.floor(seconds/86400),hours=Math.floor(seconds%86400/3600),minutes=Math.floor(seconds%3600/60),pad=function(n){return String(n).padStart(2,"0")};
- return "Ends in "+days+"d "+pad(hours)+":"+pad(minutes)+":"+pad(seconds%60);
+// Holiday eligibility mirrors the product limits on the two Ecwid coupons.
+var PRICE_PROMO_THEME="evergreen";
+var holidayTenSkus=new Set([
+ "K48-F13", "K48-F15", "1617-APIM-BASE", "K48-FS17", "K48-F18", "K48-M19",
+ "K48-R19", "K48-SD20", "UPD-S3", "H48-13", "H48-15", "H48-18",
+ "GLS-8", "AMP", "ADP-WL", "ACM", "REP-DIG", "ELM-USB",
+ "K3-FT", "CAM-IN", "CAM-RET", "H48-EXT", "AP3-LITE", "AP3-NAV",
+ "AP3-NON", "K3-NAV", "K3-NON", "NAV APIM PARTS", "KeyChain", "ADJ-HW",
+ "ADJ-SHIP", "SM-STK", "CARE", "CARE-UPD", "Bottle", "ACC-S3",
+ "HUB", "BRK3", "SCR3-R", "SCR3-S", "GPS-S3", "PRG-S3",
+ "USBEX-A", "USBEX-B", "HUB-CW", "BRK4", "SCR4-K", "SCR42",
+ "USBC", "SVC-REQ", "00001"
+]);
+function productCoupon(announcement,sku){
+ if(!announcement || /^(BF26|BF26-12)$/.test(announcement.code))return null;
+ if(announcement.code!=="HOLIDAY10" && announcement.code!=="HOLIDAY5")return announcement;
+ if(sku==="K12")return {code:"HOLIDAY5",amount:"5%"};
+ return holidayTenSkus.has(sku)?{code:"HOLIDAY10",amount:"10%"}:null;
 }
-function updatePricePromoClock(){
- var clocks=document.querySelectorAll(".sm-price-ticket__countdown"),now=Date.now(),text=pricePromoRemaining(now);
- clocks.forEach(function(clock){
-  // Update a text node so ticking does not rerun the storefront DOM enhancements.
-  if(clock.firstChild&&clock.firstChild.nodeType===3){if(clock.firstChild.data!==text)clock.firstChild.data=text}else clock.textContent=text;
- });
- if((!clocks.length||now>=PRICE_PROMO_END)&&pricePromoClock!==null){clearInterval(pricePromoClock);pricePromoClock=null}
-}
-function startPricePromoClock(){
- updatePricePromoClock();
- if(pricePromoClock===null&&Date.now()<PRICE_PROMO_END&&document.querySelector(".sm-price-ticket__countdown"))pricePromoClock=setInterval(updatePricePromoClock,1000);
+function pricePromoTheme(code){
+ return PRICE_PROMO_THEME==="evergreen" && /^(HOLIDAY10|HOLIDAY5)$/.test(code)?"evergreen":"gray";
 }
 function pricePromo(){
  var box=document.querySelector(".product-details__product-price-row .product-details-module__content");if(!box)return;
- var existing=box.querySelector(".sm-price-promo"),isTwelve=/\/products\/ford-f-150-f-250-sync-3-8-to-12-screen-upgrade-kit\/?$/.test(location.pathname);
- var offer=isTwelve?{code:"BF26-12",amount:"5%"}:null;
- if(!offer)[].some.call(document.querySelectorAll(".ins-tile__text"),function(x){offer=bannerPromo(x.textContent);return !!offer});
+ var existing=box.querySelector(".sm-price-promo"),announcement=null;
+ [].some.call(document.querySelectorAll(".ins-tile__text"),function(x){announcement=bannerPromo(x.textContent);return !!announcement});
+ var product=box.closest(".product-details"),sku=product&&product.querySelector('.product-details__product-sku [itemprop="sku"]');
+ var offer=productCoupon(announcement,sku&&sku.textContent.trim());
  if(!offer){if(existing)existing.remove();return}
  var code=offer.code,amount=offer.amount,promo=existing,theme=pricePromoTheme(code);
- if(!promo){promo=document.createElement("div");box.appendChild(promo)}promo.className="sm-price-promo"+(theme==="ticket"?" sm-price-promo--ticket":"");promo.setAttribute("role","note");
+ if(!promo){promo=document.createElement("div");box.appendChild(promo)}promo.className="sm-price-promo"+(theme==="evergreen"?" sm-price-promo--evergreen":"");promo.setAttribute("role","note");
  if(promo.dataset.theme!==theme){
-  promo.innerHTML=theme==="ticket"?'<span class="sm-price-ticket__discount"><span class="sm-price-ticket__off">EXTRA</span><span class="sm-price-ticket__amount"></span><span class="sm-price-ticket__off">OFF</span></span><span class="sm-price-ticket__details"><span class="sm-price-ticket__label">Black Friday Sale</span><span class="sm-price-ticket__code-row"><span class="sm-price-ticket__code"></span><button class="sm-price-promo__copy" type="button">Copy</button></span><span class="sm-price-ticket__end" title="Ends November 30, 2026 at 11:59 PM Eastern time"><svg class="sm-price-ticket__clock" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="13" r="8"></circle><path d="M12 9v4l3 2M9 2h6M12 2v3M18 6l2-2"></path></svg><span class="sm-price-ticket__countdown" role="timer" aria-live="off">Ends 11/30</span></span></span><span class="sm-price-promo__status" role="status" aria-live="polite"></span>':'<span class="sm-price-promo__text"></span><button class="sm-price-promo__copy" type="button">Copy</button><span class="sm-price-promo__status" role="status" aria-live="polite"></span>';
+  promo.innerHTML=theme==="evergreen"?
+   '<span class="sm-price-ticket__discount"><span class="sm-price-ticket__amount"></span><span class="sm-price-ticket__off">OFF</span></span>'+
+   '<span class="sm-price-ticket__details"><span class="sm-price-ticket__label"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="m12 2 5 6h-3l5 6h-3l4 5H4l4-5H5l5-6H7zM12 19v3"/></svg>Holiday savings</span>'+
+   '<span class="sm-price-ticket__code-row"><span class="sm-price-ticket__code"></span><button class="sm-price-promo__copy" type="button">Copy</button></span></span>'+
+   '<span class="sm-price-promo__status" role="status" aria-live="polite"></span>' :'<span class="sm-price-promo__text"></span><button class="sm-price-promo__copy" type="button">Copy</button><span class="sm-price-promo__status" role="status" aria-live="polite"></span>';
   promo.dataset.theme=theme;delete promo.dataset.code;delete promo.dataset.amount;
  }
  var set=function(el,rules){if(!el)return;Object.keys(rules).forEach(function(k){el.style.setProperty(k,rules[k],"important")})},sale=box.querySelector(".product-details__product-on-sale"),label=box.querySelector(".product-details__label-container"),compare=box.querySelector(".details-product-price-compare__container"),paypal=box.querySelector(".ec-paypal-pay-later-message"),copy=promo.querySelector(".sm-price-promo__copy"),status=promo.querySelector(".sm-price-promo__status");
  box.querySelectorAll(".product-details__product-price-discount,.details-product-price-discount__text,.details-product-price-discount__value").forEach(function(x){x.remove()});
  set(box,{display:"grid","grid-template-columns":"max-content max-content minmax(0, 1fr)","grid-template-areas":'"price sale-label comparison" "promotion promotion promotion" "paypal paypal paypal"',"align-items":"center","column-gap":"9px","row-gap":"8px"});box.dataset.smPricePromoLayout="1";set(box.querySelector(".product-details__product-price"),{"grid-area":"price"});set(sale,{display:"contents"});set(label,{"grid-area":"sale-label","justify-self":"start"});set(compare,{"grid-area":"comparison",margin:"0"});set(paypal,{"grid-area":"paypal",width:"100%","max-width":"none",margin:"0","justify-self":"stretch"});
  set(promo,{"grid-area":"promotion",display:"flex",width:"100%","max-width":"100%","box-sizing":"border-box","align-items":"center","justify-content":"space-between",gap:"8px","justify-self":"stretch",margin:"0",padding:"7px 9px 7px 12px",color:"#222",background:"#f3f4f6",border:"1px solid #d7d9dd","border-radius":"10px","font-size":"13px","font-weight":"700","line-height":"1.25"});set(promo.querySelector(".sm-price-promo__text"),{"white-space":"normal","min-width":"0"});set(copy,{appearance:"none",flex:"0 0 auto","min-height":"28px",padding:"4px 9px",color:"#222",background:"#fff",border:"1px solid #b9bdc4","border-radius":"7px",font:"inherit","font-size":"12px","line-height":"1.2"});set(status,{position:"absolute",width:"1px",height:"1px",padding:"0",margin:"-1px",overflow:"hidden",clip:"rect(0, 0, 0, 0)","white-space":"nowrap",border:"0"});
- if(theme==="ticket"){
-  set(promo,{display:"grid","grid-template-columns":"minmax(72px, 27%) minmax(0, 1fr)","align-items":"stretch",gap:"0",padding:"0",background:"#222526",color:"#fff",border:"1px solid #393d3e",overflow:"hidden"});
-  set(copy,{"min-height":"36px",padding:"9px 12px",border:"1px solid #fff","border-radius":"6px",color:"#222526"});
+ if(theme==="evergreen"){
+  set(promo,{display:"grid","grid-template-columns":"68px minmax(0, 1fr)","align-items":"stretch",gap:"0",padding:"0",background:"#193f36",color:"#fffaf0",border:"1px solid #254d43",overflow:"hidden"});
+  set(copy,{"min-height":"32px",padding:"6px 10px",background:"#fff9ef",border:"1px solid #fff9ef","border-radius":"5px",color:"#1c4239","font-size":"13px"});
  }
- if(theme==="ticket")startPricePromoClock();
  if(promo.dataset.code===code&&promo.dataset.amount===amount)return;promo.dataset.code=code;promo.dataset.amount=amount;
- if(theme==="ticket"){promo.querySelector(".sm-price-ticket__amount").textContent=amount;promo.querySelector(".sm-price-ticket__code").textContent=code}else promo.querySelector(".sm-price-promo__text").textContent="Extra "+amount+" off with code "+code;
+ if(theme==="evergreen"){promo.querySelector(".sm-price-ticket__amount").textContent=amount;promo.querySelector(".sm-price-ticket__code").textContent=code}else promo.querySelector(".sm-price-promo__text").textContent="Extra "+amount+" off with code "+code;
  copy.setAttribute("aria-label","Copy coupon code "+code);copy.textContent="Copy";status.textContent=""
 
 }

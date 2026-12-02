@@ -4896,3 +4896,25 @@ html.sm-product-pending #tile-product-details .product-details__sidebar::before{
 }
 #tile-product-details .sm-accessory-fit thead th { background: #f5f6f3; }
 #tile-product-details .sm-accessory-fit details p { margin: 0; padding: 12px; }
+
+/* Compact evergreen holiday ticket. The original gray coupon remains available. */
+.product-details__product-price-row .sm-price-promo--evergreen .sm-price-ticket__discount {
+ position: relative;
+ gap: 2px !important;
+ padding: 8px 4px !important;
+ background: repeating-linear-gradient(90deg,transparent 0 17px,#dcb77724 17px 18px,transparent 18px 22px,#081d1755 22px 29px),
+             repeating-linear-gradient(0deg,transparent 0 18px,#b5b58228 18px 19px,#0d221e55 19px 27px),#13372e !important;
+ border-right: 1px dashed #acc0a8 !important;
+}
+.sm-price-promo--evergreen .sm-price-ticket__discount::before,
+.sm-price-promo--evergreen .sm-price-ticket__discount::after {
+ content: ""; position: absolute; right: -5px; width: 9px; height: 9px; border-radius: 50%; background: white;
+}
+.sm-price-promo--evergreen .sm-price-ticket__discount::before { top: -5px; }
+.sm-price-promo--evergreen .sm-price-ticket__discount::after { bottom: -5px; }
+.product-details__product-price-row .sm-price-promo--evergreen .sm-price-ticket__amount { font-size: 28px !important; color: #fbdeb0 !important; }
+.product-details__product-price-row .sm-price-promo--evergreen .sm-price-ticket__details { padding: 8px 12px !important; }
+.product-details__product-price-row .sm-price-promo--evergreen .sm-price-ticket__label { display: flex !important; gap: 6px; align-items: center; color: #fffaf0 !important; }
+.product-details__product-price-row .sm-price-promo--evergreen .sm-price-ticket__code-row { margin: 3px 0 0 !important; }
+.product-details__product-price-row .sm-price-promo--evergreen .sm-price-ticket__code { color: #f5cea0 !important; }
+.sm-price-promo--evergreen .sm-price-promo__copy:focus-visible { outline: 2px solid #f5cea0; outline-offset: 2px; }
