@@ -1757,6 +1757,26 @@ SMI_DOM_RUNNER.add(function(){
     if (row.nextElementSibling !== panel) row.after(panel);
   }
 
+  // Disable when shipping times are back to normal.
+  const showBlackFridayShippingUpdate = true;
+  function updateShippingNotice(root) {
+    const column = root.querySelector('.ec-cart:not(.ec-cart--anonymous) .ec-cart__body-inner');
+    let notice = root.querySelector('.sm-account-shipping-notice');
+    if (!showBlackFridayShippingUpdate || !column || root.querySelector('.ec-signin-form')) {
+      notice?.remove();
+      return;
+    }
+    if (!notice) {
+      notice = document.createElement('aside');
+      notice.className = 'sm-account-shipping-notice';
+      notice.setAttribute('aria-labelledby', 'sm-account-shipping-heading');
+      notice.innerHTML = '<span class="sm-account-shipping-icon" aria-hidden="true"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="m3 7 9-4 9 4v10l-9 4-9-4zM3 7l9 4 9-4M12 11v10M8 5l9 4"/></svg></span>' +
+        '<div><strong id="sm-account-shipping-heading">Black Friday shipping update</strong>' +
+        '<p>We’re working through a higher volume of orders from our Black Friday sale, so some orders may take a little longer than usual to ship. We’ll email you tracking details when your order ships. Thanks for your patience!</p></div>';
+    }
+    if (column.firstElementChild !== notice) column.prepend(notice);
+  }
+
   function enhanceAccount() {
     const root = document.querySelector('.ec-store__account-page');
     if (accountRoot !== root) {
@@ -1765,6 +1785,7 @@ SMI_DOM_RUNNER.add(function(){
       if (root) trackingChanges.observe(root, {subtree:true, attributes:true, attributeFilter:['href'], characterData:true});
     }
     if (!root) return;
+    updateShippingNotice(root);
     root.querySelectorAll(trackSection).forEach(updateTracking);
     root.querySelectorAll('.ec-cart__order').forEach(updateOrderProgress);
     const form = root.querySelector('.ec-cart--anonymous .ec-signin-form');

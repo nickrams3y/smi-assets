@@ -4581,6 +4581,18 @@ html.sm-product-pending #tile-product-details .product-details__sidebar::before{
   }
   #ecwid_body .ec-size .ec-store__account-page .sm-account-help { background: white; max-width: 1080px; margin: 16px auto; box-sizing: border-box; }
   #ecwid_body .ec-size .ec-store__account-page .sm-account-help a { color: var(--account-green); text-decoration: underline; }
+  .ec-store__account-page .sm-account-shipping-notice {
+    display: grid; grid-template-columns: 29px minmax(0, 1fr); gap: 12px; align-items: start;
+    box-sizing: border-box; margin: 0 0 18px; padding: 14px 16px;
+    background: #fcf6ea; color: #4e463a; border: 1px solid #e6d7bd; border-radius: 11px;
+  }
+  .ec-store__account-page .sm-account-shipping-icon {
+    display: grid; place-items: center; width: 29px; height: 29px; border-radius: 50%;
+    background: #efe3ca; color: #674c25;
+  }
+  .ec-store__account-page .sm-account-shipping-notice strong { color: #3b3225; font-size: 16px; line-height: 1.45; }
+  .ec-store__account-page .sm-account-shipping-notice p { color: #4e463a; font-size: 15px; line-height: 1.5; margin: 3px 0 0; }
+  .ec-store__account-page .ec-cart--anonymous .sm-account-shipping-notice { display: none; }
   #ecwid_body .ec-size .ec-store__account-page .ec-cart--anonymous { grid-template-columns: minmax(0,1fr); }
   #ecwid_body .ec-size .ec-store__account-page .ec-cart--anonymous .ec-cart__body { grid-row: 1; }
   #ecwid_body .ec-size .ec-store__account-page .ec-signin-form:has(.sm-account-intro) {
