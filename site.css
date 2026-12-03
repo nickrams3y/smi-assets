@@ -277,50 +277,49 @@ body .smi-ai-launcher,
 
 /* Keep Ecwid's sale pricing on one clean line and place the active
    announcement-bar code beneath it. */
-.product-details__product-price-row .product-details-module__content:has(.sm-price-promo) {
+.product-details__product-price-row .product-details-module__content:has(> .sm-price-promo) {
   display: grid !important;
-  grid-template-columns: max-content max-content minmax(0, 1fr);
+  grid-template-columns: max-content max-content minmax(0, 1fr) !important;
   grid-template-areas:
     "price sale-label comparison"
     "promotion promotion promotion"
-    "paypal paypal paypal";
-  align-items: center;
-  column-gap: 9px;
-  row-gap: 7px;
+    "paypal paypal paypal" !important;
+  align-items: center !important;
+  column-gap: 9px !important;
+  row-gap: 8px !important;
 }
 
-.product-details__product-price-row .product-details__product-price {
-  grid-area: price;
+.product-details__product-price-row :where(.product-details-module__content:has(> .sm-price-promo)) .product-details__product-price {
+  grid-area: price !important;
   position: relative;
   top: 4px;
 }
 
-.product-details__product-price-row .product-details__product-on-sale {
+.product-details__product-price-row :where(.product-details-module__content:has(> .sm-price-promo)) .product-details__product-on-sale {
   display: contents !important;
 }
 
-.product-details__product-price-row .product-details__label-container {
-  grid-area: sale-label;
-  justify-self: start;
+.product-details__product-price-row :where(.product-details-module__content:has(> .sm-price-promo)) .product-details__label-container {
+  grid-area: sale-label !important;
+  justify-self: start !important;
   margin: 0 -5px 0 0 !important;
   transform: scale(0.88);
   transform-origin: left center;
 }
 
-.product-details__product-price-row .details-product-price-compare__container {
-  grid-area: comparison;
+.product-details__product-price-row :where(.product-details-module__content:has(> .sm-price-promo)) .details-product-price-compare__container {
+  grid-area: comparison !important;
   margin: 0 !important;
   white-space: nowrap;
 }
 
-.product-details__product-price-row .product-details__product-price-discount,
-.product-details__product-price-row .details-product-price-discount__text,
-.product-details__product-price-row .details-product-price-discount__value {
+.product-details__product-price-row :where(.product-details-module__content:has(> .sm-price-promo))
+  :is(.product-details__product-price-discount, .details-product-price-discount__text, .details-product-price-discount__value) {
   display: none !important;
 }
 
-.product-details__product-price-row .ec-paypal-pay-later-message {
-  grid-area: paypal;
+.product-details__product-price-row :where(.product-details-module__content:has(> .sm-price-promo)) .ec-paypal-pay-later-message {
+  grid-area: paypal !important;
   width: 100%;
 }
 
@@ -401,29 +400,20 @@ body .smi-ai-launcher,
 }
 
 @media (max-width: 600px) {
-  .product-details__product-price-row .product-details-module__content:has(.sm-price-promo) {
-    grid-template-columns: max-content max-content minmax(0, 1fr);
-    grid-template-areas:
-      "price sale-label comparison"
-      "promotion promotion promotion"
-      "paypal paypal paypal";
-    column-gap: 7px;
-  }
-
   .product-details__product-price-row .sm-price-promo {
     margin-top: 2px !important;
   }
 
-  .product-details__product-price-row .product-details__product-price {
+  .product-details__product-price-row :where(.product-details-module__content:has(> .sm-price-promo)) .product-details__product-price {
     top: 6px;
   }
 
-  .product-details__product-price-row .product-details__label-container {
+  .product-details__product-price-row :where(.product-details-module__content:has(> .sm-price-promo)) .product-details__label-container {
     margin-right: -7px !important;
     transform: scale(0.82);
   }
 
-  .product-details__product-price-row .details-product-price-compare__container {
+  .product-details__product-price-row :where(.product-details-module__content:has(> .sm-price-promo)) .details-product-price-compare__container {
     font-size: 13px !important;
   }
 }
@@ -4155,7 +4145,6 @@ html body .product-details .sm-platform-logos > img{display:block!important;flex
 @media(max-width:767px){html body .product-details .details-gallery > .sm-platform-logos{justify-content:center!important;margin:8px 0!important;max-width:none!important}html body .product-details .details-gallery > .sm-platform-logos > img{max-width:none!important}}
 
 /* Consistent full-column pricing notices and compatibility artwork. */
-html body .product-details .product-details__product-price-row .product-details-module__content:has(.sm-price-promo){row-gap:8px!important}
 html body .product-details .product-details__product-price-row:has(.sm-price-promo){margin-bottom:8px!important;padding-bottom:0!important}
 html body .product-details .product-details__product-price-row .sm-price-promo{width:100%!important;box-sizing:border-box!important;justify-self:stretch!important;justify-content:space-between!important;margin:0!important;border-radius:10px!important}
 html body .product-details .product-details__product-price-row .ec-paypal-pay-later-message{width:100%!important;max-width:none!important;box-sizing:border-box!important;justify-self:stretch!important;margin:0!important}

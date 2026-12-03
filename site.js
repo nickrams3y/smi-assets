@@ -869,35 +869,69 @@ function productCoupon(announcement,sku){
 function pricePromoTheme(code){
  return PRICE_PROMO_THEME==="evergreen" && /^(HOLIDAY10|HOLIDAY5)$/.test(code)?"evergreen":"gray";
 }
+// Ecwid may detach a price box and reuse it later. Keep only our current ticket.
+var currentPricePromo = null;
 function pricePromo(){
- var box=document.querySelector(".product-details__product-price-row .product-details-module__content");if(!box)return;
- var existing=box.querySelector(".sm-price-promo"),announcement=null;
+ var box = document.querySelector(".product-details__product-price-row .product-details-module__content");
+ if (currentPricePromo && (!box || currentPricePromo.parentElement !== box)) {
+  currentPricePromo.remove();
+  currentPricePromo = null;
+ }
+ if (!box) return;
+ var announcement = null;
  [].some.call(document.querySelectorAll(".ins-tile__text"),function(x){announcement=bannerPromo(x.textContent);return !!announcement});
- var product=box.closest(".product-details"),sku=product&&product.querySelector('.product-details__product-sku [itemprop="sku"]');
- var offer=productCoupon(announcement,sku&&sku.textContent.trim());
- if(!offer){if(existing)existing.remove();return}
- var code=offer.code,amount=offer.amount,promo=existing,theme=pricePromoTheme(code);
- if(!promo){promo=document.createElement("div");box.appendChild(promo)}promo.className="sm-price-promo"+(theme==="evergreen"?" sm-price-promo--evergreen":"");promo.setAttribute("role","note");
- if(promo.dataset.theme!==theme){
+ var product = box.closest(".product-details");
+ var sku = product && product.querySelector('.product-details__product-sku [itemprop="sku"]');
+ var offer = productCoupon(announcement, sku && sku.textContent.trim());
+ var promo = box.querySelector(":scope > .sm-price-promo");
+ if (!offer) {
+  if (promo) promo.remove();
+  currentPricePromo = null;
+  return;
+ }
+ var theme = pricePromoTheme(offer.code);
+ if (!promo || promo.dataset.theme !== theme) {
+  var next = createPricePromo(theme);
+  if (promo) promo.replaceWith(next);
+  else box.appendChild(next);
+  promo = next;
+ }
+ currentPricePromo = promo;
+ if (promo.dataset.code === offer.code && promo.dataset.amount === offer.amount) return;
+ promo.dataset.code = offer.code;
+ promo.dataset.amount = offer.amount;
+ if (theme === "evergreen") {
+  promo.querySelector(".sm-price-ticket__amount").textContent = offer.amount;
+  promo.querySelector(".sm-price-ticket__code").textContent = offer.code;
+ } else {
+  promo.querySelector(".sm-price-promo__text").textContent = "Extra "+offer.amount+" off with code "+offer.code;
+ }
+ var copy = promo.querySelector(".sm-price-promo__copy");
+ copy.setAttribute("aria-label", "Copy coupon code "+offer.code);
+ copy.textContent = "Copy";
+ promo.querySelector(".sm-price-promo__status").textContent = "";
+}
+function createPricePromo(theme){
+ var promo = document.createElement("div");
+ promo.className = "sm-price-promo" + (theme === "evergreen" ? " sm-price-promo--evergreen" : "");
+ promo.setAttribute("role", "note");
+ promo.dataset.theme = theme;
   promo.innerHTML=theme==="evergreen"?
    '<span class="sm-price-ticket__discount"><span class="sm-price-ticket__amount"></span><span class="sm-price-ticket__off">OFF</span></span>'+
    '<span class="sm-price-ticket__details"><span class="sm-price-ticket__label"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="m12 2 5 6h-3l5 6h-3l4 5H4l4-5H5l5-6H7zM12 19v3"/></svg>Holiday savings</span>'+
    '<span class="sm-price-ticket__code-row"><span class="sm-price-ticket__code"></span><button class="sm-price-promo__copy" type="button">Copy</button></span></span>'+
    '<span class="sm-price-promo__status" role="status" aria-live="polite"></span>' :'<span class="sm-price-promo__text"></span><button class="sm-price-promo__copy" type="button">Copy</button><span class="sm-price-promo__status" role="status" aria-live="polite"></span>';
-  promo.dataset.theme=theme;delete promo.dataset.code;delete promo.dataset.amount;
+ var copy = promo.querySelector(".sm-price-promo__copy");
+ var status = promo.querySelector(".sm-price-promo__status");
+ function set(el, rules){
+  if (el) Object.keys(rules).forEach(function(k){el.style.setProperty(k,rules[k],"important")});
  }
- var set=function(el,rules){if(!el)return;Object.keys(rules).forEach(function(k){el.style.setProperty(k,rules[k],"important")})},sale=box.querySelector(".product-details__product-on-sale"),label=box.querySelector(".product-details__label-container"),compare=box.querySelector(".details-product-price-compare__container"),paypal=box.querySelector(".ec-paypal-pay-later-message"),copy=promo.querySelector(".sm-price-promo__copy"),status=promo.querySelector(".sm-price-promo__status");
- box.querySelectorAll(".product-details__product-price-discount,.details-product-price-discount__text,.details-product-price-discount__value").forEach(function(x){x.remove()});
- set(box,{display:"grid","grid-template-columns":"max-content max-content minmax(0, 1fr)","grid-template-areas":'"price sale-label comparison" "promotion promotion promotion" "paypal paypal paypal"',"align-items":"center","column-gap":"9px","row-gap":"8px"});box.dataset.smPricePromoLayout="1";set(box.querySelector(".product-details__product-price"),{"grid-area":"price"});set(sale,{display:"contents"});set(label,{"grid-area":"sale-label","justify-self":"start"});set(compare,{"grid-area":"comparison",margin:"0"});set(paypal,{"grid-area":"paypal",width:"100%","max-width":"none",margin:"0","justify-self":"stretch"});
  set(promo,{"grid-area":"promotion",display:"flex",width:"100%","max-width":"100%","box-sizing":"border-box","align-items":"center","justify-content":"space-between",gap:"8px","justify-self":"stretch",margin:"0",padding:"7px 9px 7px 12px",color:"#222",background:"#f3f4f6",border:"1px solid #d7d9dd","border-radius":"10px","font-size":"13px","font-weight":"700","line-height":"1.25"});set(promo.querySelector(".sm-price-promo__text"),{"white-space":"normal","min-width":"0"});set(copy,{appearance:"none",flex:"0 0 auto","min-height":"28px",padding:"4px 9px",color:"#222",background:"#fff",border:"1px solid #b9bdc4","border-radius":"7px",font:"inherit","font-size":"12px","line-height":"1.2"});set(status,{position:"absolute",width:"1px",height:"1px",padding:"0",margin:"-1px",overflow:"hidden",clip:"rect(0, 0, 0, 0)","white-space":"nowrap",border:"0"});
  if(theme==="evergreen"){
   set(promo,{display:"grid","grid-template-columns":"var(--sm-ticket-stub-width, 84px) minmax(0, 1fr)","align-items":"stretch",gap:"0",padding:"0",background:"#193f36",color:"#fffaf0",border:"1px solid #254d43",overflow:"hidden"});
   set(copy,{"min-height":"32px",padding:"6px 10px",background:"#fff9ef",border:"1px solid #fff9ef","border-radius":"5px",color:"#1c4239","font-size":"13px"});
  }
- if(promo.dataset.code===code&&promo.dataset.amount===amount)return;promo.dataset.code=code;promo.dataset.amount=amount;
- if(theme==="evergreen"){promo.querySelector(".sm-price-ticket__amount").textContent=amount;promo.querySelector(".sm-price-ticket__code").textContent=code}else promo.querySelector(".sm-price-promo__text").textContent="Extra "+amount+" off with code "+code;
- copy.setAttribute("aria-label","Copy coupon code "+code);copy.textContent="Copy";status.textContent=""
-
+ return promo;
 }
 function lazyEmbeds(){
  document.querySelectorAll('iframe[src*="youtube.com/embed"],iframe[src*="youtube-nocookie.com/embed"]').forEach(function(frame){
@@ -905,7 +939,7 @@ function lazyEmbeds(){
   if(!frame.hasAttribute("fetchpriority"))frame.setAttribute("fetchpriority","low")
  })
 }
-if(!document.documentElement.dataset.smPricePromoListener){document.documentElement.dataset.smPricePromoListener="1";document.addEventListener("click",function(e){var b=e.target.closest(".sm-price-promo__copy");if(!b)return;var promo=b.closest(".sm-price-promo"),code=promo.dataset.code,done=function(){b.textContent="Copied";promo.querySelector(".sm-price-promo__status").textContent="Code copied: "+code;setTimeout(function(){if(b.isConnected)b.textContent="Copy"},2200)};if(navigator.clipboard&&window.isSecureContext)navigator.clipboard.writeText(code).then(done).catch(function(){});else{var x=document.createElement("textarea");x.value=code;x.setAttribute("readonly","");x.style.position="fixed";x.style.opacity="0";document.body.appendChild(x);x.select();try{document.execCommand("copy");done()}catch(z){}x.remove()}})}
+if(!document.documentElement.dataset.smPricePromoListener){document.documentElement.dataset.smPricePromoListener="1";document.addEventListener("click",function(e){var b=e.target.closest(".sm-price-promo__copy");if(!b)return;var promo=b.closest(".sm-price-promo"),code=promo.dataset.code,done=function(){if(!b.isConnected||promo.dataset.code!==code)return;b.textContent="Copied";promo.querySelector(".sm-price-promo__status").textContent="Code copied: "+code;setTimeout(function(){if(b.isConnected&&promo.dataset.code===code)b.textContent="Copy"},2200)};if(navigator.clipboard&&window.isSecureContext)navigator.clipboard.writeText(code).then(done).catch(function(){});else{var x=document.createElement("textarea");x.value=code;x.setAttribute("readonly","");x.style.position="fixed";x.style.opacity="0";document.body.appendChild(x);x.select();try{document.execCommand("copy");done()}catch(z){}x.remove()}})}
 var SYSTEM_IMAGE_ROOT="https://nickrams3y.github.io/smi-assets/images/system-selector/";
 function visualSystemPicker(s){
  if(!s)return function(){};var old=s.parentElement&&s.parentElement.nextElementSibling;if(old&&old.classList.contains("sm-system-picker"))return old.smRefresh||function(){};
