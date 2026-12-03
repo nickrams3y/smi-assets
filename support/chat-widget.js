@@ -96,6 +96,32 @@
   }
   deliver(true);
  }
+ // Detailed activity counts each closed-to-open interaction once, not unique people.
+ let chatOpening;
+ const sampleKeys=['navigation_retention','preprogrammed','existing_features','kit_fitment','phone_maps','backup_camera','forscan','shipping'];
+ function activity(stage,marked=false){
+  if(!chatOpening||navigator.globalPrivacyControl||navigator.doNotTrack==='1')return;
+  const opening=chatOpening;
+  if(marked)opening.test=true;
+  const key=stage+':'+opening.test;
+  if(opening.reported.has(key))return;
+  opening.reported.add(key);
+  const body=JSON.stringify({id:opening.id,entry:opening.entry,page:opening.page,device:opening.device,sample:opening.sample,test:opening.test,stage,...(stage==='ready'?{elapsed:Math.min(120000,Math.max(0,Math.round(performance.now()-opening.started)))}:{})});
+  async function deliver(retry){try{const r=await fetch(chatOrigin+'/api/chat-activity',{method:'POST',credentials:'omit',referrerPolicy:'no-referrer',keepalive:true,body});if(r.ok||r.status<500)return}catch{}if(retry)setTimeout(()=>deliver(false),2000);else opening.reported.delete(key)}
+  deliver(true);
+ }
+ function startActivity(opener){
+  chatOpening=undefined;
+  if(navigator.globalPrivacyControl||navigator.doNotTrack==='1'||!window.crypto?.randomUUID)return;
+  const card=opener?.closest?.('.smi-ai-card')?.id;
+  const sample=opener?.classList?.contains('bubble')?sampleKeys[Number(opener.closest('#smi-ai-contact-card').dataset.question)]||'':'';
+  const entry=fullPage?'full_page':opener===launcher?'floating':card==='smi-ai-support-card'?'support':sample?'contact_sample':card==='smi-ai-contact-card'?'contact':'other';
+  const raw=location.pathname.replace(/\/$/,'')||'/';
+  const page=['/','/support','/contact-us','/install','/troubleshoot','/upgrade_guide'].includes(raw)||/^\/products\/[a-z0-9][a-z0-9-]{0,179}$/.test(raw)?raw:'/other';
+  chatOpening={id:crypto.randomUUID(),entry,page,sample,device:matchMedia('(max-width:600px)').matches?'mobile':'desktop',test:testVisit,started:performance.now(),reported:new Set()};
+  activity('opened');if(frameReady)activity('ready');
+ }
+
  function panelURL(){return activeLauncherVisit ? launcherURL : fullPageURL}
  function setLoadStatus(message,offerRecovery=false){
   clearTimeout(loadTimer);
@@ -112,7 +138,7 @@
  function watchFrame(){
   clearTimeout(loadTimer);
   if(!frameReady && recoveryActions.hidden)loadTimer=setTimeout(()=>{
-   if(dialog.open && !frameReady)setLoadStatus('Chat is taking longer than usual to open. You can keep waiting or contact us for help.',true);
+   if(dialog.open && !frameReady){activity('slow');setLoadStatus('Chat is taking longer than usual to open. You can keep waiting or contact us for help.',true);}
   },12000);
  }
  function loadFrame(){
@@ -123,7 +149,7 @@
   const next=document.createElement('iframe');
   next.className='smi-ai-frame';next.title='Simply Michigan AI support assistant';next.referrerPolicy='no-referrer';
   next.addEventListener('error',()=>{
-   if(frame===next && !frameReady)setLoadStatus('Chat couldn’t open here. Try again or contact us for help.',true);
+   if(frame===next && !frameReady){activity('error');setLoadStatus('Chat couldn’t open here. Try again or contact us for help.',true);}
   });
   next.src=withProduct(chatURL,openingProduct);
   const old=frame;
@@ -177,6 +203,7 @@
   if(event){if(event.button>0||event.metaKey||event.ctrlKey||event.shiftKey||event.altKey)return;event.preventDefault()}
   if(dialog?.open)return;
   previousFocus=event?.currentTarget || document.activeElement;
+  startActivity(previousFocus);
   activeLauncherVisit=previousFocus===launcher || (fullPage && query.get('from')==='launcher') ? visit() : null;
   report(activeLauncherVisit,'opened');
   openerCardId=previousFocus?.closest?.('.smi-ai-card')?.id;
@@ -214,9 +241,10 @@
    window.addEventListener('blur',()=>{if(pressedRecovery)finishRecoveryPress()});
    recoveryActions.addEventListener('dragend',finishRecoveryPress);
    recoveryActions.addEventListener('click',finishRecoveryPress);
-   recoveryActions.querySelector('button').onclick=()=>{if(!frameReady)loadFrame()};
+   recoveryActions.querySelector('button').onclick=()=>{if(!frameReady){activity('retry');loadFrame()}};
    recoveryActions.querySelector('a').onclick=returnToContactForm;
    dialog.querySelector('.smi-ai-toolbar-contact').onclick=returnToContactForm;
+   dialog.addEventListener('click',event=>{const a=event.target.closest?.('a');if(a?.matches('.smi-chat-full-link'))activity('full_page');else if(a?.href===contactURL)activity('contact')});
    loadFrame();document.body.append(dialog);
    // WebKit can keep the page inert until it dispatches the native close event.
    dialog.addEventListener('close', () => requestAnimationFrame(() => {
@@ -244,7 +272,9 @@
  launcher.addEventListener('click',open);
  window.addEventListener('message',e=>{
   if(e.origin!==chatOrigin||e.source!==frame?.contentWindow)return;
+  if(e.data?.type==='smi-chat-engagement' && dialog?.open && ['product','article','installation','contact'].includes(e.data.stage))activity(e.data.stage);
   if(e.data?.type==='smi-chat-submitted' && dialog?.open){
+   activity('sent',e.data.test===true);
    if(activeLauncherVisit)report(activeLauncherVisit,'sent',e.data.test===true);
    else if(e.data.test===true)report(visit(),'seen',true);
   }
@@ -255,7 +285,7 @@
   if(e.data?.type==='smi-chat-close')close();
   if(e.data?.type==='smi-chat-start-page'){
    if(!frameReady){
-    frameReady=true;
+    frameReady=true;activity('ready');
     if(pressedRecovery===undefined)setLoadStatus('');
     deliverSample();
     // An open on a second product can happen before the iframe installs its listener.
