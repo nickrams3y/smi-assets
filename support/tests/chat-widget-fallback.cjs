@@ -1,16 +1,19 @@
-// Run with node --test and Playwright WebKit installed. All requests use local fixtures.
+// BROWSER=chromium|webkit node --test support/tests/chat-widget-fallback.cjs
+// CHROME_CHANNEL=chrome uses installed Chrome. All requests use local fixtures.
 const { before, after, test } = require('node:test');
 const assert = require('node:assert/strict');
 const path = require('node:path');
-const { webkit, devices } = require('playwright');
+const playwright = require('playwright');
+const { devices } = playwright;
+const engine = process.env.BROWSER || 'webkit';
 
 const shop = 'https://simplymichigan.co';
 const worker = 'https://simply-michigan-support.s98wfrdp7b.workers.dev';
 const product = 'audio-control-module-acm-reciever';
-const script = path.join(__dirname, '../chat-widget.js');
+const script = process.env.CHAT_WIDGET_SCRIPT || path.join(__dirname, '../chat-widget.js');
 const shell = '<meta name="viewport" content="width=device-width,initial-scale=1"><main id="sm-support" style="height:1800px"><div class="sh-hero">Support</div><div class="sh-quick"></div></main>';
 let browser;
-before(async () => { browser = await webkit.launch(); });
+before(async () => { browser = await playwright[engine].launch(engine === 'chromium' && process.env.CHROME_CHANNEL ? {channel:process.env.CHROME_CHANNEL} : {}); });
 after(async () => { await browser?.close(); });
 
 async function fixture(t, { url = shop+'/products/'+product, device, replies = ['ready'], storefront = shell } = {}) {
@@ -118,7 +121,8 @@ test('A delayed startup signal after closing keeps the launcher focused and the 
   await panel.waitFor({ state:'hidden' });
 
   // The frame is still alive and can finish starting while the shopper is back on the storefront.
-  await input.evaluate(el => el.ownerDocument.defaultView.announce());
+  // Chromium cannot resolve an iframe locator inside a closed dialog.
+  await page.frames().find(frame => frame.url().startsWith(worker)).evaluate(() => announce());
   await page.waitForFunction(() => document.querySelector('.smi-ai-recovery').hidden);
   assert.ok(await launcher.evaluate(el => el === document.activeElement));
   await launcher.click();

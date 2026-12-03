@@ -1,0 +1,19 @@
+<!doctype html><meta name="viewport" content="width=device-width,initial-scale=1">
+<form><textarea id="question" aria-label="Message"></textarea><button>Send</button></form>
+<script>
+// Isolated contract fixture for the deployed draft receiver. No network messages.
+const question=document.querySelector('#question');let busy=false,lastSampleDraft='',lastSampleId='';
+window.received=[];window.submissions=0;
+document.querySelector('form').onsubmit=e=>{e.preventDefault();window.submissions++};
+function announce(){parent.postMessage({type:'smi-chat-start-page',product:''},'https://simplymichigan.co')}
+addEventListener('message',event=>{
+ if(event.source!==parent||event.origin!=='https://simplymichigan.co'||event.data?.type!=='smi-chat-draft')return;
+ const {id,text}=event.data;
+ if(typeof id!=='string'||id.length>100||typeof text!=='string'||!text.trim()||text.length>300)return;
+ const duplicate=id===lastSampleId;
+ const accepted=duplicate||(!busy&&(!question.value.trim()||question.value===lastSampleDraft));
+ if(accepted&&!duplicate){question.value=text;lastSampleDraft=text;lastSampleId=id;question.focus({preventScroll:true})}
+ received.push({text,accepted});parent.postMessage({type:'smi-chat-draft-ready',id,accepted},event.origin);
+});
+if(!location.search.includes('silent'))announce();
+</script>

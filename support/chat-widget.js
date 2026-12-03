@@ -284,19 +284,25 @@
   const arrow='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M5 12h14m-5-5 5 5-5 5"/></svg>';
   card.innerHTML='<div id="contact-ai-option-a" class="widget design-a"><div class="widget-head"><div class="widget-icon">'+icon+'</div><div><h2 id="smi-ai-contact-title">Ask our AI support assistant</h2><p class="subtitle">Find the right part or troubleshoot your Sync system.</p></div></div><div class="examples"><p class="eyebrow">Try asking something like…</p><button type="button" class="bubble" aria-haspopup="dialog" aria-controls="smi-ai-dialog"><span class="question"></span></button><div class="carousel-bar"><div class="dots" role="group" aria-label="Sample questions">'+contactQuestions.map((q,i)=>'<button class="dot" type="button" aria-label="Show sample question '+(i+1)+'"></button>').join('')+'</div><button class="pause" type="button"></button></div></div><div class="actions"><a class="open-chat smi-ai-open" href="'+fullPageURL+'" target="_blank" rel="noopener" aria-haspopup="dialog" aria-controls="smi-ai-dialog">Open chat '+arrow+'</a><p class="widget-foot">Tap a sample question, or ask your own.</p></div></div>';
   const reduced=matchMedia('(prefers-reduced-motion: reduce)'),bubble=card.querySelector('.bubble'),text=card.querySelector('.question'),dots=[...card.querySelectorAll('.dot')],pause=card.querySelector('.pause');
-  let index=0,timer,transition,paused=reduced.matches,hover=false,focused=false;
+  let index=0,timer,transition,focusTimer,paused=reduced.matches,hover=false,focused=false;
   const events=new AbortController();
   function render(){text.textContent=contactQuestions[index];bubble.setAttribute('aria-label','Ask: '+contactQuestions[index]);dots.forEach((d,i)=>d.setAttribute('aria-pressed',String(i===index)));card.dataset.question=String(index);pause.innerHTML='<svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">'+(paused?'<path d="m5 3 8 5-8 5z"/>':'<rect x="4" y="3" width="2" height="10" rx="1"/><rect x="10" y="3" width="2" height="10" rx="1"/>')+'</svg>';pause.setAttribute('aria-label',paused?'Play sample questions':'Pause sample questions');pause.setAttribute('aria-pressed',String(paused))}
-  function cleanup(){clearTimeout(timer);clearTimeout(transition);events.abort()}
-  function schedule(){clearTimeout(timer);if(!paused&&!hover&&!focused&&!document.hidden&&!dialog?.open)timer=setTimeout(()=>{if(!card.isConnected){cleanup();return}change((index+1)%contactQuestions.length)},6500)}
-  function change(next,manual=false){clearTimeout(timer);clearTimeout(transition);card.classList.remove('changing');index=next;if(manual||reduced.matches){render();schedule();return}card.classList.add('changing');transition=setTimeout(()=>{render();card.classList.remove('changing');schedule()},220)}
+  function cancelTransition(){clearTimeout(transition);card.classList.remove('changing')}
+  function cleanup(){clearTimeout(timer);clearTimeout(focusTimer);cancelTransition();events.abort()}
+  function schedule(){clearTimeout(timer);if(!events.signal.aborted&&!paused&&!hover&&!focused&&!document.hidden&&!dialog?.open)timer=setTimeout(()=>{if(!card.isConnected){cleanup();return}change((index+1)%contactQuestions.length)},6500)}
+  function change(next,manual=false){
+   clearTimeout(timer);cancelTransition();
+   if(manual||reduced.matches){index=next;render();schedule();return}
+   card.classList.add('changing');
+   transition=setTimeout(()=>{if(!card.isConnected){cleanup();return}index=next;render();cancelTransition();schedule()},220);
+  }
   dots.forEach((d,i)=>d.addEventListener('click',()=>change(i,true)));
-  pause.addEventListener('click',()=>{paused=!paused;render();schedule()});
-  card.addEventListener('mouseenter',()=>{hover=true;schedule()});card.addEventListener('mouseleave',()=>{hover=false;schedule()});
-  card.addEventListener('focusin',()=>{focused=true;schedule()});card.addEventListener('focusout',()=>setTimeout(()=>{focused=card.contains(document.activeElement);schedule()},0));
+  pause.addEventListener('click',()=>{cancelTransition();paused=!paused;render();schedule()});
+  card.addEventListener('mouseenter',()=>{cancelTransition();hover=true;schedule()});card.addEventListener('mouseleave',()=>{hover=false;schedule()});
+  card.addEventListener('focusin',()=>{cancelTransition();focused=true;schedule()});card.addEventListener('focusout',()=>{clearTimeout(focusTimer);focusTimer=setTimeout(()=>{focused=card.contains(document.activeElement);schedule()},0)});
   document.addEventListener('visibilitychange',schedule,{signal:events.signal});
-  reduced.addEventListener('change',e=>{if(e.matches){paused=true;render();schedule()}},{signal:events.signal});
-  bubble.addEventListener('click',event=>{paused=true;render();schedule();pendingSample={id:crypto.randomUUID(),text:contactQuestions[index]};open(event);deliverSample()});
+  reduced.addEventListener('change',e=>{if(e.matches){cancelTransition();paused=true;render();schedule()}},{signal:events.signal});
+  bubble.addEventListener('click',event=>{const selectedQuestion=text.textContent;cancelTransition();paused=true;render();schedule();pendingSample={id:crypto.randomUUID(),text:selectedQuestion};open(event);deliverSample()});
   card.querySelector('.smi-ai-open').addEventListener('click',open);
   card.cleanupSamples=cleanup;render();schedule();return card;
  }
