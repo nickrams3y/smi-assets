@@ -10,8 +10,8 @@ const handlers = [...source.matchAll(/f\.addEventListener\("submit",function\(e\
 assert.equal(handlers.length, 2);
 let checks = 0;
 for (const route of ['home', 'guide', 'upgrades', 'apims']) {
- for (const [make, model, year] of [['Lincoln','MKX',2015],['Lincoln','MKX',2016],['Lincoln','MKX',2017],['Ford','Fusion',2016],['Lincoln','MKZ',2016]]) {
-  for (const system of ['8', '3', 'u']) {
+ for (const [make, model, year] of [['Lincoln','MKX',2015],['Lincoln','MKX',2016],['Lincoln','MKX',2017],['Ford','Fusion',2016],['Lincoln','MKZ',2016], ...Array.from({length:9}, (_,i)=>['Ford','Mustang',2015+i])]) {
+  for (const system of (model==='Mustang'?['4','8','3','u']:['8','3','u'])) {
    let result;
    const context = { b:{value:make},m:{value:model},y:{value:String(year)},s:{value:system},
     isApim:route==='apims',key:()=>model,has12:()=>false,
@@ -21,7 +21,14 @@ for (const route of ['home', 'guide', 'upgrades', 'apims']) {
    vm.runInContext('(function(e){'+handlers[route==='home'?0:1][1]+'})({preventDefault(){}})',context);
    assert.ok(result, `${route} ${model} ${year} ${system}`);
    const urls = result.links.map(x=>x[1]);
-   if(system==='8' && year<=2016){
+   if(model==='Mustang'){
+    const early = system==='4' && year<=2018;
+    const late = system==='4' && year>=2019 && year<=2022;
+    assert.equal(urls.includes(context.P+'2015-2018-mustang-4-to-8-complete-sync-3-upgrade-kit'),early);
+    assert.equal(urls.includes(context.U.m4),late);
+    if(system==='4')assert.equal(urls.includes(context.U.lite),year>=2019);
+    if(early)assert.equal(urls.length,1);
+   } else if(system==='8' && year<=2016){
     assert.ok(urls.includes(context.U.n) && urls.includes(context.U.y), 'Sync 2 needs both complete kits');
     assert.ok(!urls.includes(context.U.an) && !urls.includes(context.U.ax), 'APIM alone cannot upgrade Sync 2');
     if(model==='MKX' && route!=='apims')assert.match(result.description,/recessed display/);

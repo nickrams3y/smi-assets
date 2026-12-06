@@ -708,7 +708,7 @@ F.Lincoln.Navigator[2]={2015:"Standard"};
 /* Confirmed standard replacement display for 2019–2023 Ranger. */
 F.Ford.Ranger[2]="Standard";
 A=F;
-var P="https://simplymichigan.co/products/",U={n:P+"ford-lincoln-sync-3-apim-and-screen-complete-upgrade-kit-without-navigation",y:P+"ford-lincoln-sync-3-apim-and-screen-complete-upgrade-kit-with-navigation",t:P+"ford-f-150-f-250-sync-3-8-to-12-screen-upgrade-kit",s:P+"ford-sync-3-apim-and-screen-complete-upgrade-kit-for-fiesta-transit",f1314:P+"2013-2014-f-150-4-to-8-complete-sync-3-upgrade-kit",f1517:P+"2015-2017-f-150-4-to-8-complete-sync-3-upgrade-kit",f4:P+"2018-2020-f-150-4-to-8-complete-sync-3-upgrade-kit",sd1719:P+"2017-2019-f-250-f-350-super-duty-4-to-8-complete-sync-3-upgrade-kit",sd4:P+"2020-2022-f-250-350-super-duty-4-to-8-complete-sync-3-upgrade-kit",m4:P+"2019-2022-mustang-4-to-8-complete-sync-3-upgrade-kit",r4:P+"2019-2023-ranger-4-to-8-complete-sync-3-upgrade-kit",an:P+"ford-lincoln-sync-3-apim-replacement-with-navigation",ax:P+"ford-lincoln-sync-3-apim-replacement-without-navigation",lite:P+"ford-sync-3-lite-apim-replacement-for-4-non-touchscreen-systems",ds:P+"sync-3-display-screen-replacement-standard",dr:P+"sync-3-display-screen-replacement-recessed",d4:P+"sync-4-8-46-display-with-sync-3-conversion-bracket",acm:P+"audio-control-module-acm-receiver",g:"https://simplymichigan.co/support#article=104443-4-to-8-conversion-overview",e:"https://simplymichigan.co/upgrade_guide",c:"https://simplymichigan.co/contact-us"};
+var P="https://simplymichigan.co/products/",U={n:P+"ford-lincoln-sync-3-apim-and-screen-complete-upgrade-kit-without-navigation",y:P+"ford-lincoln-sync-3-apim-and-screen-complete-upgrade-kit-with-navigation",t:P+"ford-f-150-f-250-sync-3-8-to-12-screen-upgrade-kit",s:P+"ford-sync-3-apim-and-screen-complete-upgrade-kit-for-fiesta-transit",f1314:P+"2013-2014-f-150-4-to-8-complete-sync-3-upgrade-kit",f1517:P+"2015-2017-f-150-4-to-8-complete-sync-3-upgrade-kit",f4:P+"2018-2020-f-150-4-to-8-complete-sync-3-upgrade-kit",sd1719:P+"2017-2019-f-250-f-350-super-duty-4-to-8-complete-sync-3-upgrade-kit",sd4:P+"2020-2022-f-250-350-super-duty-4-to-8-complete-sync-3-upgrade-kit",m1518:P+"2015-2018-mustang-4-to-8-complete-sync-3-upgrade-kit",m4:P+"2019-2022-mustang-4-to-8-complete-sync-3-upgrade-kit",r4:P+"2019-2023-ranger-4-to-8-complete-sync-3-upgrade-kit",an:P+"ford-lincoln-sync-3-apim-replacement-with-navigation",ax:P+"ford-lincoln-sync-3-apim-replacement-without-navigation",lite:P+"ford-sync-3-lite-apim-replacement-for-4-non-touchscreen-systems",ds:P+"sync-3-display-screen-replacement-standard",dr:P+"sync-3-display-screen-replacement-recessed",d4:P+"sync-4-8-46-display-with-sync-3-conversion-bracket",acm:P+"audio-control-module-acm-receiver",g:"https://simplymichigan.co/support#article=104443-4-to-8-conversion-overview",e:"https://simplymichigan.co/upgrade_guide",c:"https://simplymichigan.co/contact-us"};
 /* Product-card presentation only: the existing finder branches remain authoritative. */
 var FINDER_CATALOG={},FINDER_CONTENT=null;
 var FINDER_HUB = P+"sync-3-usb-hub-with-built-in-wireless-apple-carplay-android-auto-and-pd-30w-fast-charging";
@@ -716,7 +716,7 @@ var FINDER_HUB = P+"sync-3-usb-hub-with-built-in-wireless-apple-carplay-android-
 function finderLoadCatalog(){
  if(FINDER_CONTENT)return true;
  var el=document.getElementById('sm-finder-catalog-data');if(!el)return false;
- try{var content=JSON.parse(el.textContent);content.products.forEach(function(row){var url=row[0]==='hub'?FINDER_HUB:U[row[0]];if(url)FINDER_CATALOG[url]={sku:row[1],title:row[2],description:row[3],image:'https://d2j6dbq0eux0bg.cloudfront.net/images/20154142/products/'+row[4]}});FINDER_CONTENT=content;return true}catch(e){return false}
+ try{var content=JSON.parse(el.textContent);content.products.forEach(function(row){var url=row[0]==='hub'?FINDER_HUB:U[row[0]];if(url)FINDER_CATALOG[url]={sku:row[1],title:row[2],description:row[3],image:'https://d2j6dbq0eux0bg.cloudfront.net'+(row[4].startsWith('/')?row[4]:'/images/20154142/products/'+row[4])}});FINDER_CONTENT=content;return true}catch(e){return false}
 }
 var finderPrices={},finderPriceQueue=[],finderPriceActive=0;
 function finderEscape(value){return String(value).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
@@ -777,6 +777,7 @@ function conversionKit(make,model,year){
   if(year>=2015&&year<=2017)return {name:"F-150",url:U.f1517,twelve:true};
   if(year>=2018&&year<=2020)return {name:"F-150",url:U.f4,twelve:true}
  }
+ if(model==="Mustang"&&year>=2015&&year<=2018)return {name:"Mustang",url:U.m1518,twelve:false};
  if(model==="Mustang"&&year>=2019&&year<=2022)return {name:"Mustang",url:U.m4,twelve:false};
  if(model==="Ranger"&&year>=2019&&year<=2023)return {name:"Ranger",url:U.r4,twelve:false};
  if((model==="F-250"||model==="F-350"||model==="F-450")&&year>=2017&&year<=2019)return {name:"Super Duty",url:U.sd1719,twelve:model!=="F-450"};
