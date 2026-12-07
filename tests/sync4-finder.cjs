@@ -9,7 +9,8 @@ function section(start, end) {
   return source.slice(a,b);
 }
 const script = [
-  section('var sync4Ranges=', 'function legacyFits').replace('var legacyFord=finderVehicles(A).Ford;', ''),
+  section('var D={Ford:', '/* Product-card presentation'),
+  section('var SYSTEM_IMAGE_ROOT=', 'function home()'),
   section('var finderPrices=', 'function finderCard('),
   section('function finderUpdatePrice(', 'function finderHydrate('),
   section(source.includes('function sync4Years(') ? 'function sync4Years(' : 'function sync4Models(', 'function init()')
@@ -23,6 +24,30 @@ for (const engine of [chromium, webkit]) {
     await page.route('https://example.test/**', route => route.fulfill({contentType:'text/html',body:'<body></body>'}));
     await page.goto('https://example.test/products/ford-sync-4-apim-replacement-with-navigation-8-display');
     await page.addScriptTag({content:script});
+    await t.test('year changes filter both picker cards and native options', async () => {
+      await page.route('**/system-selector/**', route=>route.abort());
+      await page.evaluate(() => {
+        document.body.innerHTML='<form><input id="fit-brand" value="Ford"><input id="fit-model" value="F-150"><input id="fit-year" value="2015"><label><select id="fit-system">'+
+          ['','8','3','4','u'].map(v=>'<option value="'+v+'">'+v+'</option>').join('')+'</select></label></form>';
+        const select=document.querySelector('select'), refresh=visualSystemPicker(select);
+        select.value='8';
+        window.optionsFor=(model,year)=>{
+          document.querySelector('#fit-model').value=model;
+          document.querySelector('#fit-year').value=year;
+          refresh();
+          return [Array.from(document.querySelectorAll('[data-system]'),e=>e.dataset.system).join(' '),
+            Array.from(select.options).filter(o=>!o.disabled&&!o.hidden&&o.value).map(o=>o.value).sort().join(' '),select.value];
+        };
+      });
+      for(const [model,year,expected] of [
+        ['F-150',2022,'s4non s4nav s412 s412non u'],['F-150',2024,'s412 s412non u'],
+        ['F-150',2020,'3 4 u'],['F-150',2015,'8 3 4 u'],['F-250',2022,'3 4 s412 s412non u'],
+        ['Transit',2023,'4 s412 s412non u'],['Escape',2023,'s4non s4nav u']
+      ]) {
+        assert.deepEqual(await page.evaluate(([m,y])=>optionsFor(m,y),[model,year]),
+          [expected,expected.split(' ').sort().join(' '),''],model+' '+year);
+      }
+    });
     await t.test('timeout retries with a fresh signal and returns the verified USD price', async () => {
       const result = await page.evaluate(async () => {
         document.body.innerHTML='<span data-sm-finder-price="/module"></span>';

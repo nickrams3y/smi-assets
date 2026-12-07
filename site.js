@@ -992,16 +992,25 @@ function visualSystemPicker(s){
  var syncChoices=[["s4non",'8" Sync 4',"Without factory navigation","sync-4-8.jpg"],["s4nav",'8" Sync 4',"With factory navigation","sync-4-8-nav.jpg"],["s412",'12" Sync 4',"With factory navigation","sync-4-12.jpg"],["s412non",'12" Sync 4',"Without factory navigation","sync-4-12.jpg"]];
  syncChoices.forEach(function(choice){s.add(new Option(choice[1]+" "+choice[2],choice[0]))});
  function available(){
-  var model=field("model"),year=+field("year");
-  if(!year||field("brand")!=="Ford")return legacyChoices;
-  var current=legacyFits(model,year)?legacyChoices.slice(0,-1):[];
-  if(sync4Fits(model,year,8))current.push(syncChoices[0],syncChoices[1]);
-  if(sync4Fits(model,year,12))current.push(syncChoices[2],syncChoices[3]);
+  var make=field("brand"),model=field("model"),year=+field("year");
+  if(!year)return legacyChoices;
+  var sync2=(D[make]||{})[model],eight=make==="Ford"&&sync4Fits(model,year,8),twelve=make==="Ford"&&sync4Fits(model,year,12);
+  var current=[];
+  if(sync2&&year>=sync2[0]&&year<=sync2[1])current.push(legacyChoices[0]);
+  // Catalog coverage includes earlier conversions. Only some factory systems overlap Sync 4.
+  var superDuty=year===2022&&/^F-(250|350|450)$/.test(model);
+  if((!eight&&!twelve)||superDuty){
+   current.push(legacyChoices[1],legacyChoices[2])
+  }else if(L[model]&&year>=L[model][0]&&year<=L[model][1]){
+   current.push(legacyChoices[2])
+  }
+  if(eight)current.push(syncChoices[0],syncChoices[1]);
+  if(twelve)current.push(syncChoices[2],syncChoices[3]);
   return current.concat(legacyChoices.slice(-1))
  }
- var choices=available();
+ var choices=[];
  function cards(){return choices.map(function(x){return '<button type="button" class="sm-system-card" data-system="'+x[0]+'" role="radio" aria-checked="false">'+(x[3]?'<img src="'+SYSTEM_IMAGE_ROOT+x[3]+'" '+(x[0].startsWith("s4")?'style="aspect-ratio:auto" ':'')+'alt="" loading="lazy" decoding="async">':'')+'<span><strong>'+x[1]+'</strong><small>'+x[2]+'</small></span></button>'}).join("")}
- s.required=false;s.classList.add("sm-system-native");if(label)label.classList.add("sm-system-field-native");group.className="sm-system-picker";group.innerHTML='<span class="sm-system-picker__label">Current system</span><button type="button" class="sm-system-picker__trigger" aria-haspopup="dialog" aria-expanded="false"><img class="sm-system-picker__thumb" alt="" hidden><span class="sm-system-picker__value"><strong>Select system</strong><small>Tap to view pictures</small></span><span class="sm-system-picker__chevron" aria-hidden="true"></span></button>';dialog.className="sm-system-dialog";dialog.setAttribute("aria-labelledby","sm-system-dialog-title");dialog.innerHTML='<div class="sm-system-dialog__panel"><div class="sm-system-dialog__header"><div><h3 id="sm-system-dialog-title">Select your current system</h3><p>Match your factory screen and navigation. If you’re unsure, choose “Not sure.”</p></div><button type="button" class="sm-system-dialog__close" aria-label="Close">&times;</button></div><div class="sm-system-picker__choices" role="radiogroup" aria-label="Current system">'+cards()+'</div></div>';if(label)label.insertAdjacentElement("afterend",group);else s.insertAdjacentElement("afterend",group);document.body.appendChild(dialog);
+ s.required=false;s.classList.add("sm-system-native");if(label)label.classList.add("sm-system-field-native");group.className="sm-system-picker";group.innerHTML='<span class="sm-system-picker__label">Current system</span><button type="button" class="sm-system-picker__trigger" aria-haspopup="dialog" aria-expanded="false"><img class="sm-system-picker__thumb" alt="" hidden><span class="sm-system-picker__value"><strong>Select system</strong><small>Tap to view pictures</small></span><span class="sm-system-picker__chevron" aria-hidden="true"></span></button>';dialog.className="sm-system-dialog";dialog.setAttribute("aria-labelledby","sm-system-dialog-title");dialog.innerHTML='<div class="sm-system-dialog__panel"><div class="sm-system-dialog__header"><div><h3 id="sm-system-dialog-title">Select your current system</h3><p>Match your factory screen and navigation. If you’re unsure, choose “Not sure.”</p></div><button type="button" class="sm-system-dialog__close" aria-label="Close">&times;</button></div><div class="sm-system-picker__choices" role="radiogroup" aria-label="Current system"></div></div>';if(label)label.insertAdjacentElement("afterend",group);else s.insertAdjacentElement("afterend",group);document.body.appendChild(dialog);
  var trigger=group.querySelector(".sm-system-picker__trigger"),thumb=group.querySelector(".sm-system-picker__thumb"),value=group.querySelector(".sm-system-picker__value"),chevron=group.querySelector(".sm-system-picker__chevron"),homeField=s.id==="sm-home-fit-system",set=function(el,k,v){el.style.setProperty(k,v,"important")};
  set(group,"grid-column","auto");set(group,"min-width","0");[["display","flex"],["width","100%"],["min-width","0"],["height",homeField?"44px":"46px"],["min-height",homeField?"44px":"46px"],["grid-column","auto"],["justify-self","stretch"],["justify-content","flex-start"],["align-items","center"],["margin","0"],["padding",homeField?"0 32px 0 11px":"0 36px 0 12px"],["border",homeField?"1px solid #cfcfcf":"1px solid #b9c0c7"],["border-radius",homeField?"7px":"8px"],["background","#fff"],["color","#222"],["box-shadow","none"],["text-align","left"]].forEach(function(x){set(trigger,x[0],x[1])});set(thumb,"display","none");set(value,"white-space","nowrap");set(value,"overflow","hidden");set(value.querySelector("small"),"display","none");set(value.querySelector("strong"),"overflow","hidden");set(value.querySelector("strong"),"text-overflow","ellipsis");set(value.querySelector("strong"),"font-weight",homeField?"700":"400");chevron.textContent="▾";[["width","auto"],["height","auto"],["top","50%"],["right","14px"],["margin","-7px 0 0"],["border","0"],["transform","none"],["font-size","14px"],["line-height","1"]].forEach(function(x){set(chevron,x[0],x[1])});
  function close(){if(dialog.open)dialog.close();trigger.setAttribute("aria-expanded","false")}
@@ -1009,8 +1018,11 @@ function visualSystemPicker(s){
   var next=available();
   if(next.length!==choices.length||next.some(function(x,i){return x!==choices[i]})){
    choices=next;dialog.querySelector(".sm-system-picker__choices").innerHTML=cards();
-   if(!choices.some(function(x){return x[0]===s.value}))s.value=""
+   Array.from(s.options).forEach(function(option){
+    if(option.value)option.hidden=option.disabled=!choices.some(function(x){return x[0]===option.value})
+   });
   }
+  if(s.value&&!choices.some(function(x){return x[0]===s.value}))s.value="";
   var off=s.disabled,selected=choices.find(function(x){return s.value===x[0]});group.classList.toggle("is-disabled",off);trigger.disabled=off;set(trigger,"background",off?"#f1f1f1":"#fff");set(trigger,"color",off?"#777":"#222");set(value.querySelector("strong"),"color",off?"#777":"#222");dialog.querySelectorAll(".sm-system-card").forEach(function(b){var on=s.value===b.dataset.system;b.classList.toggle("is-selected",on);b.setAttribute("aria-checked",on?"true":"false")});if(selected){if(selected[3])thumb.src=SYSTEM_IMAGE_ROOT+selected[3];else thumb.removeAttribute("src");thumb.hidden=!selected[3];value.querySelector("strong").textContent=selected[1]+(!selected[0].startsWith("s4")?"":selected[0]==="s4non"||selected[0]==="s412non"?" · No nav":" · Nav");value.querySelector("small").textContent=selected[2]}else{thumb.removeAttribute("src");thumb.hidden=true;value.querySelector("strong").textContent="Select system";value.querySelector("small").textContent=off?"Complete the fields above first":"Tap to view pictures"}}
  trigger.addEventListener("click",function(){if(trigger.disabled)return;trigger.setAttribute("aria-expanded","true");dialog.showModal()});dialog.addEventListener("click",function(e){var b=e.target.closest(".sm-system-card");if(b){s.value=b.dataset.system;s.dispatchEvent(new Event("input",{bubbles:true}));s.dispatchEvent(new Event("change",{bubbles:true}));refresh();close();return}if(e.target===dialog||e.target.closest(".sm-system-dialog__close"))close()});dialog.addEventListener("close",function(){trigger.setAttribute("aria-expanded","false")});s.addEventListener("change",function(){refresh();var result=document.getElementById(s.id.replace(/system$/,"result"));if(result)result.hidden=true});group.smRefresh=refresh;refresh();return refresh
 }
