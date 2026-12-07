@@ -10,6 +10,26 @@ const handlers = [...source.matchAll(/f\.addEventListener\("submit",function\(e\
 assert.equal(handlers.length, 2);
 let checks = 0;
 for (const route of ['home', 'guide', 'upgrades', 'apims']) {
+ for (const [model,year,system,expected] of [
+  ['Expedition MAX',2021,'4','lite'],['Expedition MAX',2022,'s412','s412'],
+  ['Expedition',2024,'s412non','c'],['Expedition MAX',2025,'s412','c'],
+  ['F-150',2021,'s4non','s4non'],['F-150',2023,'s4nav','s4nav'],['F-150',2024,'s4nav','c'],
+  ['F-150 Lightning',2025,'s412','s412'],['F-150 Lightning',2025,'3','c'],
+  ['F-250',2022,'s4nav','c'],['F-350',2022,'s412','s412'],['F-450',2023,'s4non','s4non'],
+  ['E-Transit',2026,'s412','s412'],['Transit',2022,'s412','s412'],
+  ['Escape',2023,'s412','c'],['Escape',2026,'s4nav','s4nav'],
+  ['Bronco',2023,'s4non','s4non'],['Bronco',2024,'s4non','c'],['Bronco',2026,'s412','s412']
+ ]) {
+  let urls;
+  const context={b:{value:'Ford'},m:{value:model},y:{value:String(year)},s:{value:system},
+   isApim:route==='apims',key:()=>model,show:(title,description,links)=>{urls=links.map(x=>x[1])}};
+  vm.createContext(context);
+  vm.runInContext(tables+helpers+'\nvar V=F;function base(){return F[b.value][m.value]}',context);
+  vm.runInContext('(function(e){'+handlers[route==='home'?0:1][1]+'})({preventDefault(){}})',context);
+  assert.ok(context.U[expected] && urls[0]===context.U[expected],route+' '+model+' '+year+' '+system);
+  if(expected!=='lite')assert.equal(urls.length,1);
+  checks++;
+ }
  for (const [make, model, year] of [['Lincoln','MKX',2015],['Lincoln','MKX',2016],['Lincoln','MKX',2017],['Ford','Fusion',2016],['Lincoln','MKZ',2016], ...Array.from({length:9}, (_,i)=>['Ford','Mustang',2015+i])]) {
   for (const system of (model==='Mustang'?['4','8','3','u']:['8','3','u'])) {
    let result;

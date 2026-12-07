@@ -665,7 +665,9 @@ let profile=s.includes("sync-3-usb-hub")
  : {headings:["Vehicle Details","Optional Upgrades"],start:/extended warranty|simplycare|connectivity upgrade|upgrade to hd sync 4 display|4(?:"|-inch)?\s*to\s*8/};
 let c=titles.findIndex(title=>profile.start.test(title)),p=profile.headings;
 if(c<0)c=r.length;
-i.querySelectorAll(".sm-po-section-heading,.sm-po-section-intro").forEach(e=>e.remove());let f=s.includes("8-to-12")?r.findIndex(e=>/did you read the entire product page/.test(a((e.querySelector(".details-product-option__title")||e.querySelector("label")||{}).textContent))):-1;f<=c&&(f=-1);p.push("Review & Confirm");let d=!1;r.forEach((e,o)=>{if(0===o||o===c||o===f){let s=t("h3"),a=o===f?3:o?2:1;if(s.className="sm-po-section-heading",s.innerHTML=`<span class=sm-po-step-number>${a}</span><span>${p[a-1]}</span>`,i.insertBefore(s,e),!o&&c>0){let o=t("p");o.className="sm-po-section-intro",i.insertBefore(o,e)}}let l=e.querySelector(".details-product-option__title")||e.querySelector("label"),n=a(l&&l.textContent);e.classList.add("sm-po-card"),e.classList.toggle("sm-po-hub-size-confirmation",s.includes("sync-3-usb-hub")&&/measured.*usb hub/.test(n)),e.dataset.smPoKind=/replacement usb hub|which usb hub/.test(n)?"conditional":(s.includes("apim-and-screen")||s.includes("2015-2018-mustang-4-to-8")||s.includes("2019-2022-mustang-4-to-8")||s.includes("2019-2023-ranger-4-to-8")||s.includes("2017-2019-f-250-f-350-super-duty-4-to-8")||s.includes("2013-2014-f-150-4-to-8")||s.includes("2015-2017-f-150-4-to-8")||s.includes("2018-2020-f-150-4-to-8")||s.includes("2020-2022-f-250-350-super-duty-4-to-8"))&&o>=c||/4(?:"|-inch)?\s*to\s*8|simplycare|extended warranty|wireless|connectivity upgrade|authentic usb-c|upload a (?:picture|vin)/.test(n)?"optional":"required",e.dataset.smNote="vehicle model"===n?"vehicle":"vin"===n?"vin":s.includes("apim-and-screen")&&/choose your display/.test(n)?"display":/connectivity upgrade/.test(n)?"connectivity":/upload a vin/.test(n)?"vin-photo":"";let r=/upgrade path/.test(n)?"u":/bezel and trim color/.test(n)?"r":/choose your display/.test(n)?"d":/extended warranty|simplycare/.test(n)?"s":/4(?:"|-inch)?\s*to\s*8/.test(n)?"v":!d&&/connectivity upgrade|built-in wireless/.test(n)?"c":"";if(r&&l&&!l.querySelector(".sm-po-help-button")){d=d||"c"===r;let e=t("button");e.type="button",e.className="sm-po-help-button",e.dataset.help=r,e.textContent="?",l.append(e)}let u=/^vehicle model$/.test(n)?"Select your vehicle":/^model year$/.test(n)?"Select model year":/choose your display/.test(n)?"Select your display type":"vin"===n?"Enter your 17 character VIN":"",m=u&&e.querySelector(".form-control__placeholder-inner");m&&(m.textContent=u)}),i.dataset.sm=s,i.smOptionsState={path:s,rows:r,titles:titles,additions:[...i.querySelectorAll(".sm-po-section-heading,.sm-po-section-intro,.sm-po-help-button")]} }e.addEventListener("click",o=>{let a=o.target.closest(".sm-po-help-button");if(a){o.preventDefault(),o.stopPropagation();let l=a.dataset.help,n=e.querySelector(".sm-po-dialog");n||(n=t("dialog"),n.className="sm-po-dialog",e.body.append(n)),n.dataset.help=l,n.innerHTML=`<div class=sm-po-dialog__header><h2 class=sm-po-dialog__title>${s[l]}</h2><button type=button class=sm-po-dialog__close aria-label=Close>×</button></div><div class=sm-po-dialog__body>${"<p class=sm-po-copy><b></b><span></span></p>".repeat(3)}<a class=sm-po-dialog__link href=https://simplymichigan.co/support#article=104443-4-to-8-conversion-overview target=_blank>Read the conversion overview</a></div>`;if(l==="r"){
+i.querySelectorAll(".sm-po-section-heading,.sm-po-section-intro").forEach(e=>e.remove());let f=s.includes("8-to-12")?r.findIndex(e=>/did you read the entire product page/.test(a((e.querySelector(".details-product-option__title")||e.querySelector("label")||{}).textContent))):-1;f<=c&&(f=-1);p.push("Review & Confirm");let d=!1;r.forEach((e,o)=>{if(0===o||o===c||o===f){let s=t("h3"),a=o===f?3:o?2:1;if(s.className="sm-po-section-heading",s.innerHTML=`<span class=sm-po-step-number>${a}</span><span>${p[a-1]}</span>`,i.insertBefore(s,e),!o&&c>0){let o=t("p");o.className="sm-po-section-intro",i.insertBefore(o,e)}}let l=e.querySelector(".details-product-option__title")||e.querySelector("label"),n=a(l&&l.textContent);e.classList.add("sm-po-card"),e.classList.toggle("sm-po-hub-size-confirmation",s.includes("sync-3-usb-hub")&&/measured.*usb hub/.test(n)),e.dataset.smPoKind=/replacement usb hub|which usb hub/.test(n)?"conditional":(s.includes("apim-and-screen")||s.includes("2015-2018-mustang-4-to-8")||s.includes("2019-2022-mustang-4-to-8")||s.includes("2019-2023-ranger-4-to-8")||s.includes("2017-2019-f-250-f-350-super-duty-4-to-8")||s.includes("2013-2014-f-150-4-to-8")||s.includes("2015-2017-f-150-4-to-8")||s.includes("2018-2020-f-150-4-to-8")||s.includes("2020-2022-f-250-350-super-duty-4-to-8"))&&o>=c||/4(?:"|-inch)?\s*to\s*8|simplycare|extended warranty|wireless|connectivity upgrade|authentic usb-c|upload a (?:picture|vin)/.test(n)?"optional":"required",e.dataset.smNote="vehicle model"===n?"vehicle":"vin"===n?"vin":s.includes("apim-and-screen")&&/choose your display/.test(n)?"display":/connectivity upgrade/.test(n)?"connectivity":/upload a vin/.test(n)?"vin-photo":"";let r=/upgrade path/.test(n)?"u":/bezel and trim color/.test(n)?"r":/choose your display/.test(n)?"d":/extended warranty|simplycare/.test(n)?"s":/4(?:"|-inch)?\s*to\s*8/.test(n)?"v":!d&&/connectivity upgrade|built-in wireless/.test(n)?"c":"";if(r&&l&&!l.querySelector(".sm-po-help-button")){d=d||"c"===r;let e=t("button");e.type="button",e.className="sm-po-help-button",e.dataset.help=r,e.textContent="?",l.append(e)}let u=/^vehicle model$/.test(n)?"Select your vehicle":/^model year$/.test(n)?"Select model year":/choose your display/.test(n)?"Select your display type":"vin"===n?"Enter your 17 character VIN":"",m=u&&e.querySelector(".form-control__placeholder-inner");m&&(m.textContent=u)}),i.dataset.sm=s,i.smOptionsState={path:s,rows:r,titles:titles,additions:[...i.querySelectorAll(".sm-po-section-heading,.sm-po-section-intro,.sm-po-help-button")]} }e.addEventListener("click",o=>{let a=o.target.closest(".sm-po-help-button");if(a){o.preventDefault(),o.stopPropagation();let l=a.dataset.help,n=e.querySelector(".sm-po-dialog");n||(n=t("dialog"),n.className="sm-po-dialog",e.body.append(n)),n.dataset.help=l,n.innerHTML=`<div class=sm-po-dialog__header><h2 class=sm-po-dialog__title>${s[l]}</h2><button type=button class=sm-po-dialog__close aria-label=Close>×</button></div><div class=sm-po-dialog__body>${"<p class=sm-po-copy><b></b><span></span></p>".repeat(3)}<a class=sm-po-dialog__link href=https://simplymichigan.co/support#article=104443-4-to-8-conversion-overview target=_blank>Read the conversion overview</a></div>`;if(l==="s"&&location.pathname.includes("/ford-sync-4-apim-replacement-")){
+ n.querySelector(".sm-po-dialog__body").textContent="SimplyCare adds 2 years to the included 1 year hardware warranty for a total of 3 years.";
+}else if(l==="r"){
  let source=e.getElementById("sm-trim-color-guide"),content=source&&source.querySelector(".sm-trim-guide-content");
  if(content){
   n.querySelector(".sm-po-dialog__title").textContent=source.getAttribute("data-sm-help-title");
@@ -707,8 +709,29 @@ Object.keys(F).forEach(function(make){Object.keys(F[make]).forEach(function(mode
 F.Lincoln.Navigator[2]={2015:"Standard"};
 /* Confirmed standard replacement display for 2019–2023 Ranger. */
 F.Ford.Ranger[2]="Standard";
+// Factory screen applications only. Navigation and screen size must both match.
+var sync4Ranges={
+  8:{Bronco:[2021,2023],Escape:[2023,2026],"F-150":[2021,2023],"F-250":[2023,2026],"F-350":[2023,2026],"F-450":[2023,2026]},
+  12:{Bronco:[2021,2026],Expedition:[2022,2024],"Expedition MAX":[2022,2024],"F-150":[2021,2026],"F-150 Lightning":[2022,2025],"F-250":[2022,2026],"F-350":[2022,2026],"F-450":[2022,2026],Transit:[2022,2026],"E-Transit":[2022,2026]}
+};
+var legacyFord=finderVehicles(A).Ford;
+function sync4Fits(model,year,size){
+ var range=sync4Ranges[size][model];
+ return !!range&&year>=range[0]&&year<=range[1]
+}
+function legacyFits(model,year){
+ var range=legacyFord[model];
+ return !!range&&year>=range[0]&&year<=range[1]
+}
+Object.values(sync4Ranges).forEach(function(models){
+ Object.keys(models).forEach(function(model){
+  var range=models[model],old=F.Ford[model];
+  if(old)old[1]=Math.max(old[1],range[1]);
+  else F.Ford[model]=[range[0],range[1],"Unverified"]
+ })
+});
 A=F;
-var P="https://simplymichigan.co/products/",U={n:P+"ford-lincoln-sync-3-apim-and-screen-complete-upgrade-kit-without-navigation",y:P+"ford-lincoln-sync-3-apim-and-screen-complete-upgrade-kit-with-navigation",t:P+"ford-f-150-f-250-sync-3-8-to-12-screen-upgrade-kit",s:P+"ford-sync-3-apim-and-screen-complete-upgrade-kit-for-fiesta-transit",f1314:P+"2013-2014-f-150-4-to-8-complete-sync-3-upgrade-kit",f1517:P+"2015-2017-f-150-4-to-8-complete-sync-3-upgrade-kit",f4:P+"2018-2020-f-150-4-to-8-complete-sync-3-upgrade-kit",sd1719:P+"2017-2019-f-250-f-350-super-duty-4-to-8-complete-sync-3-upgrade-kit",sd4:P+"2020-2022-f-250-350-super-duty-4-to-8-complete-sync-3-upgrade-kit",m1518:P+"2015-2018-mustang-4-to-8-complete-sync-3-upgrade-kit",m4:P+"2019-2022-mustang-4-to-8-complete-sync-3-upgrade-kit",r4:P+"2019-2023-ranger-4-to-8-complete-sync-3-upgrade-kit",an:P+"ford-lincoln-sync-3-apim-replacement-with-navigation",ax:P+"ford-lincoln-sync-3-apim-replacement-without-navigation",lite:P+"ford-sync-3-lite-apim-replacement-for-4-non-touchscreen-systems",ds:P+"sync-3-display-screen-replacement-standard",dr:P+"sync-3-display-screen-replacement-recessed",d4:P+"sync-4-8-46-display-with-sync-3-conversion-bracket",acm:P+"audio-control-module-acm-receiver",g:"https://simplymichigan.co/support#article=104443-4-to-8-conversion-overview",e:"https://simplymichigan.co/upgrade_guide",c:"https://simplymichigan.co/contact-us"};
+var P="https://simplymichigan.co/products/",U={s4non:P+"ford-sync-4-apim-replacement-without-navigation-8-display",s4nav:P+"ford-sync-4-apim-replacement-with-navigation-8-display",s412:P+"ford-sync-4-apim-replacement-with-navigation-12-display",n:P+"ford-lincoln-sync-3-apim-and-screen-complete-upgrade-kit-without-navigation",y:P+"ford-lincoln-sync-3-apim-and-screen-complete-upgrade-kit-with-navigation",t:P+"ford-f-150-f-250-sync-3-8-to-12-screen-upgrade-kit",s:P+"ford-sync-3-apim-and-screen-complete-upgrade-kit-for-fiesta-transit",f1314:P+"2013-2014-f-150-4-to-8-complete-sync-3-upgrade-kit",f1517:P+"2015-2017-f-150-4-to-8-complete-sync-3-upgrade-kit",f4:P+"2018-2020-f-150-4-to-8-complete-sync-3-upgrade-kit",sd1719:P+"2017-2019-f-250-f-350-super-duty-4-to-8-complete-sync-3-upgrade-kit",sd4:P+"2020-2022-f-250-350-super-duty-4-to-8-complete-sync-3-upgrade-kit",m1518:P+"2015-2018-mustang-4-to-8-complete-sync-3-upgrade-kit",m4:P+"2019-2022-mustang-4-to-8-complete-sync-3-upgrade-kit",r4:P+"2019-2023-ranger-4-to-8-complete-sync-3-upgrade-kit",an:P+"ford-lincoln-sync-3-apim-replacement-with-navigation",ax:P+"ford-lincoln-sync-3-apim-replacement-without-navigation",lite:P+"ford-sync-3-lite-apim-replacement-for-4-non-touchscreen-systems",ds:P+"sync-3-display-screen-replacement-standard",dr:P+"sync-3-display-screen-replacement-recessed",d4:P+"sync-4-8-46-display-with-sync-3-conversion-bracket",acm:P+"audio-control-module-acm-receiver",g:"https://simplymichigan.co/support#article=104443-4-to-8-conversion-overview",e:"https://simplymichigan.co/upgrade_guide",c:"https://simplymichigan.co/contact-us"};
 /* Product-card presentation only: the existing finder branches remain authoritative. */
 var FINDER_CATALOG={},FINDER_CONTENT=null;
 var FINDER_HUB = P+"sync-3-usb-hub-with-built-in-wireless-apple-carplay-android-auto-and-pd-30w-fast-charging";
@@ -769,6 +792,17 @@ function finderHydrate(result){
 }
 
 function display(a,v){if(a[2]&&typeof a[2]==="object")return a[2][v]||"Unverified";return a[2]==="F150"?(v>=2015?"Standard":"Recessed"):a[2]}
+function sync4Result(make,model,year,system,show){
+ var size=system==="s4non"||system==="s4nav"?8:system==="s412"||system==="s412non"?12:0;
+ if(!size&&(make!=="Ford"||legacyFits(model,year)||system==="u"))return false;
+ if(!size||make!=="Ford"||!sync4Fits(model,year,size)||system==="s412non"){
+  show("Let’s check your factory system","Send us your VIN and a photo of your display so we can check which module fits before you order.",[["Check fitment",U.c]],1)
+ }else{
+  var nav=system==="s4non"?"without":"with";
+  show("Your SYNC 4 replacement","For a factory "+size+"&quot; SYNC 4 display "+nav+" navigation. This replaces the APIM only. Keep your existing screen.",[["View the "+size+"&quot; APIM "+nav+" navigation",U[system]]])
+ }
+ return true
+}
 function replacements(t,twelve,sync4){var q=[];if(twelve)q.push(['12&quot; Upgrade Kit',U.t]);q.push(["APIM (Navigation)",U.an],["APIM (Non-Navigation)",U.ax]);if(t==="Special"||t==="Unverified"){q.push(["Contact Us About a Display",U.c],["ACM Replacement",U.acm]);return q}q.push(['Sync 3 8.0&quot; Screen',t==="Standard"?U.ds:U.dr]);if(sync4)q.push(['Sync 4 8.46&quot; Screen Upgrade',U.d4]);q.push(["ACM Replacement",U.acm]);return q}
 function conversionKit(make,model,year){
  if(make!=="Ford")return null;
@@ -809,6 +843,7 @@ function showPrefillNotice(h,box){if(box.querySelector(".sm-prefill-notice"))ret
 function applyPrefill(h,box){
  if(!box.isConnected||box.dataset.smPrefilled)return;var done=[];
  box.querySelectorAll(":scope > .details-product-option").forEach(function(row){var t=clean((row.querySelector(".details-product-option__title")||row.querySelector("label")||{}).textContent),wanted=clean(h.make+" "+h.model),ok=false;
+  if(/^s4/.test(h.system)&&/^F-(250|350|450)$/.test(h.model))wanted=clean("Ford Super Duty "+h.model);
   if(/^(vehicle model|model|truck model)$/.test(t))ok=choose(row,function(x){var match=x===wanted||x.indexOf(wanted+" (")===0;if(!match)return false;return t!=="vehicle model"||!/^(standard|recessed)$/i.test(h.display)||x.indexOf(clean(h.display)+" display")!==-1});
   else if(t==="model year")ok=choose(row,function(x){return new RegExp("^"+h.year+"(?:\\s|\\(|$)").test(x)});
   else if(/choose your display/.test(t)&&h.display!=="Special")ok=choose(row,function(x){return x.indexOf(clean(h.display)+" 8.0")===0});
@@ -851,11 +886,11 @@ function bannerPromo(text){
 // Holiday eligibility mirrors the product limits on the two Ecwid coupons.
 var PRICE_PROMO_THEME="evergreen";
 var holidayTenSkus=new Set([
- "K48-F13", "K48-F15", "1617-APIM-BASE", "K48-FS17", "K48-F18", "K48-M19",
+ "K48-F13", "K48-F15", "1617-APIM-BASE", "K48-FS17", "K48-F18", "K48-M15", "K48-M19",
  "K48-R19", "K48-SD20", "UPD-S3", "H48-13", "H48-15", "H48-18",
  "GLS-8", "AMP", "ADP-WL", "ACM", "REP-DIG", "ELM-USB",
  "K3-FT", "CAM-IN", "CAM-RET", "H48-EXT", "AP3-LITE", "AP3-NAV",
- "AP3-NON", "K3-NAV", "K3-NON", "NAV APIM PARTS", "KeyChain", "ADJ-HW",
+ "AP3-NON", "AP4-NON", "AP4-NAV", "AP4-12", "K3-NAV", "K3-NON", "NAV APIM PARTS", "KeyChain", "ADJ-HW",
  "ADJ-SHIP", "SM-STK", "CARE", "CARE-UPD", "Bottle", "ACC-S3",
  "HUB", "BRK3", "SCR3-R", "SCR3-S", "GPS-S3", "PRG-S3",
  "USBEX-A", "USBEX-B", "HUB-CW", "BRK4", "SCR4-K", "SCR42",
@@ -944,22 +979,40 @@ if(!document.documentElement.dataset.smPricePromoListener){document.documentElem
 var SYSTEM_IMAGE_ROOT="https://nickrams3y.github.io/smi-assets/images/system-selector/";
 function visualSystemPicker(s){
  if(!s)return function(){};var old=s.parentElement&&s.parentElement.nextElementSibling;if(old&&old.classList.contains("sm-system-picker"))return old.smRefresh||function(){};
- var label=s.closest("label"),group=document.createElement("div"),dialog=document.createElement("dialog"),choices=[["8",'8" Sync 2',"Touch screen","sync-2.jpg"],["3",'8" Sync 3',"Touch screen","sync-3.jpg"],["4",'4" Base Sync',"Non-touch screen","base-sync.jpg"],["u","Not sure","We can help identify it","not-sure.jpg"]];
- function cards(){return choices.map(function(x){return '<button type="button" class="sm-system-card" data-system="'+x[0]+'" role="radio" aria-checked="false"><img src="'+SYSTEM_IMAGE_ROOT+x[3]+'" alt="" loading="lazy" decoding="async"><span><strong>'+x[1]+'</strong><small>'+x[2]+'</small></span></button>'}).join("")}
- s.required=false;s.classList.add("sm-system-native");if(label)label.classList.add("sm-system-field-native");group.className="sm-system-picker";group.innerHTML='<span class="sm-system-picker__label">Current system</span><button type="button" class="sm-system-picker__trigger" aria-haspopup="dialog" aria-expanded="false"><img class="sm-system-picker__thumb" alt="" hidden><span class="sm-system-picker__value"><strong>Select system</strong><small>Tap to view pictures</small></span><span class="sm-system-picker__chevron" aria-hidden="true"></span></button>';dialog.className="sm-system-dialog";dialog.setAttribute("aria-labelledby","sm-system-dialog-title");dialog.innerHTML='<div class="sm-system-dialog__panel"><div class="sm-system-dialog__header"><div><h3 id="sm-system-dialog-title">Select your current system</h3><p>Choose the screen that looks most like the one in your vehicle.</p></div><button type="button" class="sm-system-dialog__close" aria-label="Close">&times;</button></div><div class="sm-system-picker__choices" role="radiogroup" aria-label="Current system">'+cards()+'</div></div>';if(label)label.insertAdjacentElement("afterend",group);else s.insertAdjacentElement("afterend",group);document.body.appendChild(dialog);
+ var label=s.closest("label"),group=document.createElement("div"),dialog=document.createElement("dialog"),legacyChoices=[["8",'8" Sync 2',"Touch screen","sync-2.jpg"],["3",'8" Sync 3',"Touch screen","sync-3.jpg"],["4",'4" Base Sync',"Non-touch screen","base-sync.jpg"],["u","Not sure","We can help identify it","not-sure.jpg"]];
+ var form=s.closest("form"),field=function(name){return form.querySelector('[id$="-'+name+'"]').value};
+ var syncChoices=[["s4non",'8" SYNC 4',"Without factory navigation"],["s4nav",'8" SYNC 4',"With factory navigation"],["s412",'12" SYNC 4',"With factory navigation"],["s412non",'12" SYNC 4',"Without factory navigation"]];
+ syncChoices.forEach(function(choice){s.add(new Option(choice[1]+" "+choice[2],choice[0]))});
+ function available(){
+  var model=field("model"),year=+field("year");
+  if(!year||field("brand")!=="Ford")return legacyChoices;
+  var current=legacyFits(model,year)?legacyChoices.slice(0,-1):[];
+  if(sync4Fits(model,year,8))current.push(syncChoices[0],syncChoices[1]);
+  if(sync4Fits(model,year,12))current.push(syncChoices[2],syncChoices[3]);
+  return current.concat(legacyChoices.slice(-1))
+ }
+ var choices=available();
+ function cards(){return choices.map(function(x){return '<button type="button" class="sm-system-card" data-system="'+x[0]+'" role="radio" aria-checked="false">'+(x[3]?'<img src="'+SYSTEM_IMAGE_ROOT+x[3]+'" alt="" loading="lazy" decoding="async">':'')+'<span><strong>'+x[1]+'</strong><small>'+x[2]+'</small></span></button>'}).join("")}
+ s.required=false;s.classList.add("sm-system-native");if(label)label.classList.add("sm-system-field-native");group.className="sm-system-picker";group.innerHTML='<span class="sm-system-picker__label">Current system</span><button type="button" class="sm-system-picker__trigger" aria-haspopup="dialog" aria-expanded="false"><img class="sm-system-picker__thumb" alt="" hidden><span class="sm-system-picker__value"><strong>Select system</strong><small>Tap to view pictures</small></span><span class="sm-system-picker__chevron" aria-hidden="true"></span></button>';dialog.className="sm-system-dialog";dialog.setAttribute("aria-labelledby","sm-system-dialog-title");dialog.innerHTML='<div class="sm-system-dialog__panel"><div class="sm-system-dialog__header"><div><h3 id="sm-system-dialog-title">Select your current system</h3><p>Match your factory screen and navigation. If you’re unsure, choose “Not sure.”</p></div><button type="button" class="sm-system-dialog__close" aria-label="Close">&times;</button></div><div class="sm-system-picker__choices" role="radiogroup" aria-label="Current system">'+cards()+'</div></div>';if(label)label.insertAdjacentElement("afterend",group);else s.insertAdjacentElement("afterend",group);document.body.appendChild(dialog);
  var trigger=group.querySelector(".sm-system-picker__trigger"),thumb=group.querySelector(".sm-system-picker__thumb"),value=group.querySelector(".sm-system-picker__value"),chevron=group.querySelector(".sm-system-picker__chevron"),homeField=s.id==="sm-home-fit-system",set=function(el,k,v){el.style.setProperty(k,v,"important")};
  set(group,"grid-column","auto");set(group,"min-width","0");[["display","flex"],["width","100%"],["min-width","0"],["height",homeField?"44px":"46px"],["min-height",homeField?"44px":"46px"],["grid-column","auto"],["justify-self","stretch"],["justify-content","flex-start"],["align-items","center"],["margin","0"],["padding",homeField?"0 32px 0 11px":"0 36px 0 12px"],["border",homeField?"1px solid #cfcfcf":"1px solid #b9c0c7"],["border-radius",homeField?"7px":"8px"],["background","#fff"],["color","#222"],["box-shadow","none"],["text-align","left"]].forEach(function(x){set(trigger,x[0],x[1])});set(thumb,"display","none");set(value,"white-space","nowrap");set(value,"overflow","hidden");set(value.querySelector("small"),"display","none");set(value.querySelector("strong"),"overflow","hidden");set(value.querySelector("strong"),"text-overflow","ellipsis");set(value.querySelector("strong"),"font-weight",homeField?"700":"400");chevron.textContent="▾";[["width","auto"],["height","auto"],["top","50%"],["right","14px"],["margin","-7px 0 0"],["border","0"],["transform","none"],["font-size","14px"],["line-height","1"]].forEach(function(x){set(chevron,x[0],x[1])});
  function close(){if(dialog.open)dialog.close();trigger.setAttribute("aria-expanded","false")}
- function refresh(){var off=s.disabled,selected=choices.find(function(x){return s.value===x[0]});group.classList.toggle("is-disabled",off);trigger.disabled=off;set(trigger,"background",off?"#f1f1f1":"#fff");set(trigger,"color",off?"#777":"#222");set(value.querySelector("strong"),"color",off?"#777":"#222");dialog.querySelectorAll(".sm-system-card").forEach(function(b){var on=s.value===b.dataset.system;b.classList.toggle("is-selected",on);b.setAttribute("aria-checked",on?"true":"false")});if(selected){thumb.src=SYSTEM_IMAGE_ROOT+selected[3];thumb.hidden=false;value.querySelector("strong").textContent=selected[1];value.querySelector("small").textContent=selected[2]}else{thumb.removeAttribute("src");thumb.hidden=true;value.querySelector("strong").textContent="Select system";value.querySelector("small").textContent=off?"Complete the fields above first":"Tap to view pictures"}}
- trigger.addEventListener("click",function(){if(trigger.disabled)return;trigger.setAttribute("aria-expanded","true");dialog.showModal()});dialog.addEventListener("click",function(e){var b=e.target.closest(".sm-system-card");if(b){s.value=b.dataset.system;s.dispatchEvent(new Event("input",{bubbles:true}));s.dispatchEvent(new Event("change",{bubbles:true}));refresh();close();return}if(e.target===dialog||e.target.closest(".sm-system-dialog__close"))close()});dialog.addEventListener("close",function(){trigger.setAttribute("aria-expanded","false")});s.addEventListener("change",refresh);group.smRefresh=refresh;refresh();return refresh
+ function refresh(){
+  var next=available();
+  if(next.length!==choices.length||next.some(function(x,i){return x!==choices[i]})){
+   choices=next;dialog.querySelector(".sm-system-picker__choices").innerHTML=cards();
+   if(!choices.some(function(x){return x[0]===s.value}))s.value=""
+  }
+  var off=s.disabled,selected=choices.find(function(x){return s.value===x[0]});group.classList.toggle("is-disabled",off);trigger.disabled=off;set(trigger,"background",off?"#f1f1f1":"#fff");set(trigger,"color",off?"#777":"#222");set(value.querySelector("strong"),"color",off?"#777":"#222");dialog.querySelectorAll(".sm-system-card").forEach(function(b){var on=s.value===b.dataset.system;b.classList.toggle("is-selected",on);b.setAttribute("aria-checked",on?"true":"false")});if(selected){if(selected[3])thumb.src=SYSTEM_IMAGE_ROOT+selected[3];else thumb.removeAttribute("src");thumb.hidden=!selected[3];value.querySelector("strong").textContent=selected[1]+(selected[3]?"":selected[0]==="s4non"||selected[0]==="s412non"?" · No nav":" · Nav");value.querySelector("small").textContent=selected[2]}else{thumb.removeAttribute("src");thumb.hidden=true;value.querySelector("strong").textContent="Select system";value.querySelector("small").textContent=off?"Complete the fields above first":"Tap to view pictures"}}
+ trigger.addEventListener("click",function(){if(trigger.disabled)return;trigger.setAttribute("aria-expanded","true");dialog.showModal()});dialog.addEventListener("click",function(e){var b=e.target.closest(".sm-system-card");if(b){s.value=b.dataset.system;s.dispatchEvent(new Event("input",{bubbles:true}));s.dispatchEvent(new Event("change",{bubbles:true}));refresh();close();return}if(e.target===dialog||e.target.closest(".sm-system-dialog__close"))close()});dialog.addEventListener("close",function(){trigger.setAttribute("aria-expanded","false")});s.addEventListener("change",function(){refresh();var result=document.getElementById(s.id.replace(/system$/,"result"));if(result)result.hidden=true});group.smRefresh=refresh;refresh();return refresh
 }
 function home(){
  var f=document.getElementById("sm-home-fit-form");if(!f||f.dataset.ready)return;f.dataset.ready="1";
  var b=document.getElementById("sm-home-fit-brand"),m=document.getElementById("sm-home-fit-model"),y=document.getElementById("sm-home-fit-year"),s=document.getElementById("sm-home-fit-system"),r=document.getElementById("sm-home-fit-result"),X={Ford:{"F-150":2020,"F-250":2022,"F-350":2022,Mustang:2022,Ranger:2023}},bl=b.closest("label").querySelector("span"),bo=b.querySelector('option[value=""]'),os=s.querySelector('option[value=""]'),o8=s.querySelector('option[value="8"]'),o3=s.querySelector('option[value="3"]');if(bl)bl.textContent="Make";if(bo)bo.textContent="Select make";if(os)os.textContent="Select system";if(o3)o3.textContent='8" Sync 3 (touch screen)';if(o8&&o3)s.insertBefore(o3,o8.nextSibling);var refreshSystem=visualSystemPicker(s);
  function base(){return (F[b.value]||{})[m.value]}
  function max(a){return Math.max((X[b.value]||{})[m.value]||0,a[1])}
- function system(){s.disabled=!(b.value&&m.value&&y.value);if(s.disabled)s.value="";refreshSystem()}
- function models(){m.innerHTML='<option value="">Select model</option>';years();Object.keys(F[b.value]||{}).forEach(function(k){var o=document.createElement("option");o.value=o.textContent=k;m.appendChild(o)});m.disabled=!b.value}
+ function system(){r.hidden=true;s.disabled=!(b.value&&m.value&&y.value);if(s.disabled)s.value="";refreshSystem()}
+ function models(){m.innerHTML='<option value="">Select model</option>';years();Object.keys(F[b.value]||{}).sort(function(a,b){return a.localeCompare(b,"en",{ignorePunctuation:true})}).forEach(function(k){var o=document.createElement("option");o.value=o.textContent=k;m.appendChild(o)});m.disabled=!b.value}
  function years(){var a=base();y.innerHTML='<option value="">Select year</option>';y.disabled=!a;if(a)for(var i=a[0];i<=max(a);i++){var o=document.createElement("option");o.value=o.textContent=i;y.appendChild(o)}system()}
  function has12(k,v){return b.value==="Ford"&&((k==="F-150"&&v>=2015&&v<=2020)||((k==="F-250"||k==="F-350")&&v>=2017&&v<=2022))}
  function actions(a){return finderCards(a,true)}
@@ -967,6 +1020,7 @@ function home(){
  // Honor a Make selection made before the delayed enhancer attached its listeners.
  b.addEventListener("change",models);m.addEventListener("change",years);y.addEventListener("change",system);if(b.value&&!m.value)models();else system();
  f.addEventListener("submit",function(e){e.preventDefault();var k=m.value,a=base(),v=+y.value,z=s.value;if(!b.value||!k||!a||!v||!z){show("Please complete all four fields","Select a make, model, year and current system.",0,1);return}
+  if(sync4Result(b.value,k,v,z,show))return;
   if(z==="4"&&liteReplacement(b.value,k,v,show))return;
   if(z==="4"){
    var kit=conversionKit(b.value,k,v);if(kit){var links=[["View the "+kit.name+" Kit",kit.url]];if(kit.twelve)links.push(["12&quot; Upgrade Kit",U.t]);show("We have a complete kit for your "+kit.name,"This kit includes all of the hardware and programming needed to upgrade your factory 4&quot; system to Sync 3.",links);return}
@@ -979,7 +1033,27 @@ function home(){
   var q=[["Sync 3 Upgrade with Factory Navigation",U.y],["Sync 3 Upgrade without Factory Navigation",U.n]],f150=b.value==="Ford"&&k==="F-150"&&v===2015,p=f150?'Your 2015 Ford F-150 requires the <strong>standard display</strong>. Choose your preferred navigation option; every kit includes Apple CarPlay and Android Auto. Your truck is also eligible for our 12&quot; screen upgrade, allowing you to complete both upgrades together. If you’re looking to resolve an audio issue, we also offer ACM replacements.':"Your "+v+" "+b.value+" "+k+" requires the <strong>"+t.toLowerCase()+" display</strong>. Choose your preferred navigation option; every kit includes Apple CarPlay and Android Auto. Alternatively, if you’re looking to resolve an audio issue, we also offer ACM (audio control module) replacements.";if(has12(k,v))q.push(['12&quot; Upgrade Kit',U.t]);q.push(["ACM Replacement",U.acm]);show("Your vehicle is eligible",p,q)
  });
 }
+// Keep Ecwid option values and event handlers intact when the product is re-rendered.
+function sync4Models(){
+ if(!location.pathname.includes("/ford-sync-4-apim-replacement-"))return;
+ var select=document.querySelector('.details-product-options select[aria-label="Model"]');
+ if(!select)return;
+ var options=Array.from(select.options),selected=select.selectedIndex;
+ var models=options.filter(function(o){return o.value.startsWith("Ford ")});
+ var sorted=models.slice().sort(function(a,b){return a.text.localeCompare(b.text,"en",{ignorePunctuation:true})});
+ var twelve=location.pathname.includes("-12-display");
+ models.forEach(function(o){
+  if(o.value!=="Ford Escape")return;
+  if(twelve&&!o.disabled){o.dataset.smExcluded="1";o.disabled=true;o.hidden=true}
+  else if(!twelve&&o.dataset.smExcluded){delete o.dataset.smExcluded;o.disabled=false;o.hidden=false}
+ });
+ if(sorted.every(function(o,i){return o===models[i]}))return;
+ var last=options[options.indexOf(models[models.length-1])+1]||null;
+ sorted.forEach(function(o){select.insertBefore(o,last)});
+ if(selected>=0)options[selected].selected=true
+}
 function init(){
+ sync4Models();
  lazyEmbeds();
  fitmentAlert();
  pricePromo();
@@ -992,15 +1066,16 @@ function init(){
  var f=document.getElementById("sm-fit-form");if(!f||f.dataset.ready)return;f.dataset.ready=1;
  var b=document.getElementById("sm-fit-brand"),m=document.getElementById("sm-fit-model"),y=document.getElementById("sm-fit-year"),s=document.getElementById("sm-fit-system"),r=document.getElementById("sm-fit-result"),isApim=/\/products\/sync-3-apims\/?$/.test(location.pathname),V=isApim?A:F,bl=b.closest("label").querySelector("span"),bo=b.querySelector('option[value=""]');if(bl)bl.textContent="Make";if(bo)bo.textContent="Select make";if(m.tagName!=="SELECT"){var n=document.createElement("select");n.id=m.id;n.required=true;n.disabled=true;n.innerHTML='<option value="">Select model</option>';m.replaceWith(n);m=n;var d=document.getElementById("sm-fit-models");if(d)d.remove()}var o8=s.querySelector('option[value="8"]'),o3=s.querySelector('option[value="3"]'),o4=s.querySelector('option[value="4"]');if(o8)o8.textContent='8" Sync 2 (touch screen)';if(o3)o3.textContent='8" Sync 3 (touch screen)';if(o8&&o3)s.insertBefore(o3,o8.nextSibling);if(o4)o4.textContent='4" Base Sync (non-touch screen)';var refreshSystem=visualSystemPicker(s);
  function key(){return m.value}
- function system(){s.disabled=!(b.value&&m.value&&y.value);if(s.disabled)s.value="";refreshSystem()}
- function models(){m.innerHTML='<option value="">Select model</option>';years();Object.keys(V[b.value]||{}).forEach(function(k){var o=document.createElement("option");o.value=o.textContent=k;m.appendChild(o)});m.disabled=!b.value}
+ function system(){r.hidden=true;s.disabled=!(b.value&&m.value&&y.value);if(s.disabled)s.value="";refreshSystem()}
+ function models(){m.innerHTML='<option value="">Select model</option>';years();Object.keys(V[b.value]||{}).sort(function(a,b){return a.localeCompare(b,"en",{ignorePunctuation:true})}).forEach(function(k){var o=document.createElement("option");o.value=o.textContent=k;m.appendChild(o)});m.disabled=!b.value}
  function years(){var k=key(),a=k&&V[b.value][k],end=a&&(isApim?a[1]:Math.max(a[1],conversionYearMax(b.value,k)));y.innerHTML='<option value="">Select model year</option>';y.disabled=!a;if(a)for(var i=a[0];i<=end;i++){var o=document.createElement("option");o.value=o.textContent=i;y.appendChild(o)}system()}
  function buttons(a){return finderCards(a,false)}
  function show(t,p,a,n){r.className="sm-fit__result"+(n?" sm-fit__result--notice":"")+(t==="Your vehicle is eligible"||/^We have a complete kit for your /.test(t)?" sm-fit__result--eligible":"");r.innerHTML="<h4>"+t+"</h4><p>"+p+"</p>"+(a?buttons(a):"")+finderOther(a,s.value,false);r.hidden=false;finderHydrate(r)}
  // Honor a Make selection made before the delayed enhancer attached its listeners.
  b.addEventListener("change",models);m.addEventListener("change",years);y.addEventListener("change",system);if(b.value&&!m.value)models();else system();
  f.addEventListener("submit",function(e){e.preventDefault();var k=key(),a=k&&V[b.value][k],v=+y.value,z=s.value;if(!b.value||!k||!a||!v||!z){show("Please complete all four fields","Select a make, model, year and current system.",0,1);return}
- if(z==="4"&&liteReplacement(b.value,k,v,show))return;
+ if(sync4Result(b.value,k,v,z,show))return;
+  if(z==="4"&&liteReplacement(b.value,k,v,show))return;
  if(isApim){
   if(z==="3"){show("Your vehicle uses Sync 3","Choose the replacement APIM you prefer. Both options are tested, fully updated, and programmed to your VIN before shipping.",[["APIM with Factory Navigation",U.an],["APIM without Factory Navigation",U.ax]]);return}
   if(z==="8"){var sync2=(D[b.value]||{})[k];if(!sync2||v<sync2[0]||v>sync2[1]){show("Let’s verify this combination","That model year was not normally equipped with Sync 2. Contact us and we will confirm what is currently installed.",[["Contact Us",U.c]],1);return}if(display(a,v)==="Special"){show("You currently have Sync 2","A replacement APIM alone will not upgrade a Sync 2 system. Your "+v+" "+b.value+" "+k+" uses our dedicated 6.5-inch Fiesta/Transit Sync 3 upgrade kit, available with or without factory navigation.",[["View the Correct Kit",U.s]],1);return}var screenNote=b.value==="Lincoln"&&k==="Navigator"&&v===2015?"Your 2015 Lincoln Navigator requires the <strong>standard display</strong>. ":"";show("You currently have Sync 2",screenNote+"A replacement APIM alone will not upgrade a Sync 2 system. Choose a complete Sync 3 upgrade kit instead; both options include Apple CarPlay and Android Auto.",[["Sync 3 Upgrade with Factory Navigation",U.y],["Sync 3 Upgrade without Factory Navigation",U.n]],1);return}
@@ -1046,7 +1121,7 @@ SMI_DOM_RUNNER.add(init);
 /* Read processing estimates from the current product's full policy, never its preview. */
 var SMI_PROCESSING_POLICY=(function(){
  function read(root){
-  if(!root||!/^\/products\/(?:ford-lincoln-sync-3-apim-(?:and-screen-complete-upgrade-kit|replacement)-(?:with|without)-navigation|ford-sync-3-apim-and-screen-complete-upgrade-kit-for-fiesta-transit|ford-sync-3-lite-apim-replacement-for-4-non-touchscreen-systems|ford-f-150-f-250-sync-3-8-to-12-screen-upgrade-kit|audio-control-module-acm-(?:receiver|reciever)|(?:2013-2014-f-150|2015-2017-f-150|2018-2020-f-150|2020-2022-f-250-350-super-duty|2017-2019-f-250-f-350-super-duty|2015-2018-mustang|2019-2022-mustang|2019-2023-ranger)-4-to-8-complete-sync-3-upgrade-kit)\/?$/.test(location.pathname))return null;
+  if(!root||!/^\/products\/(?:ford-sync-4-apim-replacement-(?:(?:with|without)-navigation-8|with-navigation-12)-display|ford-lincoln-sync-3-apim-(?:and-screen-complete-upgrade-kit|replacement)-(?:with|without)-navigation|ford-sync-3-apim-and-screen-complete-upgrade-kit-for-fiesta-transit|ford-sync-3-lite-apim-replacement-for-4-non-touchscreen-systems|ford-f-150-f-250-sync-3-8-to-12-screen-upgrade-kit|audio-control-module-acm-(?:receiver|reciever)|(?:2013-2014-f-150|2015-2017-f-150|2018-2020-f-150|2020-2022-f-250-350-super-duty|2017-2019-f-250-f-350-super-duty|2015-2018-mustang|2019-2022-mustang|2019-2023-ranger)-4-to-8-complete-sync-3-upgrade-kit)\/?$/.test(location.pathname))return null;
   var detail=Array.prototype.find.call(root.querySelectorAll('details'),function(item){
    var summary=item.querySelector(':scope > summary');if(!summary)return false;
    var title=summary.querySelector('.sm-disclosure-title');
@@ -1192,7 +1267,10 @@ var SMI_PROCESSING_POLICY=(function(){
    var text=label.querySelector(':scope > span:not(.sm-stock-icon)');
    if(!text)return;
    var current=text.textContent.trim(),state='',wording=current;
-   if(/^In stock(?:, ready to ship)?$/i.test(current)){state='available';wording='In stock, ready to ship'}
+   if(/^(?:In stock(?:, ready to ship)?|Available by special order)$/i.test(current)){
+    state='available';
+    wording=location.pathname.includes('/ford-sync-4-apim-replacement-')&&label.closest('.product-details').querySelector('.sm-order-card')?.textContent.includes('Special order processing')?'Available by special order':'In stock, ready to ship'
+   }
    else if(/^Out of stock, available for pre-order$/i.test(current)){state='preorder';wording='Out of stock, available for pre-order'}
    var icon=label.querySelector('.sm-stock-icon');
    var processing=SMI_PROCESSING_POLICY.read(label.closest('.product-details').querySelector('.product-details__product-description'));

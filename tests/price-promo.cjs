@@ -17,7 +17,7 @@ console.log('Coupon announcement format regressions passed.');
 
 const holiday = {code:'HOLIDAY10',amount:'10%'};
 const offerFor = sku => context.productCoupon(holiday,sku);
-for(const sku of ['K3-NAV','K3-NON','ADP-WL'])assert.equal(offerFor(sku).code,'HOLIDAY10');
+for(const sku of ['K3-NAV','K3-NON','ADP-WL','K48-M15','AP4-NON','AP4-NAV','AP4-12'])assert.equal(offerFor(sku).code,'HOLIDAY10');
 assert.equal(offerFor('K12').code,'HOLIDAY5');
 assert.equal(offerFor('K12').amount,'5%');
 for(const sku of [null,'','UNLISTED'])assert.equal(offerFor(sku),null);
