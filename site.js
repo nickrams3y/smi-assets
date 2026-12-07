@@ -768,9 +768,17 @@ function finderRunPrices(){
  while(finderPriceActive<2&&finderPriceQueue.length){
   (function(url){
    finderPriceActive++;
-   var controller=new AbortController(),timer=setTimeout(function(){controller.abort()},12000);
-   // Public Ecwid product HTML supplies Product JSON-LD. No private API token or new hosting dependency.
-   function read(attempt){return fetch(url,{credentials:'omit',signal:controller.signal}).then(function(response){if(!response.ok)throw new Error('Product price unavailable');return response.text()}).catch(function(error){if(!attempt&&!controller.signal.aborted)return read(1);throw error})}
+   // A slow first request must not use up the retry's deadline.
+   function read(attempt){
+    var controller=new AbortController(),timer=setTimeout(function(){controller.abort()},attempt?20000:12000);
+    return fetch(url,{credentials:'omit',signal:controller.signal}).then(function(response){
+     if(!response.ok)throw new Error('Product price unavailable');
+     return response.text()
+    }).finally(function(){clearTimeout(timer)}).catch(function(error){
+     if(!attempt)return read(1);
+     throw error
+    })
+   }
    read(0).then(function(html){
     var doc=new DOMParser().parseFromString(html,'text/html'),matched=null;
     function inspect(value){if(Array.isArray(value)){value.forEach(inspect);return}if(!value||typeof value!=='object')return;if(value['@graph'])inspect(value['@graph']);if(value['@type']==='Product'&&value.sku===FINDER_CATALOG[url].sku)matched=value}
@@ -778,7 +786,7 @@ function finderRunPrices(){
     var offer=matched&&matched.offers;if(Array.isArray(offer))offer=offer[0];var price=offer&&offer.price;
     if(!offer||offer.priceCurrency!=='USD'||price==null||price===''||!isFinite(Number(price))||Number(price)<0)throw new Error('Product price unavailable');
     finderPrices[url]={price:Number(price),expires:Date.now()+300000};finderUpdatePrice(url,Number(price))
-   }).catch(function(){finderPrices[url]={price:null,expires:Date.now()+30000};finderUpdatePrice(url,null)}).finally(function(){clearTimeout(timer);finderPriceActive--;finderRunPrices()})
+   }).catch(function(){delete finderPrices[url];finderUpdatePrice(url,null)}).finally(function(){finderPriceActive--;finderRunPrices()})
   })(finderPriceQueue.shift())
  }
 }
@@ -1033,6 +1041,29 @@ function home(){
   var q=[["Sync 3 Upgrade with Factory Navigation",U.y],["Sync 3 Upgrade without Factory Navigation",U.n]],f150=b.value==="Ford"&&k==="F-150"&&v===2015,p=f150?'Your 2015 Ford F-150 requires the <strong>standard display</strong>. Choose your preferred navigation option; every kit includes Apple CarPlay and Android Auto. Your truck is also eligible for our 12&quot; screen upgrade, allowing you to complete both upgrades together. If you’re looking to resolve an audio issue, we also offer ACM replacements.':"Your "+v+" "+b.value+" "+k+" requires the <strong>"+t.toLowerCase()+" display</strong>. Choose your preferred navigation option; every kit includes Apple CarPlay and Android Auto. Alternatively, if you’re looking to resolve an audio issue, we also offer ACM (audio control module) replacements.";if(has12(k,v))q.push(['12&quot; Upgrade Kit',U.t]);q.push(["ACM Replacement",U.acm]);show("Your vehicle is eligible",p,q)
  });
 }
+// Keep native option indices intact for Ecwid and finder prefills.
+function sync4Years(select,size){
+ var year=select.closest('.details-product-options').querySelector('select[aria-label="Model Year"]');
+ if(!year)return;
+ var model=select.value.replace(/^Ford (?:Super Duty )?/,'');
+ var known=Object.hasOwn(sync4Ranges[size],model);
+ Array.from(year.options).forEach(function(o){
+  var exclude=known&&/^\d{4}$/.test(o.value)&&!sync4Fits(model,+o.value,size);
+  if(exclude&&!o.disabled&&!o.hidden){
+   o.dataset.smYearExcluded="1";o.disabled=true;o.hidden=true
+  }else if(!exclude&&o.dataset.smYearExcluded){
+   delete o.dataset.smYearExcluded;o.disabled=false;o.hidden=false
+  }
+ });
+ if(year.selectedOptions[0]?.dataset.smYearExcluded){
+  year.selectedIndex=0;
+  year.dispatchEvent(new Event("input",{bubbles:true}));
+  year.dispatchEvent(new Event("change",{bubbles:true}))
+ }
+}
+document.addEventListener("change",function(e){
+ if(e.target.matches?.('.details-product-options select[aria-label="Model"],.details-product-options select[aria-label="Model Year"]'))sync4Models()
+},true);
 // Keep Ecwid option values and event handlers intact when the product is re-rendered.
 function sync4Models(){
  if(!location.pathname.includes("/ford-sync-4-apim-replacement-"))return;
@@ -1047,6 +1078,7 @@ function sync4Models(){
   if(twelve&&!o.disabled){o.dataset.smExcluded="1";o.disabled=true;o.hidden=true}
   else if(!twelve&&o.dataset.smExcluded){delete o.dataset.smExcluded;o.disabled=false;o.hidden=false}
  });
+ sync4Years(select,twelve?12:8);
  if(sorted.every(function(o,i){return o===models[i]}))return;
  var last=options[options.indexOf(models[models.length-1])+1]||null;
  sorted.forEach(function(o){select.insertBefore(o,last)});
