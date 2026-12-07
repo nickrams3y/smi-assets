@@ -1310,14 +1310,14 @@ var SMI_PROCESSING_POLICY=(function(){
   document.querySelectorAll('.product-details .details-product-purchase__place').forEach(function(label){
    var text=label.querySelector(':scope > span:not(.sm-stock-icon)');
    if(!text)return;
+   var processing=SMI_PROCESSING_POLICY.read(label.closest('.product-details').querySelector('.product-details__product-description'));
    var current=text.textContent.trim(),state='',wording=current;
    if(/^(?:In stock(?:, ready to ship)?|Available by special order)$/i.test(current)){
     state='available';
-    wording=location.pathname.includes('/ford-sync-4-apim-replacement-')&&label.closest('.product-details').querySelector('.sm-order-card')?.textContent.includes('Special order processing')?'Available by special order':'In stock, ready to ship'
+    wording=location.pathname.includes('/ford-sync-4-apim-replacement-')&&/\bspecial order\b/i.test(processing?.detail.textContent||'')?'Available by special order':'In stock, ready to ship'
    }
    else if(/^Out of stock, available for pre-order$/i.test(current)){state='preorder';wording='Out of stock, available for pre-order'}
    var icon=label.querySelector('.sm-stock-icon');
-   var processing=SMI_PROCESSING_POLICY.read(label.closest('.product-details').querySelector('.product-details__product-description'));
    var note=label.parentElement.querySelector(':scope > .sm-stock-processing');
    var noteCopy=state==='available'&&processing?processing.note:'';
    if(noteCopy){
