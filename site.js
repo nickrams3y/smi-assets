@@ -981,7 +981,7 @@ function visualSystemPicker(s){
  if(!s)return function(){};var old=s.parentElement&&s.parentElement.nextElementSibling;if(old&&old.classList.contains("sm-system-picker"))return old.smRefresh||function(){};
  var label=s.closest("label"),group=document.createElement("div"),dialog=document.createElement("dialog"),legacyChoices=[["8",'8" Sync 2',"Touch screen","sync-2.jpg"],["3",'8" Sync 3',"Touch screen","sync-3.jpg"],["4",'4" Base Sync',"Non-touch screen","base-sync.jpg"],["u","Not sure","We can help identify it","not-sure.jpg"]];
  var form=s.closest("form"),field=function(name){return form.querySelector('[id$="-'+name+'"]').value};
- var syncChoices=[["s4non",'8" Sync 4',"Without factory navigation","sync-4-8.jpg"],["s4nav",'8" Sync 4',"With factory navigation","sync-4-8.jpg"],["s412",'12" Sync 4',"With factory navigation","sync-4-12.png"],["s412non",'12" Sync 4',"Without factory navigation","sync-4-12.png"]];
+ var syncChoices=[["s4non",'8" Sync 4',"Without factory navigation","sync-4-8.jpg"],["s4nav",'8" Sync 4',"With factory navigation","sync-4-8-nav.jpg"],["s412",'12" Sync 4',"With factory navigation","sync-4-12.jpg"],["s412non",'12" Sync 4',"Without factory navigation","sync-4-12.jpg"]];
  syncChoices.forEach(function(choice){s.add(new Option(choice[1]+" "+choice[2],choice[0]))});
  function available(){
   var model=field("model"),year=+field("year");
