@@ -1799,7 +1799,7 @@ SMI_DOM_RUNNER.add(function(){
   });
 
   function carrierFor(number) {
-    if (/^1Z[A-Z0-9]{6}\d{2}[A-Z0-9]{7}\d$/.test(number)) return 'UPS';
+    if (number.startsWith('1Z')) return 'UPS';
     if (/^(?:9[2-5]\d{18}(?:\d{2})?|[A-Z]{2}\d{9}US)$/.test(number)) return 'USPS';
     return '';
   }
@@ -1813,6 +1813,7 @@ SMI_DOM_RUNNER.add(function(){
     const number = (section.querySelector(':scope > div:first-child > span')?.textContent || '')
       .toUpperCase().replace(/[\s-]/g, '');
     const carrier = carrierFor(number);
+    const upsUrl = carrier === 'UPS' ? 'https://www.ups.com/track?tracknum=' + encodeURIComponent(number) : '';
     const native = section.querySelector('a:not(.sm-account-track)');
     let added = section.querySelector('.sm-account-track');
     if (added && (native || !carrier)) { added.remove(); added = null; }
@@ -1830,7 +1831,7 @@ SMI_DOM_RUNNER.add(function(){
         const originalHost = carrierHost(state.original);
         const postalLink = /(^|\.)usps\.com$/i.test(originalHost);
         const upsLink = /(^|\.)ups\.com$/i.test(originalHost);
-        if (carrier === 'UPS') destination = 'https://www.ups.com/track?tracknum=' + number;
+        if (upsUrl) destination = upsUrl;
         else if (postalLink || upsLink || !state.original) destination = 'https://tools.usps.com/go/TrackConfirmAction?tLabels=' + number;
       }
       state.applied = destination;
@@ -1854,8 +1855,7 @@ SMI_DOM_RUNNER.add(function(){
         added.rel = 'noopener noreferrer';
         section.append(added);
       }
-      const href = carrier === 'UPS' ? 'https://www.ups.com/track?tracknum=' + number :
-        'https://tools.usps.com/go/TrackConfirmAction?tLabels=' + number;
+      const href = upsUrl || 'https://tools.usps.com/go/TrackConfirmAction?tLabels=' + number;
       if (added.href !== href) added.href = href;
       if (added.textContent !== 'Track with ' + carrier) added.textContent = 'Track with ' + carrier;
     }

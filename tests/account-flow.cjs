@@ -118,8 +118,12 @@ test('carrier destinations are exact and scoped to their own parcel and order', 
   const other = 'https://carrier.example/parcel/123';
   const intl = 'EC123456789US';
   const shortPostal = '92000000000000000000';
+  const upsYN = '1Z999AA1YN23456784';
+  const longUps = '1Z999AA1A123456785XYZ';
   const page = await openFixture(t, card('one', 'Shipped',
     parcel('ups', ' 1z999aa1-0123456784 ', postalUrl(postal)) +
+    parcel('upsYN', upsYN, postalUrl(upsYN)) + parcel('longUps', longUps) +
+    parcel('shortUps', ' 1z-ab 7X ', other) + parcel('embedded', 'X1Z123', other) +
     parcel('usps', postal, upsUrl(ups)) + parcel('short', shortPostal) + parcel('secondUps', '1Z999AA10123456785')) +
     card('two', 'Shipped', parcel('intl', intl) + parcel('private', postal, other) +
     parcel('ambiguous', '123456789012', other) + parcel('none', 'custom-code')));
@@ -127,6 +131,8 @@ test('carrier destinations are exact and scoped to their own parcel and order', 
     ['ups', upsUrl(ups), 'Track with UPS'], ['usps', postalUrl(postal), 'Track with USPS'],
     ['short', postalUrl(shortPostal), 'Track with USPS'], ['intl', postalUrl(intl), 'Track with USPS'],
     ['secondUps', upsUrl('1Z999AA10123456785'), 'Track with UPS'],
+    ['upsYN', upsUrl(upsYN), 'Track with UPS'], ['longUps', upsUrl(longUps), 'Track with UPS'],
+    ['shortUps', upsUrl('1ZAB7X'), 'Track with UPS'], ['embedded', other, 'Track package'],
     ['private', other, 'Track package'], ['ambiguous', other, 'Track package']
   ]) {
     const link = page.locator('#' + id).getByRole('link');
@@ -171,6 +177,8 @@ test('fallback follows number changes and yields to a native link', { timeout: 2
   await changeTextNode(page, '#p > div > span', ups);
   await waitForHref(page, '#p a.sm-account-track', upsUrl(ups));
   await page.evaluate(() => { window.firstFallback = document.querySelector('#p a'); });
+  await changeTextNode(page, '#p > div > span', '1ZABC&12#X');
+  await waitForHref(page, '#p a.sm-account-track', upsUrl('1ZABC%2612%23X'));
   await page.getByText('Use the carrier link in your shipping details to track your package.').waitFor();
   await changeTextNode(page, '#p > div > span', postal);
   await waitForHref(page, '#p a.sm-account-track', postalUrl(postal));
