@@ -774,18 +774,20 @@ function finderRunPrices(){
     return fetch(url,{credentials:'omit',signal:controller.signal}).then(function(response){
      if(!response.ok)throw new Error('Product price unavailable');
      return response.text()
+    }).then(function(html){
+     var doc=new DOMParser().parseFromString(html,'text/html'),matched=null;
+     function inspect(value){if(Array.isArray(value)){value.forEach(inspect);return}if(!value||typeof value!=='object')return;if(value['@graph'])inspect(value['@graph']);if(value['@type']==='Product'&&value.sku===FINDER_CATALOG[url].sku)matched=value}
+     doc.querySelectorAll('script[type="application/ld+json"]').forEach(function(el){try{inspect(JSON.parse(el.textContent))}catch(e){}});
+     var offer=matched&&matched.offers;if(Array.isArray(offer))offer=offer[0];var price=offer&&offer.price;
+     if(!offer||offer.priceCurrency!=='USD'||price==null||price===''||!isFinite(Number(price))||Number(price)<0)throw new Error('Product price unavailable');
+     return Number(price)
     }).finally(function(){clearTimeout(timer)}).catch(function(error){
      if(!attempt)return read(1);
      throw error
     })
    }
-   read(0).then(function(html){
-    var doc=new DOMParser().parseFromString(html,'text/html'),matched=null;
-    function inspect(value){if(Array.isArray(value)){value.forEach(inspect);return}if(!value||typeof value!=='object')return;if(value['@graph'])inspect(value['@graph']);if(value['@type']==='Product'&&value.sku===FINDER_CATALOG[url].sku)matched=value}
-    doc.querySelectorAll('script[type="application/ld+json"]').forEach(function(el){try{inspect(JSON.parse(el.textContent))}catch(e){}});
-    var offer=matched&&matched.offers;if(Array.isArray(offer))offer=offer[0];var price=offer&&offer.price;
-    if(!offer||offer.priceCurrency!=='USD'||price==null||price===''||!isFinite(Number(price))||Number(price)<0)throw new Error('Product price unavailable');
-    finderPrices[url]={price:Number(price),expires:Date.now()+300000};finderUpdatePrice(url,Number(price))
+   read(0).then(function(price){
+    finderPrices[url]={price:price,expires:Date.now()+300000};finderUpdatePrice(url,price)
    }).catch(function(){delete finderPrices[url];finderUpdatePrice(url,null)}).finally(function(){finderPriceActive--;finderRunPrices()})
   })(finderPriceQueue.shift())
  }

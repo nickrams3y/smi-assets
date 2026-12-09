@@ -12,7 +12,7 @@ const script = [
   section('var D={Ford:', '/* Product-card presentation'),
   section('var SYSTEM_IMAGE_ROOT=', 'function home()'),
   section('var finderPrices=', 'function finderCard('),
-  section('function finderUpdatePrice(', 'function finderHydrate('),
+  section('function finderUpdatePrice(', 'function display('),
   section(source.includes('function sync4Years(') ? 'function sync4Years(' : 'function sync4Models(', 'function init()')
 ].join('\n');
 
@@ -48,37 +48,114 @@ for (const engine of [chromium, webkit]) {
           [expected,expected.split(' ').sort().join(' '),''],model+' '+year);
       }
     });
-    await t.test('timeout retries with a fresh signal and returns the verified USD price', async () => {
-      const result = await page.evaluate(async () => {
-        document.body.innerHTML='<span data-sm-finder-price="/module"></span>';
-        window.FINDER_CATALOG={'/module':{sku:'AP4-NAV'}};
-        const signals=[], deadlines=[], later=window.setTimeout;
-        window.setTimeout=(fn,ms)=>{ deadlines.push(ms); return later(fn, 25) };
-        window.fetch=(_, {signal})=>{
-          signals.push(signal);
-          if(signals.length===1)return new Promise((_,reject)=>signal.addEventListener('abort',()=>reject(signal.reason)));
-          return Promise.resolve(new Response('<script type="application/ld+json">{"@type":"Product","sku":"AP4-NAV","offers":{"priceCurrency":"USD","price":"339"}}</script>'));
-        };
-        finderPriceQueue.push('/module');
-        finderRunPrices();
-        while(finderPriceActive)await new Promise(resolve=>later(resolve,10));
-        window.setTimeout=later;
-        return [document.body.innerText, signals.map(s=>s.aborted),deadlines];
-      });
-      assert.deepEqual(result,['$339.00',[true,false],[12000,20000]]);
+    const product = (overrides={}) => '<script type="application/ld+json">'+JSON.stringify({
+      '@type':'Product',sku:'AP4-NAV',offers:{priceCurrency:'USD',price:339},...overrides
+    })+'</script>';
+    const valid=product(), missing='<html><body>No metadata</body></html>';
+    const cases=[
+      ['valid initial response',[valid],1,true],
+      ['missing Product JSON-LD recovers',[missing,valid],2,true],
+      ['malformed JSON-LD recovers',['<script type="application/ld+json">{bad</script>',valid],2,true],
+      ['incorrect SKU recovers',[product({sku:'OTHER'}),valid],2,true],
+      ['incorrect currency recovers',[product({offers:{priceCurrency:'CAD',price:339}}),valid],2,true],
+      ...[undefined,null,'','invalid'].map(price=>['invalid price '+String(price)+' recovers',[product({offers:{priceCurrency:'USD',price}}),valid],2,true]),
+      ...[-1,'Infinity','NaN'].map(price=>['rejects '+price+' twice',Array(2).fill(product({offers:{priceCurrency:'USD',price}})),2,false]),
+      ['both responses missing metadata',[missing,missing],2,false],
+      ['timeout then success',['timeout',valid],2,true],
+      ['HTTP error then success',['http',valid],2,true],
+      ['body read error then success',['body-error',valid],2,true],
+      ['both network requests fail',['network','network'],2,false],
+      ['cached price and expiration',[valid,valid],2,true,'cache'],
+      ['failed price can hydrate again',['network','network',valid],3,true,'rehydrate'],
+      ['pending hydration deduplicates',[valid],1,true,'pending'],
+      ['render failure does not retry',[valid],1,false,'render'],
+      ['graph and offers array',[ '<script type="application/ld+json">'+JSON.stringify({'@graph':[{'@type':'Product',sku:'AP4-NAV',offers:[{priceCurrency:'USD',price:'339'}]}]})+'</script>'],1,true]
+    ];
+    for(const [name,responses,count,success,mode] of cases)await t.test(name,{timeout:10000},async t=>{
+      const fixture=await browser.newPage();
+      try {
+        await fixture.route('**/*',r=>r.fulfill({contentType:'text/html',body:'<body></body>'}));
+        await fixture.goto('https://example.test/');
+        await fixture.addScriptTag({content:script});
+        const result=await fixture.evaluate(async ({responses,mode})=>{
+          const original={fetch:window.fetch,setTimeout:window.setTimeout,clearTimeout:window.clearTimeout,now:Date.now,update:finderUpdatePrice};
+          const signals=[],credentials=[],deadlines=[],timers=new Set();
+          let calls=0, cachedCalls, pendingCalls, expires;
+          const wait=async()=>{const end=performance.now()+2000;while(finderPriceActive||finderPriceQueue.length){if(performance.now()>end)throw Error('Queue did not settle');await new Promise(r=>original.setTimeout.call(window,r,5))}};
+          document.body.innerHTML='<div id="result"><div class="sm-finder-catalog"><a href="/module?prefill=test"><span data-sm-finder-price="/module?prefill=test"></span></a></div></div>';
+          const url='/module?prefill=test',root=document.querySelector('#result');
+          window.FINDER_CATALOG={[url]:{sku:'AP4-NAV'}};
+          finderPrices={};finderPriceQueue=[];finderPriceActive=0;
+          window.setTimeout=(fn,ms)=>{deadlines.push(ms);const id=original.setTimeout.call(window,()=>{timers.delete(id);fn()},responses[calls]==='timeout'?20:ms);timers.add(id);return id};
+          window.clearTimeout=id=>{timers.delete(id);original.clearTimeout.call(window,id)};
+          window.fetch=async (_,options)=>{
+            signals.push(options.signal);credentials.push(options.credentials);
+            const response=responses[calls++];
+            if(response==='timeout')return new Promise((_,reject)=>options.signal.addEventListener('abort',()=>reject(Error('Timeout')),{once:true}));
+            if(response==='network')throw Error('Offline');
+            if(response==='body-error')return {ok:true,text:async()=>{throw Error('Body read failed')}};
+            return new Response(response,{status:response==='http'?503:200});
+          };
+          try {
+            if(mode==='render'){let once=true;finderUpdatePrice=(...args)=>{if(once){once=false;throw Error('Rendering failed')}return original.update(...args)}}
+            finderHydrate(root);
+            if(mode==='pending'){finderHydrate(root);pendingCalls=calls}
+            await wait();
+            if(mode==='cache'){
+              expires=finderPrices[url].expires-original.now();
+              finderHydrate(root);await wait();cachedCalls=calls;
+              Date.now=()=>original.now()+300001;
+              finderHydrate(root);await wait();
+            }
+            if(mode==='rehydrate'){if(url in finderPrices)throw Error('Failure was cached');finderHydrate(root);await wait()}
+            return {text:root.querySelector('span').textContent,href:root.querySelector('a').getAttribute('href'),calls,
+              cached:finderPrices[url]||null,signals:signals.map(s=>s.aborted),uniqueSignals:new Set(signals).size,
+              credentials,deadlines,timers:timers.size,active:finderPriceActive,queued:finderPriceQueue.length,cachedCalls,pendingCalls,expires};
+          } finally {
+            for(const id of timers)original.clearTimeout.call(window,id);
+            window.fetch=original.fetch;window.setTimeout=original.setTimeout;window.clearTimeout=original.clearTimeout;Date.now=original.now;finderUpdatePrice=original.update;
+            finderPrices={};finderPriceQueue=[];finderPriceActive=0;
+          }
+        },{responses,mode});
+        if(name==='missing Product JSON-LD recovers')t.diagnostic(JSON.stringify(result));
+        assert.equal(result.calls,count);
+        assert.equal(result.text,success?'$339.00':'View current price');
+        assert.equal(result.href,'/module?prefill=test');
+        assert.equal(result.cached?.price??null,success?339:null);
+        assert.equal(result.uniqueSignals,count);
+        assert.deepEqual(result.credentials,Array(count).fill('omit'));
+        assert.equal(result.timers,0);assert.equal(result.active,0);assert.equal(result.queued,0);
+        assert.deepEqual(result.deadlines,mode==='cache'?[12000,12000]:mode==='rehydrate'?[12000,20000,12000]:count===2?[12000,20000]:[12000]);
+        assert.deepEqual(result.signals,Array.from({length:count},(_,i)=>responses[i]==='timeout'));
+        if(mode==='cache'){assert.equal(result.cachedCalls,1);assert(result.expires>298000&&result.expires<=300000)}
+        if(mode==='pending')assert.equal(result.pendingCalls,1);
+      } finally {await fixture.close()}
     });
-    await t.test('two failures keep the product link and do not cache a missing price', async () => {
-      const result = await page.evaluate(async () => {
-        document.body.innerHTML='<a href="/module"><span data-sm-finder-price="/module"></span></a>';
-        let calls=0;
-        window.fetch=async()=>{calls++;throw new Error('Offline')};
-        finderPrices['/module']={pending:true};
-        finderPriceQueue.push('/module');
-        finderRunPrices();
-        while(finderPriceActive)await new Promise(resolve=>setTimeout(resolve,10));
-        return [document.body.innerText,document.querySelector('a').pathname,calls,'/module' in finderPrices];
-      });
-      assert.deepEqual(result,['View current price','/module',2,false]);
+    await t.test('retry retains its queue slot and failure allows queued products to finish',{timeout:10000},async()=>{
+      const fixture=await browser.newPage();
+      try {
+        await fixture.route('**/*',r=>r.fulfill({contentType:'text/html',body:'<body></body>'}));
+        await fixture.goto('https://example.test/');await fixture.addScriptTag({content:script});
+        const result=await fixture.evaluate(async ({valid,missing})=>{
+          const original=window.fetch,requests=[],counts={},states=[];let active=0,max=0;
+          window.FINDER_CATALOG={};finderPrices={};finderPriceQueue=[];finderPriceActive=0;
+          document.body.innerHTML='<div id="result"><div class="sm-finder-catalog">'+['/a','/b','/c'].map(url=>{FINDER_CATALOG[url]={sku:'AP4-NAV'};return '<span data-sm-finder-price="'+url+'"></span>'}).join('')+'</div></div>';
+          window.fetch=(url,options)=>{active++;max=Math.max(max,active);counts[url]=(counts[url]||0)+1;return new Promise(resolve=>requests.push({url,signal:options.signal,finish:body=>{active--;resolve(new Response(body))}}))};
+          const wait=async predicate=>{const end=performance.now()+2000;while(!predicate()){if(performance.now()>end)throw Error('Queue stalled');await new Promise(r=>setTimeout(r,5))}};
+          try {
+            finderHydrate(document.querySelector('#result'));
+            states.push([requests.length,finderPriceActive,finderPriceQueue.length]);
+            requests[0].finish(missing);await wait(()=>requests.length===3||finderPriceActive<2);
+            states.push([requests.map(r=>r.url).join(','),finderPriceActive,finderPriceQueue.length]);
+            if(requests[2]?.url!=='/a')throw Error('Retry released its slot before completion');
+            requests[2].finish(missing);await wait(()=>requests.length===4);
+            states.push([requests[3].url,finderPriceActive,finderPriceQueue.length]);
+            requests[1].finish(valid);requests[3].finish(valid);await wait(()=>finderPriceActive===0);
+            return {states,max,counts,text:Array.from(document.querySelectorAll('span'),e=>e.textContent),cached:Object.keys(finderPrices).sort(),queued:finderPriceQueue.length,aborted:requests.some(r=>r.signal.aborted)};
+          } finally {window.fetch=original;finderPrices={};finderPriceQueue=[];finderPriceActive=0}
+        },{valid,missing});
+        assert.deepEqual(result,{states:[[2,2,1],['/a,/b,/a',2,1],['/c',2,0]],max:2,counts:{'/a':2,'/b':1,'/c':1},text:['View current price','$339.00','$339.00'],cached:['/b','/c'],queued:0,aborted:false});
+      } finally {await fixture.close()}
     });
     await t.test('switching models clears only incompatible years and restores native choices', async () => {
       await page.evaluate(html=>{document.body.innerHTML=html},'<div class="details-product-options"><select aria-label="Model"><option>Ford Bronco</option><option>Ford Escape</option><option>Other</option></select><select aria-label="Model Year"><option>Please choose</option>'+[2021,2022,2023,2024,2025,2026,2027].map(y=>'<option>'+y+'</option>').join('')+'</select></div>');
