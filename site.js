@@ -1984,3 +1984,86 @@ SMI_DOM_RUNNER.add(function(){
   }
   SMI_DOM_RUNNER.add(enhanceAccount);
 })();
+
+/* Charcoal cart and checkout. Leave all Ecwid form controls and payment actions in place. */
+(function () {
+  const selector = '#ecwid-products :is(.ec-store__cart-page, .ec-store__checkout-page) .ec-cart:not(.ec-cart--empty)';
+  const stages = ['email', 'address', 'delivery', 'payment', 'order-confirmation'];
+  const labels = ['Email', 'Shipping', 'Payment', 'Done'];
+
+  function progress(body) {
+    const current = body.querySelector('.ec-cart-step--current');
+    const step = stages.findIndex(name => current?.classList.contains('ec-cart-step--' + name));
+    const index = [0, 1, 1, 2, 2][step];
+    const old = body.querySelector(':scope > .sm-progress');
+    if (index === undefined) {
+      old?.remove();
+      return;
+    }
+    if (old?.dataset.step === String(index)) return;
+    const nav = document.createElement('div');
+    nav.setAttribute('role', 'group');
+    nav.setAttribute('aria-label', 'Checkout progress');
+    nav.className = 'sm-progress';
+    nav.hidden = true;
+    nav.dataset.step = index;
+    labels.forEach((label, i) => {
+      if (i) nav.append(document.createElement('b'));
+      const item = document.createElement('span');
+      const badge = document.createElement('i');
+      if (i < index) item.className = 'sm-done';
+      if (i === index) item.setAttribute('aria-current', 'step');
+      badge.setAttribute('aria-hidden', 'true');
+      badge.textContent = i < index ? '✓' : String(i + 1);
+      item.append(badge, label);
+      nav.append(item);
+    });
+    // Append after native children so Ecwid can still update them by index.
+    if (old) old.replaceWith(nav);
+    else body.append(nav);
+  }
+
+  let watched = null;
+  const priceObserver = new MutationObserver(refreshPrice);
+  function refreshPrice() {
+    const side = watched?.closest('.ec-cart__sidebar');
+    if (!side) return;
+    // Some themes repeat the same formatted amount in parentheses.
+    const total = watched.textContent.trim().replace(/^(.+?)\s*\(\1\)$/, '$1');
+    let toggle = side.querySelector(':scope > .sm-cart-toggle');
+    if (!total || !side.querySelector(':scope > .ec-cart__sidebar-inner')) {
+      toggle?.remove();
+      return;
+    }
+    if (!toggle) {
+      toggle = document.createElement('button');
+      toggle.type = 'button';
+      toggle.className = 'sm-cart-toggle';
+      toggle.hidden = true; // Only the matching mobile stylesheet reveals this button.
+      toggle.setAttribute('aria-expanded', 'false');
+      toggle.append('Order summary', document.createElement('b'));
+      toggle.addEventListener('click', () => {
+        toggle.setAttribute('aria-expanded', String(toggle.getAttribute('aria-expanded') !== 'true'));
+      });
+      side.append(toggle);
+    }
+    if (toggle.lastChild.textContent !== total) toggle.lastChild.textContent = total;
+    if (side.querySelector('[aria-invalid=true], .form-control--error')) toggle.setAttribute('aria-expanded', 'true');
+  }
+
+  SMI_DOM_RUNNER.add(function updateCheckout() {
+    const cart = document.querySelector(selector);
+    const side = cart?.querySelector('.ec-cart__sidebar');
+    const price = side?.querySelector('.ec-cart-summary__row--total .ec-cart-summary__price') || null;
+    if (watched !== price) {
+      priceObserver.disconnect();
+      watched = price;
+      if (price) priceObserver.observe(price, {characterData: true, subtree: true});
+    }
+    if (!cart) return;
+    if (price) refreshPrice();
+    else side?.querySelector(':scope > .sm-cart-toggle')?.remove();
+    const body = cart.querySelector('.ec-cart__body-inner');
+    if (body) progress(body);
+  });
+})();
