@@ -30,6 +30,26 @@ for (const route of ['home', 'guide', 'upgrades', 'apims']) {
   if(expected!=='lite')assert.equal(urls.length,1);
   checks++;
  }
+ for (const model of ['Expedition','Expedition MAX']) {
+  for (const year of [2017,2018,2019,2020,2021,2022]) {
+   for (const system of ['3','4','8','u','s412']) {
+    let urls;
+    const context={b:{value:'Ford'},m:{value:model},y:{value:String(year)},s:{value:system},
+     isApim:route==='apims',key:()=>model,has12:()=>false,
+     show:(title,description,links)=>{urls=links.map(x=>x[1])}};
+    vm.createContext(context);
+    vm.runInContext(tables+helpers+'\nvar V=F;function base(){return F[b.value][m.value]}',context);
+    vm.runInContext('(function(e){'+handlers[route==='home'?0:1][1]+'})({preventDefault(){}})',context);
+    const eligible=system==='3' && year>=2018 && year<=2021;
+    const url=context.P+'2018-2021-ford-expedition-sync-3-8-to-12-oem-style-screen-upgrade-kit';
+    assert.equal(urls.filter(x=>x===url).length,Number(eligible),[route,model,year,system].join(' '));
+    assert.ok(!urls.includes(context.U.t),'Never recommend the truck kit for an Expedition');
+    if(eligible)assert.ok(urls.includes(context.U.an)&&urls.includes(context.U.ax));
+    if(system==='4'&&year>=2018&&year<=2021)assert.equal(urls[0],context.U.lite);
+    checks++;
+   }
+  }
+ }
  for (const [make, model, year] of [['Lincoln','MKX',2015],['Lincoln','MKX',2016],['Lincoln','MKX',2017],['Ford','Fusion',2016],['Lincoln','MKZ',2016], ...Array.from({length:9}, (_,i)=>['Ford','Mustang',2015+i])]) {
   for (const system of (model==='Mustang'?['4','8','3','u']:['8','3','u'])) {
    let result;
