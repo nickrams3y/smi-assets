@@ -728,6 +728,11 @@ body .smi-ai-launcher,
   display: none !important;
 }
 
+/* Ecwid adds this button and divider when Most Popular reaches its display limit. */
+#tile-category-products-r5kGz9 .ins-tile__footer:has(> .ins-tile__button--show-all-button) {
+  display: none !important;
+}
+
 /* Keep the homepage Facebook banner close to its neighboring product sections. */
 #tile-category-products-r5kGz9:has(+ #tile-custom-code-F8uhvY #smi-facebook-section) .section__container {
   margin-bottom: 24px !important;
