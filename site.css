@@ -5203,6 +5203,7 @@ html.sm-product-pending #tile-product-details .product-details__sidebar::before{
  & .ec-cart__steps:has(.ec-cart-step--email.ec-cart-step--current){margin-top:6px}
  @media(max-width:800px){
   & .ec-cart__steps:has(.ec-cart-step--current:not(.ec-cart-step--email)){margin-top:0}
+  & .ec-cart__steps:has(> .ec-cart-step--email.ec-cart-step--done){border-top:0}
  }
  & .ec-cart__steps #sm-checkout-review-note{--sm-bubble-bg:var(--sm-wash);--sm-bubble-line:var(--sm-rule);--sm-bubble-orange:var(--sm-accent)}
  & :is(.ec-cart__button--checkout,.ec-form__row--continue) button{background-color:var(--sm-accent)!important}
