@@ -4960,6 +4960,14 @@ html.sm-product-pending #tile-product-details .product-details__sidebar::before{
 #ecwid_body :is(.ec-store__checkout-page,.ec-store__cart-page) .ec-cart:not(.ec-cart--empty) .ec-cart__checkout .ec-cart__cert{order:2;text-align:center;margin:14px 0 0;font-size:14px}
 #ecwid_body :is(.ec-store__checkout-page,.ec-store__cart-page) .ec-cart:not(.ec-cart--empty) .ec-form__row--continue .ec-form__cell{width:100%;max-width:100%;flex-basis:100%}
 #ecwid_body :is(.ec-store__checkout-page,.ec-store__cart-page) .ec-cart:not(.ec-cart--empty) .ec-cart-item__title{font-size:16px;font-weight:700;line-height:1.36}
+#ecwid_body #ecwid-products :is(.ec-store__checkout-page,.ec-store__cart-page) .ec-cart:not(.ec-cart--empty) :is(a.ec-cart-item__title,.ec-cart-item__title a){
+ font-weight:600;text-decoration:none
+}
+@media (hover:hover){
+ #ecwid_body #ecwid-products :is(.ec-store__checkout-page,.ec-store__cart-page) .ec-cart:not(.ec-cart--empty) :is(a.ec-cart-item__title,.ec-cart-item__title a):hover{
+  text-decoration:underline;text-underline-offset:3px
+ }
+}
 #ecwid_body :is(.ec-store__checkout-page,.ec-store__cart-page) .ec-cart:not(.ec-cart--empty) .ec-cart-item__picture{border-radius:11px;overflow:hidden}
 #ecwid_body :is(.ec-store__checkout-page,.ec-store__cart-page) .ec-cart:not(.ec-cart--empty) .ec-cart-item__price-inner{font-size:15px;font-weight:600}
 #ecwid_body :is(.ec-store__checkout-page,.ec-store__cart-page) .ec-cart:not(.ec-cart--empty) .ec-cart-summary__cell{font-size:15px;color:#46515a}
