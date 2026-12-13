@@ -5088,8 +5088,12 @@ html.sm-product-pending #tile-product-details .product-details__sidebar::before{
  & .ec-radiogroup__item:has(input[type=radio]:focus-visible) .ec-radiogroup__title:not(.ec-cart-step--delivery *){
   text-decoration:underline 2px;text-underline-offset:4px
  }
- & .ec-cart-step--delivery .ec-radiogroup__item:has(input[type=radio]:focus-visible) .form-control__radio-view,
- & .ec-radiogroup__item:has(input[type=radio]:focus-visible):not(:has(.ec-radiogroup__title)) .form-control__radio-view{
+ /* Emphasize the existing shipping row edge without changing its size. */
+ & .ec-cart-step--delivery .ec-radiogroup__item:has(input[type=radio]:focus-visible){
+  box-shadow:inset 0 0 0 3px var(--sm-ink);
+  @media (forced-colors:active){outline:3px solid Highlight;outline-offset:-3px}
+ }
+ & .ec-radiogroup__item:has(input[type=radio]:focus-visible):not(.ec-cart-step--delivery *,:has(.ec-radiogroup__title)) .form-control__radio-view{
   outline:2px solid var(--sm-accent);outline-offset:3px;border-radius:50%
  }
  & .ec-cart__sidebar .page-title__name{font-size:26px!important}
