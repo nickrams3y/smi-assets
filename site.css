@@ -5035,6 +5035,26 @@ html.sm-product-pending #tile-product-details .product-details__sidebar::before{
  & .ec-cart-item__options{margin-block:6px;gap:5px}
  & :is(.ec-cart-item__options,.ec-cart-item__option,.ec-cart-option--key,.ec-cart-option--value){font-size:14px;line-height:1.35;color:var(--sm-muted)}
  & .ec-cart-option--value{color:var(--sm-ink)}
+ /* Style the native quantity picker only on items already in the cart. */
+ & .ec-cart-item__wrap-secondary:has(.ec-cart-item__count--select){
+  align-items:center;column-gap:8px;flex-wrap:wrap;margin-top:4px
+ }
+ & .ec-cart-item__count--select .form-control--select-inline{
+  display:inline-flex;align-items:center;justify-content:center;vertical-align:middle;
+  min-height:36px;min-width:88px;padding:0 12px;gap:10px;box-sizing:border-box;
+  background:#fff;box-shadow:inset 0 0 0 1px #c9ccce;border-radius:8px;
+  text-decoration:none;white-space:nowrap;
+  & .form-control__select-text{
+   padding:0;font-size:14px;line-height:1.3;font-weight:600;font-variant-numeric:tabular-nums;
+   color:var(--sm-accent);text-decoration:none;border:0
+  }
+  & .form-control__arrow{color:var(--sm-accent);width:12px;height:12px;top:auto;pointer-events:none;outline:none}
+  & .form-control__arrow path{stroke-width:1.5}
+  & select{inset:0;width:100%;height:100%;font-size:16px;cursor:pointer}
+  @media (hover:hover){&:hover{box-shadow:inset 0 0 0 1px var(--sm-accent)}}
+  &:has(select:focus-visible){outline:2px solid var(--sm-accent);outline-offset:2px}
+  @media (max-width:800px),(pointer:coarse){min-height:44px}
+ }
  & .ec-cart__products, & .ec-cart__item, & .ec-cart__summary, & .ec-cart__credits-and-coupons{margin-bottom:14px}
  & .ec-cart-summary__cell{line-height:1.4;padding-bottom:6px}
  & .ec-cart__shopping, & .ec-cart__credits-and-coupons{padding-top:12px}
