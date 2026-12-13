@@ -2031,10 +2031,21 @@ SMI_DOM_RUNNER.add(function(){
     // Some themes repeat the same formatted amount in parentheses.
     const total = watched.textContent.trim().replace(/^(.+?)\s*\(\1\)$/, '$1');
     let toggle = side.querySelector(':scope > .sm-cart-toggle');
+    let heading = side.querySelector(':scope > .sm-cart-heading');
     if (!total || !side.querySelector(':scope > .ec-cart__sidebar-inner')) {
       toggle?.remove();
+      heading?.remove();
       return;
     }
+    // Desktop has a static heading. Only the mobile button can collapse the summary.
+    if (!heading) {
+      heading = document.createElement('h2');
+      heading.className = 'sm-cart-heading';
+      heading.hidden = true;
+      heading.append('Order summary', document.createElement('b'));
+      side.append(heading);
+    }
+    if (heading.lastChild.textContent !== total) heading.lastChild.textContent = total;
     if (!toggle) {
       toggle = document.createElement('button');
       toggle.type = 'button';
@@ -2062,7 +2073,10 @@ SMI_DOM_RUNNER.add(function(){
     }
     if (!cart) return;
     if (price) refreshPrice();
-    else side?.querySelector(':scope > .sm-cart-toggle')?.remove();
+    else {
+      side?.querySelector(':scope > .sm-cart-toggle')?.remove();
+      side?.querySelector(':scope > .sm-cart-heading')?.remove();
+    }
     const body = cart.querySelector('.ec-cart__body-inner');
     if (body) progress(body);
   });
