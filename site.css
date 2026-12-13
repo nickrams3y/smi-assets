@@ -5065,9 +5065,10 @@ html.sm-product-pending #tile-product-details .product-details__sidebar::before{
   background:#f3f4f5;box-shadow:inset 0 0 0 2px var(--sm-accent)
  }
  & .ec-radiogroup__item--checked .form-control__radio-view::after{background-color:var(--sm-accent);border-color:var(--sm-accent)}
- & .ec-radiogroup__item:has(input[type=radio]:focus-visible) .ec-radiogroup__title{
+ & .ec-radiogroup__item:has(input[type=radio]:focus-visible) .ec-radiogroup__title:not(.ec-cart-step--delivery *){
   text-decoration:underline 2px;text-underline-offset:4px
  }
+ & .ec-cart-step--delivery .ec-radiogroup__item:has(input[type=radio]:focus-visible) .form-control__radio-view,
  & .ec-radiogroup__item:has(input[type=radio]:focus-visible):not(:has(.ec-radiogroup__title)) .form-control__radio-view{
   outline:2px solid var(--sm-accent);outline-offset:3px;border-radius:50%
  }
