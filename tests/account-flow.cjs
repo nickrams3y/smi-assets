@@ -242,20 +242,14 @@ test('a shared rescan leaves settled account DOM alone', { timeout: 20000 }, asy
   assert.equal(await page.locator('#p a').count(), 1);
 });
 
-test('temporary shipping notice follows sign-in state and stays above the order list', async t => {
+test('the Black Friday notice stays off when the order list loads after sign-in', async t => {
   const page = await openFixture(t, '<div class="ec-cart__body-inner"><div class="ec-signin-form"></div></div>');
-  const cart = page.locator('.ec-cart');
-  const notice = page.getByRole('complementary', { name: 'Black Friday shipping update' });
+  const notice = page.locator('.sm-account-shipping-notice');
   assert.equal(await notice.count(), 0);
-  await cart.evaluate(el => el.querySelector('.ec-cart__body-inner').innerHTML = '<h2>Orders</h2>');
-  await notice.waitFor();
-  assert.equal(await notice.evaluate(el => el === el.parentElement.firstElementChild), true);
-  await cart.evaluate(el => el.querySelector('.ec-cart__body-inner').append(document.createElement('article')));
-  await page.evaluate(() => window.endPage());
-  assert.equal(await notice.count(), 1);
-  await cart.evaluate(el => {
-    el.classList.add('ec-cart--anonymous');
-    el.querySelector('article').remove();
-  });
-  await notice.waitFor({ state: 'detached' });
+  await page.locator('.ec-cart__body-inner').evaluate((el, html) => {
+    el.innerHTML = '<h2>Orders</h2>' + html;
+  }, card('one', 'Shipped', parcel('p', ups, postalUrl(postal))));
+  await waitForHref(page, '#p a', upsUrl(ups));
+  assert.equal(await page.locator('#one .sm-order-progress').count(), 1);
+  assert.equal(await notice.count(), 0);
 });

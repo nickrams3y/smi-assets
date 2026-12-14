@@ -1925,7 +1925,7 @@ SMI_DOM_RUNNER.add(function(){
   }
 
   // Disable when shipping times are back to normal.
-  const showBlackFridayShippingUpdate = true;
+  const showBlackFridayShippingUpdate = false;
   function updateShippingNotice(root) {
     const column = root.querySelector('.ec-cart:not(.ec-cart--anonymous) .ec-cart__body-inner');
     let notice = root.querySelector('.sm-account-shipping-notice');
