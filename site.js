@@ -36,7 +36,7 @@ var SMI_DOM_RUNNER=(function(){
  return{add:function(task){tasks.push(task);if(started)schedule(180)},ready:function(){return storeReady}}
 })();
 
-/* Keep the mobile footer links clear of the floating launchers. */
+/* Compact storefront footer and mobile launcher visibility. */
 (function () {
   const mobile = window.matchMedia('(max-width: 1199px)');
   const root = document.documentElement;
@@ -47,8 +47,35 @@ var SMI_DOM_RUNNER=(function(){
     }
   });
 
+  // Leave the native policy links and their destinations under Ecwid's control.
+  function addFooterLinks(el) {
+    const brand = el.querySelector('.ins-tile__copyright');
+    if (!brand || brand.querySelector('.sm-foot-top')) return;
+    const top = document.createElement('div');
+    top.className = 'sm-foot-top';
+    top.hidden = true; // The matching stylesheet reveals the enhanced layout.
+    top.innerHTML = `
+      <a class="sm-foot-mark" aria-label="Simply Michigan Infotainment home" href="/"></a>
+      <nav class="sm-foot-about" aria-label="Simply Michigan community">
+        <a class="sm-foot-place" href="https://www.google.com/maps/dir/?api=1&amp;destination=Traverse+City%2C+Michigan%2C+USA"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.7"/></svg><span>Traverse City, <span class="sm-foot-long">Michigan</span><span class="sm-foot-short">MI</span></span></a>
+        <a aria-label="Facebook" href="https://www.facebook.com/SimplyMichiganInfotainment"><svg class="sm-foot-facebook" aria-hidden="true" viewBox="0 0 24 24"><path d="M24 12a12 12 0 1 0-13.875 11.855v-8.386H7.078V12h3.047V9.356c0-3.008 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953h-1.513c-1.49 0-1.956.925-1.956 1.874V12h3.328l-.532 3.469h-2.796v8.386A12 12 0 0 0 24 12Z"/></svg><span class="sm-foot-long">Facebook</span></a>
+        <a class="sm-foot-amb" href="https://ambassadors.simplymichigan.co/"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m12 2 3 6.4 7 .9-5.1 5 .9 7-5.8-3.1-5.8 3.1.9-7-5.1-5 7-.9Z"/></svg><span>Ambassador Program</span></a>
+      </nav>
+      <nav class="sm-foot-quick" aria-label="Quick links">
+        <a href="/products/account"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m12 2 9 5v10l-9 5-9-5V7l9-5ZM3 7l9 5 9-5m-9 5v10M7.5 4.5l9 5"/></svg>Track order</a>
+        <a aria-label="Installation guides" href="/install"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 6C8 3 5 4 2 4v15c3 0 6-1 10 2 4-3 7-2 10-2V4c-3 0-6-1-10 2v15"/></svg><span class="sm-foot-long">Install guides</span><span class="sm-foot-short">Guides</span></a>
+        <a href="/support"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="M9 9a3 3 0 1 1 4 2.8q-1 .4-1 2M12 17h.01"/></svg><span>Support<span class="sm-foot-extra"> center</span></span></a>
+        <a href="/contact-us"><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="m3 6 9 7 9-7"/></svg><span>Contact<span class="sm-foot-long"> us</span></span></a>
+      </nav>
+    `;
+    // Adding a sibling before the links shifts Vue's hydration targets.
+    brand.append(top);
+  }
+
   function syncFooter() {
-    const next = mobile.matches ? document.querySelector('.ins-tile--footer footer') : null;
+    const el = document.querySelector('.ins-tile--footer footer');
+    if (el) addFooterLinks(el);
+    const next = mobile.matches ? el : null;
     if (next === footer) return;
     observer.disconnect();
     root.classList.remove('sm-footer-in-view');
