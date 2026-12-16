@@ -4500,17 +4500,23 @@ html.sm-product-pending #tile-product-details .product-details__sidebar::before{
 
 /* Customer accounts retain Ecwid's controls, menus, OTP form and print actions. */
 @media screen {
+  .ins-header__sidebar-menu-link-title[href="/products/account"] .ins-header__sidebar-menu-link-text {
+    text-transform: capitalize;
+  }
   #ecwid_body .ins-tile--product-browser:has(.ec-store__account-page) {
-    --sm-account-background: #f8f9f6;
+    --sm-account-background: #f6f6f6;
     background-color: var(--sm-account-background);
   }
   #ecwid_body .ins-tile--product-browser:has(.ec-store__account-page) > .ins-tile__wrap {
     margin-block: clamp(20px, 3vw, 40px);
   }
   #ecwid_body .ec-size .ec-store.ec-store__account-page {
-    --account-line: #dce1db;
-    --account-green: #395940;
-    background: var(--sm-account-background, #f8f9f6);
+    --account-line: #dedfe0;
+    --account-accent: #41464b;
+    background: var(--sm-account-background, #f6f6f6);
+  }
+  #ecwid_body .ec-size .ec-store__account-page .ec-cart .ec-link:not(.form-control__button) {
+    color: var(--account-accent); text-decoration: underline; text-underline-offset: 3px;
   }
   #ecwid_body .ec-size .ec-store__account-page .ec-cart {
     display: grid;
@@ -4546,10 +4552,10 @@ html.sm-product-pending #tile-product-details .product-details__sidebar::before{
     gap: 10px; border: 1px solid var(--account-line); border-radius: 10px; padding: 14px 18px;
   }
   #ecwid_body .ec-size .ec-store__account-page .ec-confirmation__section--track {
-    background: #eef3ef; overflow-wrap: anywhere;
+    background: #f6f6f6; overflow-wrap: anywhere;
   }
   #ecwid_body .ec-size .ec-store__account-page .ec-signin-form .form-control__button {
-    border-radius: 7px; background: var(--account-green); color: white; border-color: var(--account-green);
+    border-radius: 7px; background: var(--account-accent); color: white; border-color: var(--account-accent);
   }
   /* Ecwid nests two button wrappers, each with its own top margin. */
   #ecwid_body .ec-size .ec-store__account-page .ec-confirmation__section--track > div,
@@ -4559,25 +4565,57 @@ html.sm-product-pending #tile-product-details .product-details__sidebar::before{
   #ecwid_body .ec-size .ec-store__account-page .ec-confirmation__section--track .form-control--button {
     display: flex; align-items: center; justify-content: center;
   }
-  #ecwid_body .ec-size .ec-store__account-page .ec-confirmation__section--track a {
+  #ecwid_body .ec-size .ec-store__account-page :is(.ec-confirmation__section--track, .sm-account-help) a {
     display: inline-flex; align-items: center; justify-content: center; box-sizing: border-box;
     min-height: 44px; height: auto; padding: 9px 16px; border-radius: 7px;
-    background: var(--account-green) !important; border: 0 !important; color: #fff !important;
+    background: var(--account-accent) !important; border: 0 !important; color: #fff !important;
     font-size: 15px; line-height: 1.4; font-weight: 600; text-decoration: none;
   }
   #ecwid_body .ec-size .ec-store__account-page .ec-confirmation__section--track .form-control__button-text {
     color: inherit; font: inherit; line-height: inherit;
   }
-  #ecwid_body .ec-size .ec-store__account-page .ec-confirmation__section--track a:hover {
-    background: #2c4933 !important;
+  #ecwid_body .ec-size .ec-store__account-page :is(.ec-confirmation__section--track, .sm-account-help) a:hover {
+    background: #292d31 !important;
   }
   @media (max-width: 600px) {
     #ecwid_body .ec-size .ec-store__account-page .ec-confirmation__section--track > div,
     #ecwid_body .ec-size .ec-store__account-page .ec-confirmation__section--track .form-control--button,
-    #ecwid_body .ec-size .ec-store__account-page .ec-confirmation__section--track a { width: 100%; }
+    #ecwid_body .ec-size .ec-store__account-page :is(.ec-confirmation__section--track, .sm-account-help) a { width: 100%; }
   }
   #ecwid_body .ec-size .ec-store__account-page .sm-account-help { background: white; max-width: 1080px; margin: 16px auto; box-sizing: border-box; }
-  #ecwid_body .ec-size .ec-store__account-page .sm-account-help a { color: var(--account-green); text-decoration: underline; }
+
+  #ecwid_body .ec-size .ec-store__account-page .sm-account-ambassadors {
+    display: flex; flex-direction: column; align-items: flex-start; gap: 18px;
+    max-width: 1080px; box-sizing: border-box; margin: 16px auto;
+    padding: clamp(24px, 3vw, 36px); border-radius: 14px;
+    background: linear-gradient(90deg, #0d141b 17%, #0d141be6 27%, #0d141b88 48%, transparent 74%),
+      url("./images/branding/ford-grille.jpg") right 50% / 83% auto no-repeat, #0d141b;
+    color: white; text-decoration: none;
+  }
+  #ecwid_body .ec-size .ec-store__account-page .sm-account-ambassadors strong {
+    font-size: clamp(32px, 4.2vw, 48px); letter-spacing: -.055em; line-height: 1; color: white;
+  }
+  #ecwid_body .ec-size .ec-store__account-page .sm-ambassador-dot { color: #ff642d; font: inherit; }
+  #ecwid_body .ec-size .ec-store__account-page .sm-ambassador-action {
+    display: inline-flex; align-items: center; gap: 12px; min-height: 44px;
+    border-radius: 24px; padding: 0 18px; background: white; color: #17191d;
+    font-size: 14px; font-weight: 600; line-height: 1.3;
+  }
+  #ecwid_body .ec-size .ec-store__account-page .sm-account-ambassadors:hover .sm-ambassador-action { background: #e3e8ed; }
+  #ecwid_body .ec-size .ec-store__account-page :is(.sm-account-help a, .sm-account-ambassadors):focus-visible {
+    outline: 3px solid #41464b; outline-offset: 3px;
+  }
+  @media (max-width: 640px) {
+    #ecwid_body .ec-size .ec-store__account-page .sm-account-ambassadors {
+      padding: 118px 20px 20px; gap: 14px;
+      position: relative; isolation: isolate; overflow: hidden; background: #0d141b;
+    }
+    #ecwid_body .ec-size .ec-store__account-page .sm-account-ambassadors::before {
+      content: ""; position: absolute; inset: 0 0 auto; height: 180px; z-index: -1;
+      background: linear-gradient(0deg, #0d141b, transparent 52%),
+        url("./images/branding/ford-grille.jpg") center 52% / cover no-repeat;
+    }
+  }
   #ecwid_body .ec-size .ec-store__account-page .sm-account-shipping-notice {
     display: grid; grid-template-columns: 29px minmax(0, 1fr); gap: 12px; align-items: start;
     box-sizing: border-box; margin: 0 0 18px; padding: 14px 16px;
@@ -4591,7 +4629,14 @@ html.sm-product-pending #tile-product-details .product-details__sidebar::before{
   #ecwid_body .ec-size .ec-store__account-page .sm-account-shipping-notice strong { color: #3b3225; font-size: 16px; line-height: 1.45; }
   #ecwid_body .ec-size .ec-store__account-page .sm-account-shipping-notice p { color: #4e463a; font-size: 15px; line-height: 1.5; margin: 3px 0 0; }
   #ecwid_body .ec-size .ec-store__account-page .ec-cart--anonymous .sm-account-shipping-notice { display: none; }
-  #ecwid_body .ec-size .ec-store__account-page .ec-cart--anonymous { grid-template-columns: minmax(0,1fr); }
+  #ecwid_body .ec-size .ec-store__account-page .ec-cart:is(.ec-cart--anonymous, :has(.ec-signin-form)) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  /* Ecwid's company contact block is a sibling of the orders. */
+  #ecwid_body .ec-size .ec-store__account-page .ec-cart:is(.ec-cart--anonymous, :has(.ec-signin-form)) > .ec-cart__sidebar,
+  #ecwid_body .ec-size .ec-store__account-page .ec-cart__body-inner > .ec-confirmation:has(a[href^="mailto:"]):not(:has(.ec-cart__order)) {
+    display: none !important;
+  }
   #ecwid_body .ec-size .ec-store__account-page .ec-cart--anonymous .ec-cart__body { grid-row: 1; }
   #ecwid_body .ec-size .ec-store__account-page .ec-signin-form:has(.sm-account-intro) {
     display: grid; grid-template-columns: .94fr 1.06fr; align-items: stretch; padding: 0;
@@ -4600,19 +4645,19 @@ html.sm-product-pending #tile-product-details .product-details__sidebar::before{
   }
   #ecwid_body .ec-size .ec-store__account-page .ec-signin-form:has(.sm-account-intro) .ec-vertical-line { display: none; }
   #ecwid_body .ec-size .ec-store__account-page .ec-signin-form .sm-account-intro {
-    grid-area: 1 / 1; box-sizing: border-box; padding: clamp(24px, 4vw, 48px) clamp(24px, 4vw, 46px) 100px;
+    display: flex; flex-direction: column; justify-content: center;
+    grid-area: 1 / 1; box-sizing: border-box; padding: clamp(24px, 4vw, 48px) clamp(24px, 4vw, 46px);
     border-radius: 17px 0 0 17px; color: white;
-    background: linear-gradient(180deg,#222a27,transparent 40%) center bottom / 100% 90px no-repeat,
-      url("./images/branding/footer-pastel-grid.webp") center bottom / 100% 90px no-repeat, #222a27;
+    background: linear-gradient(135deg, #202528, #363b40);
   }
   #ecwid_body .ec-size .ec-store__account-page .sm-account-intro::before {
     content: ''; display: block; width: 46px; height: 46px; margin-bottom: 21px;
-    border-radius: 13px; border: 1px solid #63756a;
-    background: #35423a url("./images/email-status/shipment.png") center / 28px no-repeat;
-    background-blend-mode: screen;
+    border-radius: 13px; border: 1px solid #63686c;
+    background: #41464b url("./images/email-status/shipment.png") center / 28px no-repeat;
+    background-blend-mode: screen; filter: grayscale(1) brightness(1.35);
   }
   #ecwid_body .ec-size .ec-store__account-page .sm-account-intro h2 { color: white; margin: 0 0 12px; font-size: clamp(36px,4vw,55px); line-height: 1.05; letter-spacing: -.045em; }
-  #ecwid_body .ec-size .ec-store__account-page .sm-account-intro p { color: #e2e7e1; font-size: 18px; line-height: 1.5; max-width: 340px; margin: 0; }
+  #ecwid_body .ec-size .ec-store__account-page .sm-account-intro p { color: #ebedef; font-size: 18px; line-height: 1.5; max-width: 340px; margin: 0; }
   #ecwid_body .ec-size .ec-store__account-page .ec-signin-form:has(.sm-account-intro) .ec-signin-form__content {
     grid-area: 1 / 2; align-self: center; padding: clamp(24px, 4vw, 48px); width: 100%; min-width: 0;
     box-sizing: border-box; max-width: none; margin: 0;
@@ -4620,55 +4665,59 @@ html.sm-product-pending #tile-product-details .product-details__sidebar::before{
   #ecwid_body .ec-size .ec-store__account-page .ec-signin-form__content .page-title__name { font-size: 30px; letter-spacing: -.035em; }
   #ecwid_body .ec-size .ec-store__account-page .ec-signin-form__features { display: none; }
   #ecwid_body .ec-size .ec-store__account-page .ec-signin-form .form-control--primary .form-control__button {
-    background: var(--account-green) !important;
+    background: var(--account-accent) !important;
   }
   @media (max-width: 740px) {
     #ecwid_body .ec-size .ec-store__account-page .ec-cart { display: flex; flex-direction: column; gap: 16px; }
     #ecwid_body .ec-size .ec-store__account-page .ec-cart .ec-cart__body { order: -1; }
     #ecwid_body .ec-size .ec-store__account-page .ec-signin-form:has(.sm-account-intro) { grid-template-columns: minmax(0,1fr); }
-    #ecwid_body .ec-size .ec-store__account-page .ec-signin-form .sm-account-intro { border-radius: 17px 17px 0 0; padding: 24px 20px 44px; background-size: 100% 40px, 100% 40px; }
+    #ecwid_body .ec-size .ec-store__account-page .ec-signin-form .sm-account-intro { border-radius: 17px 17px 0 0; padding: 24px 20px; }
     #ecwid_body .ec-size .ec-store__account-page .sm-account-intro p { font-size: 15px; }
     #ecwid_body .ec-size .ec-store__account-page .ec-signin-form:has(.sm-account-intro) .ec-signin-form__content { grid-area: 2 / 1; padding: 22px 14px; }
   }
 }
-@media print { .sm-account-help, .sm-account-intro { display:none !important; } }
+@media print { .sm-account-help, .sm-account-ambassadors, .sm-account-intro { display:none !important; } }
 
-/* Forest timeline, inserted below the native status and order actions. */
+/* Account timeline, inserted below the native status and order actions. */
 @media screen {
   #ecwid_body .ec-size .ec-store__account-page .sm-order-progress {
-    --forest-accent: #365e49;
+    --timeline-accent: #292d31;
     box-sizing: border-box; margin: 12px 0 15px; padding: 12px 14px;
-    border: 1px solid #d9e2d8; border-radius: 10px; background: #f1f5ef; color: #253d2d;
+    border: 1px solid #dedfe0; border-radius: 10px; background: #f6f6f6; color: #202528;
   }
-  #ecwid_body .ec-size .ec-store__account-page .sm-order-progress.sm-order-progress--held { --forest-accent: #865a24; }
+  #ecwid_body .ec-size .ec-store__account-page .sm-order-progress.sm-order-progress--held { --timeline-accent: #865a24; }
   #ecwid_body .ec-size .ec-store__account-page .sm-order-progress ol {
     display: grid; grid-template-columns: repeat(5,minmax(0,1fr)); margin: 0 0 9px;
-    padding: 0 0 9px; list-style: none; border-bottom: 1px solid #d6e0d5;
+    padding: 0 0 9px; list-style: none; border-bottom: 1px solid #dedfe0;
   }
   #ecwid_body .ec-size .ec-store__account-page .sm-order-progress li {
     position: relative; margin: 0; padding: 0; list-style: none; text-align: center;
-    font-size: clamp(10px,1.5vw,12px); line-height: 1.4; color: #526357;
+    font-size: clamp(10px,1.5vw,12px); line-height: 1.4; color: #585e62;
   }
   #ecwid_body .ec-size .ec-store__account-page .sm-order-progress li + li::before {
-    content: ""; position: absolute; top: 13px; left: -50%; width: 100%; height: 2px; background: #ced9d0;
+    content: ""; position: absolute; top: 13px; left: -50%; width: 100%; height: 2px; background: #d2d4d6;
   }
-  #ecwid_body .ec-size .ec-store__account-page .sm-order-progress li:is(.sm-step-done,[aria-current])::before { background: var(--forest-accent); }
+  #ecwid_body .ec-size .ec-store__account-page .sm-order-progress li:is(.sm-step-done,[aria-current])::before { background: var(--timeline-accent); }
   #ecwid_body .ec-size .ec-store__account-page .sm-order-progress .sm-step-icon {
     position: relative; z-index: 1; display: grid; margin: 0 auto; place-items: center;
-    box-sizing: border-box; width: 28px; height: 28px; border: 1px solid #aebeb1; border-radius: 50%; background: #f1f5ef;
+    box-sizing: border-box; width: 28px; height: 28px; border: 1px solid #b7bbbe; border-radius: 50%; background: #f6f6f6;
   }
-  #ecwid_body .ec-size .ec-store__account-page .sm-order-progress .sm-step-done .sm-step-icon { background: #dce9dd; color: #355e47; border-color: #89a68e; }
-  #ecwid_body .ec-size .ec-store__account-page .sm-order-progress [aria-current] { color: var(--forest-accent); font-weight: 700; }
+  #ecwid_body .ec-size .ec-store__account-page .sm-order-progress .sm-step-done .sm-step-icon { background: #e3e5e7; color: #41464b; border-color: #969b9f; }
+  #ecwid_body .ec-size .ec-store__account-page .sm-order-progress [aria-current] { color: var(--timeline-accent); font-weight: 700; }
   #ecwid_body .ec-size .ec-store__account-page .sm-order-progress [aria-current] .sm-step-icon {
-    background: var(--forest-accent); color: white; border-color: var(--forest-accent); box-shadow: 0 0 0 3px #f1f5ef;
+    background: var(--timeline-accent); color: white; border-color: var(--timeline-accent); box-shadow: 0 0 0 3px #f6f6f6;
   }
   #ecwid_body .ec-size .ec-store__account-page .sm-order-progress .sm-step-icon > svg { display: block; width: 15px; height: 15px; max-width: 15px; max-height: 15px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
   #ecwid_body .ec-size .ec-store__account-page .sm-order-progress .sm-step-label { display: block; margin-top: 3px; font-size: inherit; line-height: inherit; }
-  #ecwid_body .ec-size .ec-store__account-page .sm-order-progress h3 { margin: 0; color: #253d2d; font-size: 16px; line-height: 1.25; font-weight: 700; }
-  #ecwid_body .ec-size .ec-store__account-page .sm-order-progress p { margin: 3px 0 0; color: #35493b; font-size: 13px; line-height: 1.45; }
+  #ecwid_body .ec-size .ec-store__account-page .sm-order-progress h3 { margin: 0; color: #202528; font-size: 16px; line-height: 1.25; font-weight: 700; }
+  #ecwid_body .ec-size .ec-store__account-page .sm-order-progress p { margin: 3px 0 0; color: #41464b; font-size: 13px; line-height: 1.45; }
   #ecwid_body .ec-size .ec-store__account-page .sm-order-progress p strong { font-size: inherit; }
   @media (max-width: 450px) {
     #ecwid_body .ec-size .ec-store__account-page .sm-order-progress { padding: 12px 8px; }
+  }
+  @media (max-width: 374px) {
+    #ecwid_body .ec-size .ec-store__account-page .ec-cart__order { padding-inline: 10px; }
+    #ecwid_body .ec-size .ec-store__account-page .sm-order-progress li { font-size: 9.5px; letter-spacing: -.02em; }
   }
 }
 @media print { .sm-order-progress { display: none !important; } }

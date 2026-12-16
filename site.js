@@ -1945,6 +1945,10 @@ SMI_DOM_RUNNER.add(function(){
   }
 
   function enhanceAccount() {
+    const menuLink = document.querySelector('.ins-header__sidebar-menu-link-title[href="/products/account"]');
+    const menuText = menuLink?.querySelector('.ins-header__sidebar-menu-link-text');
+    if (menuText?.textContent.trim() === 'My account') menuText.textContent = 'My Account';
+    if (menuLink?.title === 'My account') menuLink.title = 'My Account';
     const root = document.querySelector('.ec-store__account-page');
     if (accountRoot !== root) {
       trackingChanges.disconnect();
@@ -1973,13 +1977,26 @@ SMI_DOM_RUNNER.add(function(){
       }
       if (label?.textContent.trim() === 'Continue') label.textContent = 'Send sign-in code';
     }
-    if (!root.querySelector('.sm-account-help')) {
-      const cart = root.querySelector('.ec-cart');
-      if (!cart) return;
-      const help = document.createElement('aside');
+    const cart = root.querySelector('.ec-cart');
+    if (!cart) return;
+    let help = root.querySelector('.sm-account-help');
+    if (!help) {
+      help = document.createElement('aside');
       help.className = 'sm-account-help';
-      help.innerHTML = '<strong>Need help with your order?</strong><a href="/contact-us">Contact Simply Michigan ↗</a>';
-      cart.after(help);
+      help.innerHTML = '<strong>Need help with your order?</strong><a href="/contact-us">Contact Simply Michigan</a>';
+    }
+    if (cart.nextElementSibling !== help) cart.after(help);
+
+    const promo = root.querySelector('.sm-account-ambassadors');
+    if (cart.classList.contains('ec-cart--anonymous') || cart.querySelector('.ec-signin-form')) {
+      promo?.remove();
+    } else if (!promo) {
+      const banner = document.createElement('a');
+      banner.className = 'sm-account-ambassadors';
+      banner.href = 'https://ambassadors.simplymichigan.co/';
+      banner.innerHTML = '<strong>Show us<br>your upgrade<span class="sm-ambassador-dot">.</span></strong>' +
+        '<span class="sm-ambassador-action">Become an Ambassador <span aria-hidden="true">→</span></span>';
+      help.after(banner);
     }
   }
   SMI_DOM_RUNNER.add(enhanceAccount);

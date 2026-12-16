@@ -242,6 +242,23 @@ test('a shared rescan leaves settled account DOM alone', { timeout: 20000 }, asy
   assert.equal(await page.locator('#p a').count(), 1);
 });
 
+test('account help stays available and the Ambassador banner follows sign-in state', async t => {
+  const page = await openFixture(t, '<div class="ec-cart__body-inner"><div class="ec-signin-form"></div></div>');
+  const help = page.getByRole('link', { name: 'Contact Simply Michigan' });
+  const banner = page.locator('.sm-account-ambassadors');
+  assert.equal(await help.getAttribute('href'), '/contact-us');
+  assert.equal(await banner.count(), 0);
+  await page.locator('.ec-cart__body-inner').evaluate(el => { el.innerHTML = '<h2>Orders</h2>'; });
+  await banner.waitFor();
+  assert.equal(await banner.getAttribute('href'), 'https://ambassadors.simplymichigan.co/');
+  await page.locator('.ec-cart').evaluate(el => {
+    el.classList.add('ec-cart--anonymous');
+    el.replaceChildren();
+  });
+  await banner.waitFor({ state: 'detached' });
+  assert.equal(await help.count(), 1);
+});
+
 test('the Black Friday notice stays off when the order list loads after sign-in', async t => {
   const page = await openFixture(t, '<div class="ec-cart__body-inner"><div class="ec-signin-form"></div></div>');
   const notice = page.locator('.sm-account-shipping-notice');
