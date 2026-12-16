@@ -5354,3 +5354,22 @@ html.sm-product-pending #tile-product-details .product-details__sidebar::before{
     max-width: 100%;
   }
 }
+
+/* Show the accepted cards and wallets below Ecwid's question only when our payment app is offered. */
+#ecwid_body .ec-size .ec-cart-step--payment .ec-cart-step__section > p.ec-cart-step__subtitle:has(+ .ec-radiogroup .ec-radiogroup__item--app_id-custom-app-20154142-2)::after {
+  content: "";
+  content: "" / "Visa, Mastercard, American Express, Discover, Apple Pay and Google Pay";
+  display: block;
+  width: min(100%, 342px);
+  aspect-ratio: 11.3;
+  margin-top: 10px;
+  pointer-events: none;
+  /* Preserve the wallet artwork's proportions and account for the clear space in Google's SVG. */
+  background:
+    url("./checkout/accepted/visa.svg") 0% center / 14% auto no-repeat,
+    url("./checkout/accepted/master.svg") 19.43% center / 14% auto no-repeat,
+    url("./checkout/accepted/american_express.svg") 38.87% center / 14% auto no-repeat,
+    url("./checkout/accepted/discover.svg") 58.3% center / 14% auto no-repeat,
+    url("./checkout/accepted/apple-pay.svg") 77.56% center / 13.8% auto no-repeat,
+    url("./checkout/accepted/google-pay.svg") 105% center / 24.18% auto no-repeat;
+}
