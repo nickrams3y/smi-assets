@@ -2125,3 +2125,71 @@ SMI_DOM_RUNNER.add(function(){
     if (body) progress(body);
   });
 })();
+
+/* Ecwid's return route can render an empty store shell without a page-loaded event.
+   Leave delayed receipts, payment errors and review prompts entirely to Ecwid. */
+(function () {
+  const onResult = () => /^\/(?:en\/)?products\/checkoutResult\/?$/.test(location.pathname) &&
+    !/^#(?:!|\/)/.test(location.hash);
+  if (!onResult()) return;
+  let timer, observer, card;
+
+  function stop() {
+    clearTimeout(timer);
+    timer = null;
+    observer?.disconnect();
+    observer = null;
+    card?.remove();
+  }
+
+  function check() {
+    if (!onResult()) return stop();
+    const host = document.getElementById('ecwid-products');
+    const wrap = document.querySelector('#tile-product-details .ins-tile__wrap');
+    if (!wrap) {
+      card?.remove();
+      return;
+    }
+    // No status can be inferred from this route. Never read order parameters,
+    // refresh the handoff, move the storefront, or manufacture an order result.
+    if (host?.innerText.trim() || Array.from(host?.querySelectorAll('iframe, img, input, button, video') || [])
+      .some(el => el.offsetWidth && el.offsetHeight && getComputedStyle(el).visibility !== 'hidden')) {
+      card?.remove();
+      return;
+    }
+    if (card?.parentElement === wrap) return;
+    if (!card) {
+      card = document.createElement('section');
+      card.id = 'sm-receipt-help';
+      card.setAttribute('aria-labelledby', 'sm-receipt-title');
+      card.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m4 7 8 6 8-6"/></svg>' +
+        '<div role="status"><h1 id="sm-receipt-title">Looking for your receipt?</h1>' +
+        '<p>We couldn’t display your order details here. Check your email for a confirmation.</p></div>' +
+        '<p>If you’re unsure whether your order went through, <a href="/contact-us" referrerpolicy="no-referrer">contact us</a> before paying again.</p>' +
+        '<a href="/products" referrerpolicy="no-referrer">Return to store</a>';
+    }
+    wrap.append(card);
+  }
+
+  function start() {
+    if (!onResult() || timer || observer) return;
+    timer = setTimeout(function () {
+      timer = null;
+      if (!onResult()) return;
+      observer = new MutationObserver(check);
+      observer.observe(document.body, {childList:true, subtree:true, characterData:true,
+        attributes:true, attributeFilter:['hidden', 'class', 'style']});
+      check();
+    }, 4000);
+  }
+  function resume() {
+    if (!onResult()) stop();
+    else if (observer) check();
+    else start();
+  }
+  addEventListener('pagehide', stop);
+  addEventListener('pageshow', resume);
+  addEventListener('popstate', resume);
+  addEventListener('hashchange', resume);
+  start();
+})();

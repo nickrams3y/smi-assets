@@ -5535,3 +5535,39 @@ html.sm-product-pending #tile-product-details .product-details__sidebar::before{
     url("./checkout/accepted/apple-pay.svg") 77.56% center / 13.8% auto no-repeat,
     url("./checkout/accepted/google-pay.svg") 105% center / 24.18% auto no-repeat;
 }
+
+/* Help only when the Ecwid return page has no order details. */
+#ecwid_body #sm-receipt-help {
+  box-sizing: border-box;
+  width: min(100% - 32px, 490px);
+  margin: clamp(24px, 7vh, 88px) auto 56px;
+  padding: clamp(22px, 5vw, 38px);
+  border: 1px solid #dedfe0;
+  border-radius: 16px;
+  background: #f7f7f7;
+  text-align: center;
+  color: #202427;
+  font: 400 16px/1.55 'DM Sans', system-ui, sans-serif;
+}
+#sm-receipt-help > svg {
+  display: block; box-sizing: border-box; width: 46px; height: 46px;
+  margin: 0 auto 16px; padding: 10px; color: #41464b;
+  border: 1px solid #dedfe0; border-radius: 50%; background: #fff;
+  fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linejoin: round;
+}
+#sm-receipt-help h1 {
+  margin: 0; font: inherit; font-size: clamp(21px, 5vw, 26px);
+  font-weight: 700; line-height: 1.2; letter-spacing: -.03em; text-wrap: balance;
+}
+#sm-receipt-help p { margin: 12px 0 0; font: inherit; color: #41464b; text-wrap: pretty; }
+#ecwid_body #sm-receipt-help p a {
+  color: #34393e; font-weight: 600; white-space: nowrap; opacity: 1;
+  border: 0; box-shadow: none; background: none; text-decoration: underline; text-underline-offset: 3px;
+}
+#ecwid_body #sm-receipt-help a::after { content: none; }
+#ecwid_body #sm-receipt-help > a {
+  display: block; margin-top: 24px; padding: 14px; border-radius: 9px;
+  font: inherit; font-weight: 700; color: #fff; background: #41464b; text-decoration: none;
+}
+#ecwid_body #sm-receipt-help > a:hover { background: #202427; }
+#ecwid_body #sm-receipt-help a:focus-visible { outline: 3px solid #626970; outline-offset: 4px; }
