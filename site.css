@@ -3890,7 +3890,7 @@ html.sm-contact-loading #tile-contact-us-ZNGYK5 .order-1 > .section__grid:has(a[
   stroke-linejoin: round;
 }
 .sm-foot-top .sm-foot-facebook { fill: currentColor; stroke: none; }
-.sm-foot-quick svg { color: #b6ddd1; width: 17px; height: 17px; }
+.sm-foot-quick svg { color: white; width: 17px; height: 17px; }
 /* Keep the rightmost link clear of the desktop support buttons. */
 @media (min-width: 1200px) {
   .ins-tile--footer .sm-foot-top { max-width: calc(100% - 420px); }
@@ -5463,13 +5463,6 @@ html.sm-product-pending #tile-product-details .product-details__sidebar::before{
  color:white!important;-webkit-text-fill-color:white!important;filter:none!important;mix-blend-mode:normal!important
 }
 
-/* Leave room for both header actions on small checkout screens. */
-@media(max-width:450px){
- #ecwid_body:has(#ecwid-products :is(.ec-store__checkout-page,.ec-store__cart-page)) .ins-header__logo-inner{
-  max-width:calc(100vw - 198px)!important;
- }
-}
-
 /* Storefront header – keep the wide SM logo proportional between the controls. */
 @media (min-width: 1100px) {
   #tile-header-f6dZq9,
@@ -5515,6 +5508,13 @@ html.sm-product-pending #tile-product-details .product-details__sidebar::before{
   #tile-header-f6dZq9 .ins-header__logo-inner,
   #tile-header-f6dZq9 .ins-header__logo-image-inner .ins-picture img {
     max-width: 100%;
+  }
+}
+
+/* Reserve the same space for menu, search and cart throughout the store. */
+@media (max-width: 450px) {
+  #tile-header-f6dZq9 .ins-header__logo-inner {
+    max-width: calc(100vw - 198px);
   }
 }
 
