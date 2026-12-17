@@ -4994,6 +4994,19 @@ html.sm-product-pending #tile-product-details .product-details__sidebar::before{
     text-decoration: underline;
     text-underline-offset: 3px;
   }
+  /* Keep the reminder above the address fields, out of pickup and billing-only forms. */
+  #ecwid_body .ec-size .ec-cart__steps .ec-cart-step--address.ec-cart-step--current .ec-cart-step__mandatory-fields-notice::before,
+  #ecwid_body .ec-size .ec-cart__steps .ec-cart-step--address.ec-cart-step--current:not(:has(.ec-cart-step__mandatory-fields-notice)) .ec-cart-step__body:has(.ec-form__cell--country)::before {
+    content: "Your billing and shipping addresses must match.";
+    display: block;
+    margin-bottom: 6px;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 1.5;
+    color: var(--sm-step-ink, #41464b);
+    white-space: normal;
+  }
   #ecwid_body .ec-size .ec-cart__steps .ec-cart-step--done .ec-cart-step__text {
     color: #505559;
   }
