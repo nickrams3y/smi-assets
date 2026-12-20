@@ -936,7 +936,26 @@ function applyPrefill(h,box){
 }
 function prefill(){var path=location.pathname.replace(/\/$/,""),box=document.querySelector(".details-product-options");if(lastPrefill&&path===lastPrefill.target&&box){if(!box.dataset.smPrefilled&&Date.now()-lastPrefill.appliedAt<10000){applyPrefill(lastPrefill,box);return}showPrefillNotice(lastPrefill,box)}var h=saved();if(!h||path!==h.target||!box||box.dataset.smPrefilled)return;clearTimeout(prefillWait);prefillWait=setTimeout(function(){applyPrefill(h,box)},1000)}
 if(!document.documentElement.dataset.smVehicleHandoff){document.documentElement.dataset.smVehicleHandoff="1";document.addEventListener("click",remember,true)}
-function landing(){if(!/\/products\/sync-2-to-sync-3-upgrades\/?$/.test(location.pathname))return;var c=document.getElementById("sm-fit-checker");if(!c)return;var title="Let's Find Your System",copy="Our plug and play upgrade kits make it easy for you to upgrade your vehicle to the faster, more modern Sync 3 system, complete with Apple CarPlay and Android Auto. Just enter your vehicle's information below to find the right kit for your vehicle.",t=document.getElementById("sm-fit-title"),top=c.previousElementSibling,b=document.getElementById("sm-fit-brand"),l=b&&b.closest("label"),bl=l&&l.querySelector("span"),bt=l&&[].find.call(l.childNodes,function(x){return x.nodeType===3&&x.nodeValue.trim()}),bo=b&&b.querySelector('option[value=""]'),privacy=c.querySelector(".sm-fit__privacy");if(t&&t.textContent!==title)t.textContent=title;if(bl&&bl.textContent!=="Make")bl.textContent="Make";else if(!bl&&bt&&bt.nodeValue.trim()!=="Make")bt.nodeValue="Make";if(bo&&bo.textContent!=="Select make")bo.textContent="Select make";if(privacy)privacy.remove();if(top){var x=top.querySelector('[aria-label="Three steps to choose a Sync 3 conversion kit"]'),p=[].find.call(top.querySelectorAll("p"),function(z){return /Our plug and play upgrade kits/.test(z.textContent)}),benefits=top.querySelector(".sm-landing-benefits");if(x)x.remove();if(p&&p.textContent!==copy)p.textContent=copy;if(!benefits){benefits=document.createElement("div");benefits.className="sm-landing-benefits";benefits.setAttribute("aria-label","Sync 3 upgrade benefits");benefits.innerHTML='<span class="sm-landing-benefit"><span aria-hidden="true">✓</span> Fully Tested</span><span class="sm-landing-benefit"><span aria-hidden="true">✓</span> VIN Programmed</span><span class="sm-landing-benefit"><span aria-hidden="true">✓</span> Plug &amp; Play</span><span class="sm-landing-benefit"><span aria-hidden="true">✓</span> 1 Year Warranty</span>';var badges=[].find.call(top.querySelectorAll("p"),function(z){return z.querySelector('img[alt="Android Auto"]')&&z.querySelector('img[alt="Apple CarPlay"]')});if(badges)badges.insertAdjacentElement("afterend",benefits);else top.appendChild(benefits)}}}
+function landing(){if(!/\/products\/sync-2-to-sync-3-upgrades\/?$/.test(location.pathname))return;var c=document.getElementById("sm-fit-checker");if(!c||c.previousElementSibling?.classList.contains("sku-banner"))return;var title="Let's Find Your System",copy="Our plug and play upgrade kits make it easy for you to upgrade your vehicle to the faster, more modern Sync 3 system, complete with Apple CarPlay and Android Auto. Just enter your vehicle's information below to find the right kit for your vehicle.",t=document.getElementById("sm-fit-title"),top=c.previousElementSibling,b=document.getElementById("sm-fit-brand"),l=b&&b.closest("label"),bl=l&&l.querySelector("span"),bt=l&&[].find.call(l.childNodes,function(x){return x.nodeType===3&&x.nodeValue.trim()}),bo=b&&b.querySelector('option[value=""]'),privacy=c.querySelector(".sm-fit__privacy");if(t&&t.textContent!==title)t.textContent=title;if(bl&&bl.textContent!=="Make")bl.textContent="Make";else if(!bl&&bt&&bt.nodeValue.trim()!=="Make")bt.nodeValue="Make";if(bo&&bo.textContent!=="Select make")bo.textContent="Select make";if(privacy)privacy.remove();if(top){var x=top.querySelector('[aria-label="Three steps to choose a Sync 3 conversion kit"]'),p=[].find.call(top.querySelectorAll("p"),function(z){return /Our plug and play upgrade kits/.test(z.textContent)}),benefits=top.querySelector(".sm-landing-benefits");if(x)x.remove();if(p&&p.textContent!==copy)p.textContent=copy;if(!benefits){benefits=document.createElement("div");benefits.className="sm-landing-benefits";benefits.setAttribute("aria-label","Sync 3 upgrade benefits");benefits.innerHTML='<span class="sm-landing-benefit"><span aria-hidden="true">✓</span> Fully Tested</span><span class="sm-landing-benefit"><span aria-hidden="true">✓</span> VIN Programmed</span><span class="sm-landing-benefit"><span aria-hidden="true">✓</span> Plug &amp; Play</span><span class="sm-landing-benefit"><span aria-hidden="true">✓</span> 1 Year Warranty</span>';var badges=[].find.call(top.querySelectorAll("p"),function(z){return z.querySelector('img[alt="Android Auto"]')&&z.querySelector('img[alt="Apple CarPlay"]')});if(badges)badges.insertAdjacentElement("afterend",benefits);else top.appendChild(benefits)}}}
+function styleSecondaryFinder(){
+ var card=document.getElementById("sm-fit-checker");
+ if(!card||!card.closest(".ec-store__category-page--209633740,.ec-store__category-page--209663260,#tile-custom-code-VcnQE8"))return;
+ var form=card.querySelector("#sm-fit-form");
+ if(!form||form.dataset.smStyled)return;
+ var year=form.querySelector("#sm-fit-year"),badge=card.querySelector(".sm-fit__icon");
+ if(!year||!badge)return;
+ card.classList.add("sm-fit--card");
+ badge.innerHTML='<svg viewBox="0 0 24 24" focusable="false"><path d="M10.5 18H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h15a2 2 0 0 1 2 2v4M5.5 7.5h4"></path><circle cx="15.5" cy="14.5" r="4.25"></circle><path d="m18.6 17.6 3.4 3.4"></path></svg>';
+ var label=year.closest("label")?.querySelector("span");
+ if(label)label.textContent="Year";
+ if(year.options[0]&&!year.options[0].value)year.options[0].textContent="Select year";
+ if(card.closest("#tile-custom-code-VcnQE8")){
+  var submit=form.querySelector('button[type="submit"]'),hint=card.querySelector(".sm-fit__heading p");
+  if(submit)submit.textContent="Find My Upgrade";
+  if(hint)hint.textContent="Choose your vehicle and current system to see the best match.";
+ }
+ form.dataset.smStyled="1";
+}
 function apimLanding(){
  if(!/\/products\/sync-3-apims\/?$/.test(location.pathname))return;var steps=document.querySelector('[aria-label*="steps"][aria-label*="APIM"]'),checker=document.getElementById("sm-fit-checker"),scope=(steps&&steps.parentElement)||(checker&&checker.parentElement);if(!scope)return;
  var copy="Replace a failed Sync 3 APIM with a genuine Ford or Lincoln module that is fully tested, updated, and programmed to your VIN. Enter your vehicle details below to find the correct replacement.",p=[].find.call(scope.querySelectorAll(":scope > p"),function(x){return /Replace a failed Sync 3 APIM/.test(x.textContent)});if(p&&p.textContent!==copy)p.textContent=copy;
@@ -1097,8 +1116,8 @@ function visualSystemPicker(s){
  var choices=[];
  function cards(){return choices.map(function(x){return '<button type="button" class="sm-system-card" data-system="'+x[0]+'" role="radio" aria-checked="false">'+(x[3]?'<img src="'+SYSTEM_IMAGE_ROOT+x[3]+'" '+(x[0].startsWith("s4")?'style="aspect-ratio:auto" ':'')+'alt="" loading="lazy" decoding="async">':'')+'<span><strong>'+x[1]+'</strong><small>'+x[2]+'</small></span></button>'}).join("")}
  s.required=false;s.classList.add("sm-system-native");if(label)label.classList.add("sm-system-field-native");group.className="sm-system-picker";group.innerHTML='<span class="sm-system-picker__label">Current system</span><button type="button" class="sm-system-picker__trigger" aria-haspopup="dialog" aria-expanded="false"><img class="sm-system-picker__thumb" alt="" hidden><span class="sm-system-picker__value"><strong>Select system</strong><small>Tap to view pictures</small></span><span class="sm-system-picker__chevron" aria-hidden="true"></span></button>';dialog.className="sm-system-dialog";dialog.setAttribute("aria-labelledby","sm-system-dialog-title");dialog.innerHTML='<div class="sm-system-dialog__panel"><div class="sm-system-dialog__header"><div><h3 id="sm-system-dialog-title">Select your current system</h3><p>Match your factory screen and navigation. If you’re unsure, choose “Not sure.”</p></div><button type="button" class="sm-system-dialog__close" aria-label="Close">&times;</button></div><div class="sm-system-picker__choices" role="radiogroup" aria-label="Current system"></div></div>';if(label)label.insertAdjacentElement("afterend",group);else s.insertAdjacentElement("afterend",group);document.body.appendChild(dialog);
- var trigger=group.querySelector(".sm-system-picker__trigger"),thumb=group.querySelector(".sm-system-picker__thumb"),value=group.querySelector(".sm-system-picker__value"),chevron=group.querySelector(".sm-system-picker__chevron"),homeField=s.id==="sm-home-fit-system",homeCard=homeField&&s.closest(".sm-home-fit--card");
- // The homepage card uses responsive CSS for these properties. Keep the other pickers unchanged.
+ var trigger=group.querySelector(".sm-system-picker__trigger"),thumb=group.querySelector(".sm-system-picker__thumb"),value=group.querySelector(".sm-system-picker__value"),chevron=group.querySelector(".sm-system-picker__chevron"),homeField=s.id==="sm-home-fit-system",homeCard=s.closest(".sm-home-fit--card,.sm-fit--card");
+ // Card layouts use responsive CSS for these properties.
  function set(el,k,v){
   if(homeCard && el===trigger && ["height","min-height","padding","border","border-radius","background","color"].includes(k))return;
   if(homeCard && el===value.querySelector("strong") && (k==="font-weight"||k==="color"))return;
@@ -1212,6 +1231,7 @@ function init(){
  prefill();
  landing();
  apimLanding();
+ styleSecondaryFinder();
  faq();
  support();
  home();
@@ -1220,7 +1240,7 @@ function init(){
  function key(){return m.value}
  function system(){r.hidden=true;s.disabled=!(b.value&&m.value&&y.value);if(s.disabled)s.value="";refreshSystem()}
  function models(){m.innerHTML='<option value="">Select model</option>';years();Object.keys(V[b.value]||{}).sort(function(a,b){return a.localeCompare(b,"en",{ignorePunctuation:true})}).forEach(function(k){var o=document.createElement("option");o.value=o.textContent=k;m.appendChild(o)});m.disabled=!b.value}
- function years(){var k=key(),a=k&&V[b.value][k],end=a&&(isApim?a[1]:Math.max(a[1],conversionYearMax(b.value,k)));y.innerHTML='<option value="">Select model year</option>';y.disabled=!a;if(a)for(var i=a[0];i<=end;i++){var o=document.createElement("option");o.value=o.textContent=i;y.appendChild(o)}system()}
+ function years(){var k=key(),a=k&&V[b.value][k],end=a&&(isApim?a[1]:Math.max(a[1],conversionYearMax(b.value,k)));y.innerHTML='<option value="">Select year</option>';y.disabled=!a;if(a)for(var i=a[0];i<=end;i++){var o=document.createElement("option");o.value=o.textContent=i;y.appendChild(o)}system()}
  function buttons(a){return finderCards(a,false)}
  function show(t,p,a,n){r.className="sm-fit__result"+(n?" sm-fit__result--notice":"")+(t==="Your vehicle is eligible"||/^We have a complete kit for your /.test(t)?" sm-fit__result--eligible":"");r.innerHTML="<h4>"+t+"</h4><p>"+p+"</p>"+(a?buttons(a):"")+finderOther(a,s.value,false,m.value,+y.value);r.hidden=false;finderHydrate(r)}
  // Honor a Make selection made before the delayed enhancer attached its listeners.
@@ -2268,4 +2288,56 @@ SMI_DOM_RUNNER.add(function(){
   addEventListener('popstate', resume);
   addEventListener('hashchange', resume);
   start();
+})();
+
+/* Reserve inline space for the support and rating widgets on secondary finder pages. */
+(function mountFinderTools(){
+ const root=document.documentElement,media=matchMedia('(max-width:1199px)');
+ let slot,ro,raf=0,watched=[],anchor;
+ const schedule=()=>{if(!raf)raf=requestAnimationFrame(layout)};
+ const set=(key,n)=>{const v=Math.round(n)+'px';if(root.style.getPropertyValue('--'+key)!==v)root.style.setProperty('--'+key,v)};
+ function layout(){
+  raf=0;
+  const finder=document.querySelector('#sm-fit-checker.sm-fit--card');
+  const end=finder?.parentElement.querySelector('.sku-help')||finder;
+  if(!media.matches||!end){
+   root.classList.remove('sm-tools-ready');slot?.remove();slot=null;
+   ro?.disconnect();watched=[];anchor=null;return;
+  }
+  if(!slot?.isConnected||anchor!==end){
+   slot?.remove();slot=document.createElement('div');slot.className='sm-finder-tools';
+   slot.setAttribute('aria-hidden','true');end.after(slot);anchor=end;
+  }
+  const google=document.getElementById('google-merchantwidget-iframe-wrapper');
+  const contact=document.getElementById('tile-contacts-widget');
+  const ai=document.querySelector('.smi-ai-launcher');
+  const nodes=[document.body,document.getElementById('ec-instantsite'),end.parentElement,finder,end,google,contact,ai].filter(Boolean);
+  if(!ro)ro=new ResizeObserver(schedule);
+  if(nodes.length!==watched.length||nodes.some((n,i)=>n!==watched[i])){
+   ro.disconnect();nodes.forEach(n=>ro.observe(n));watched=nodes;
+  }
+  const bounds=slot.getBoundingClientRect(),mid=bounds.left+scrollX+bounds.width/2;
+  const w=Math.min(175,Math.floor((bounds.width-10)/2));
+  const top=bounds.top+scrollY+16;
+  set('tools-top',top);set('tools-left',mid-w-5);set('tools-width',w);
+  set('tools-contact',mid+5);
+  const height=Math.max(48,ai?.offsetHeight||0,contact?.querySelector('.ins-contacts-widget__button')?.offsetHeight||0);
+  set('tools-rating',top+height+8);
+  set('tools-height',16+height+8+84+4);
+  const closed=google&&google.offsetHeight<=90;
+  google?.classList.toggle('sm-rating-at-rest',!!closed);
+  if(closed){
+   // The native widget has an expanded label and a compact star-only width.
+   const left=parseFloat(google.style.left)||0;
+   const compact=parseFloat(google.style.width)<180;
+   const center=compact ? (parseFloat(google.style.width)/2+5) : google.offsetHeight<=68 ? 139 : 162;
+   const start=Math.max(0,Math.round(mid-center));
+   set('rating-start',start);set('rating-inset',start-left);
+  }
+  root.classList.add('sm-tools-ready');
+ }
+ media.addEventListener('change',schedule);
+ window.addEventListener('resize',schedule,{passive:true});
+ document.fonts?.ready.then(schedule);
+ SMI_DOM_RUNNER.add(layout);
 })();
