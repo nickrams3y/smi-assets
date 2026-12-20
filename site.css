@@ -6119,3 +6119,8 @@ html body #sm-fit-checker.sm-fit--card .sm-fit__heading h3{letter-spacing:-.032e
  html.sm-tools-ready #ecwid_body .smi-ai-launcher,html.sm-tools-ready #tile-contacts-widget:has(.ins-contacts-widget__collapsed) .ins-contacts-widget__button{font-size:13px!important;gap:4px!important}
  html.sm-tools-ready #ecwid_body .smi-ai-launcher svg{width:17px;height:17px}
 }
+
+/* Leave room beside the FAQ controls for the floating desktop support buttons. */
+@media(min-width:1200px){
+ #ecwid_html #ecwid_body #ec-instantsite .sku-help .sku-list{margin-right:max(0px,calc(780px - 50vw))}
+}
