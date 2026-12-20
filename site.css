@@ -3165,6 +3165,10 @@ dialog.sm-upgrade-modal .sm-upgrade-modal__body a {
       "promotion promotion promotion"
       "paypal paypal paypal" !important;
   }
+  .ec-store__product-page .product-details-module__content:has(> .sm-price-promo):has(.label--custom) {
+    grid-template-columns: minmax(0, 1fr) !important;
+    grid-template-areas: "price" "sale-label" "comparison" "promotion" "paypal" !important;
+  }
 }
 
 /* Reserve room for the review button before the widget switches to stacked rows. */
@@ -5811,156 +5815,19 @@ html body #sm-home-fit-checker.sm-home-fit--card .sm-home-fit__heading p {font-s
   #sm-home-fit-checker.sm-home-fit--card #sm-home-fit-form button[type=submit] {min-height:44px;margin-top:0!important}
 }
 
-/* Match the Ambassador and Warranty page canvas. Leave cards, imagery,
-   promotional bands and native checkout surfaces independent. */
-#ec-instantsite {
+/* Homepage only. Let Ecwid supply the original backgrounds everywhere else. */
+#ec-instantsite:has(#tile-custom-code-Ck45kM) {
   --sm-page-background: #f6f7f8;
   background-color: var(--sm-page-background);
 }
 
-/* Ecwid sets colors on the individual sections as well as the page. */
-#ec-instantsite :is(
+#ec-instantsite:has(#tile-custom-code-Ck45kM) :is(
   #tile-custom-code-Ck45kM, #tile-custom-code-EU4sza, #sm-home-fit-checker,
   #tile-category-products-r5kGz9, #tile-category-products-eqfZnr, #smi-facebook-section,
   #smi-home-support-section, #tile-image-text-zMadpQ, #tile-location-3yzHsh,
-  #tile-text-uasSyF, #tile-image-text-n6MpAq, #tile-image-text-UeEfqe,
-  #tile-image-text-dsMAot, #tile-category-products-iWSDVA, #tile-contact-us-mMiwRZ,
-  #tile-contact-us-ZNGYK5, #sm-support, [id^="tile-media-list-"],
-  [id^="tile-blog-post-intro-"], [id^="tile-blog-text-"]
+  [id^="tile-media-list-"]
 ) {
   background-color: var(--sm-page-background);
 }
 
-#ec-instantsite #smi-home-support { --smi-bg: white; }
-
-/* Ecwid shares a wrapper between shopping, accounts and checkout. */
-#ec-instantsite #tile-product-details:has(.ecwid-productBrowser-CategoryPage,
-  .ecwid-productBrowser-ProductPage, .ecwid-productBrowser-SearchPage),
-#ec-instantsite #tile-product-details :is(.ecwid-productBrowser-CategoryPage,
-  .ecwid-productBrowser-ProductPage, .ecwid-productBrowser-SearchPage) {
-  background-color: var(--sm-page-background) !important;
-}
-
-/* Product information cards. Keep native option nodes in their original order. */
-#ec-instantsite .ec-store__product-page {
-  --sm-bubble-bg: #fff;
-  --sm-bubble-line: #e2e6ea;
-  --sm-bubble-ink: #151b21;
-  --sm-bubble-muted: #535e68;
-  --sm-card-radius: 20px;
-  --sm-card-pad: 26px;
-}
-#ec-instantsite .ec-store__product-page :is(
-  .sm-description-panel, .sm-accessory,
-  .product-details__general-info:has(.product-details__product-description:not(:empty)):not(:has(.sm-description-intro,.sm-accessory)),
-  .details-product-options:has(> .details-product-option):not(:has(.sm-po-card))
-),
-#ec-instantsite .ec-store__product-page #productDescription :is(
-  .sm-order-card,.sm-bubble,.sm-video-gallery,.sm-upgrade-card,.sm-text-disclosure,.sm-promo-card
-) {
-  box-sizing: border-box;
-  background-color: white !important;
-  border: 1px solid var(--sm-bubble-line) !important;
-  border-radius: var(--sm-card-radius) !important;
-  box-shadow: none !important;
-}
-#ec-instantsite .ec-store__product-page :is(
-  .sm-description-panel, .sm-accessory,
-  .product-details__general-info:has(.product-details__product-description:not(:empty)):not(:has(.sm-description-intro,.sm-accessory)),
-  .details-product-options:has(> .details-product-option):not(:has(.sm-po-card))
-) {
-  padding: var(--sm-card-pad) !important;
-  color: #20272e;
-  overflow-wrap: anywhere;
-}
-#ec-instantsite .sm-description-panel { margin: 0 0 22px; }
-#ec-instantsite .sm-description-panel > :first-child { margin-top: 0 !important; }
-#ec-instantsite :is(.sm-description-panel,.sm-accessory) > :last-child { margin-bottom: 0 !important; }
-#ec-instantsite .ec-store__product-page :is(.sm-description-panel > h2,.product-details__general-info > .product-details-module__title) {
-  font-size: 25px !important;
-  line-height: 1.22 !important;
-  font-weight: 700 !important;
-  color: var(--sm-bubble-ink) !important;
-  letter-spacing: -.032em;
-  margin: 0 0 14px !important;
-  padding: 0 !important;
-}
-/* The native Product Details title and the intro share one outline. */
-#ec-instantsite .ec-store__product-page .product-details__general-info:has(.sm-description-intro,.sm-accessory) > .product-details-module__title {
-  box-sizing: border-box;
-  background: white;
-  margin: 0 auto !important;
-  padding: var(--sm-card-pad) var(--sm-card-pad) 14px !important;
-  border: 1px solid var(--sm-bubble-line);
-  border-bottom: 0;
-  border-radius: var(--sm-card-radius) var(--sm-card-radius) 0 0;
-}
-#ec-instantsite .ec-store__product-page .product-details__general-info:has(> .product-details-module__title) #productDescription :is(.sm-description-intro,.sm-accessory) {
-  border-top: 0 !important;
-  border-radius: 0 0 var(--sm-card-radius) var(--sm-card-radius) !important;
-  padding-top: 0 !important;
-}
-#ec-instantsite .sm-description-panel > p { color: #343d46 !important; }
-#ec-instantsite .sm-description-panel > ul { padding-left: 21px !important; }
-#ec-instantsite #productDescription .sm-basic-panel {
-  background: white !important;
-  border-color: var(--sm-bubble-line);
-}
-#ec-instantsite #productDescription .sm-accessory__facts {
-  border: solid var(--sm-bubble-line);
-  border-width: 1px 0;
-  border-radius: 0;
-  background: white;
-  padding-inline: 0;
-}
-#ec-instantsite .sm-description-panel .sm-compact-highlights {
-  padding:4px 0!important;
-  border-width:1px 0!important;
-  border-radius:0!important;
-  border-color:var(--sm-bubble-line)!important;
-  margin:22px 0!important;
-  box-shadow:none!important;
-}
-#ec-instantsite .sm-description-panel .sm-compact-highlights > div {
-  padding:15px 10px!important;
-  gap:9px!important;
-}
-#ec-instantsite .sm-description-panel .sm-compact-highlights > div > span:last-child > strong {overflow-wrap:anywhere!important}
-#ec-instantsite .sm-description-panel .sm-compact-highlights > div > span:last-child > span {overflow-wrap:anywhere}
-#ec-instantsite #productDescription .sm-order-card {margin-top:40px!important}
-#ec-instantsite #productDescription .sm-order-heading {color:#151b21;letter-spacing:-.028em}
-#ec-instantsite #productDescription :is(.sm-order-intro,.sm-order-fact small) {color:#535e68}
-#ec-instantsite #productDescription .sm-order-hint {background:#fafbfc;border-color:var(--sm-bubble-line);border-radius:0 0 var(--sm-card-radius) var(--sm-card-radius)}
-#ec-instantsite #productDescription .sm-order-summary:hover .sm-order-hint {background:#f0f3f6}
-#ec-instantsite #productDescription details[open] .sm-order-hint {border-radius:0}
-#ec-instantsite #productDescription :is(.sm-text-disclosure,.sm-promo-card)>summary {background:white!important;border-radius:inherit!important}
-#ec-instantsite .ec-store__product-page .details-product-options > .sm-po-section-heading {
-  border-radius:var(--sm-card-radius) var(--sm-card-radius) 0 0;
-  letter-spacing:-.025em;font-weight:700;color:#151b21;
-}
-#ec-instantsite .ec-store__product-page .details-product-options > .sm-po-group-end {border-radius:0 0 var(--sm-card-radius) var(--sm-card-radius)!important}
-@media(max-width:1100px) {
-  #ec-instantsite .ec-store__product-page { --sm-card-pad:20px;--sm-card-radius:16px }
-  #ec-instantsite .sm-description-panel .sm-compact-highlights > div {padding:16px 12px!important}
-}
-@media(max-width:480px) {
-  #ec-instantsite .ec-store__product-page { --sm-card-pad:18px }
-  #ec-instantsite .ec-store__product-page :is(.sm-description-panel > h2,.product-details__general-info > .product-details-module__title){font-size:23px!important}
-  #ec-instantsite .sm-description-panel .sm-compact-highlights > div:nth-child(odd) {padding-left:0!important}
-  #ec-instantsite .sm-description-panel .sm-compact-highlights > div:nth-child(even) {padding-right:0!important}
-}
-@media(max-width:360px) {
-  #ec-instantsite .ec-store__product-page { --sm-card-pad:15px }
-  #ec-instantsite .sm-description-panel .sm-compact-highlights > div > span:last-child > strong {font-size:15px!important}
-}
-
-/* The table remains horizontally scrollable inside its own comparison region. */
-#ec-instantsite .sm-description-panel .sm-hub-mobile-scroll-hint {
-  flex-wrap: wrap;
-}
-@container sm-product-pricing (max-width: 320px) {
-  .ec-store__product-page .product-details-module__content:has(> .sm-price-promo):has(.label--custom) {
-    grid-template-columns: minmax(0, 1fr) !important;
-    grid-template-areas: "price" "sale-label" "comparison" "promotion" "paypal" !important;
-  }
-}
+#ec-instantsite:has(#tile-custom-code-Ck45kM) #smi-home-support { --smi-bg: white; }

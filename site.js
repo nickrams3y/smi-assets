@@ -1833,46 +1833,6 @@ SMI_DOM_RUNNER.add(function(){
  SMI_DOM_RUNNER.add(arrange);mobile.addEventListener('change',arrange);
 })();
 
-/* Group the authored kit copy after Ecwid hydration. Leave the native heading,
-   options, media, disclosures and dialogs where their owners mounted them. */
-SMI_DOM_RUNNER.add(function productPanels(){
- var description=document.querySelector('.ec-store__product-page #productDescription');
- if(!description||!SMI_DOM_RUNNER.ready())return;
- var body=description.querySelector(':scope > [data-sm-content-version]');
- if(!body)return;
- function group(first,last,extra){
-  var card=document.createElement('div');
-  card.className='sm-description-panel'+(extra?' '+extra:'');
-  first.before(card);
-  // Include whitespace and comments so inline content keeps its spacing.
-  while(card.nextSibling){
-   var node=card.nextSibling;
-   card.appendChild(node);
-   if(node===last)break;
-  }
- }
- var highlights=body.querySelector(':scope > .sm-compact-highlights');
- if(highlights){
-  var list=highlights.nextElementSibling;
-  if(list&&list.matches('ul')&&!body.querySelector(':scope > .sm-description-intro')){
-   group(body.firstElementChild,list,'sm-description-intro');
-  }
- }
- // Some saved descriptions continue outside the original versioned div.
- [body,description].forEach(function(root){
-  root.querySelectorAll(':scope > h2').forEach(function(heading){
-   var last=heading, next=heading.nextElementSibling;
-   while(next&&next.matches('p,ul,ol,strong,div')&&
-     !next.matches('.sm-bubble,.sm-upgrade-cards,.sm-description-panel,.sm-promo-card,[aria-label="Military and first responder discounts"]')&&
-     !next.querySelector('iframe,details,dialog,form')&&next.style.height!=='1px'){
-    last=next;
-    next=next.nextElementSibling;
-   }
-   if(last!==heading)group(heading,last);
-  });
- });
-});
-
 /* Interactions for content authored and saved in Ecwid product descriptions. */
 (function(){
  function saved(element){var description=element.closest('.product-details__product-description');return description&&description.querySelector('[data-sm-content-version]')}
