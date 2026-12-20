@@ -13,6 +13,7 @@ const script = [
   section('var SYSTEM_IMAGE_ROOT=', 'function home()'),
   section('var finderPrices=', 'function finderCard('),
   section('function finderUpdatePrice(', 'function display('),
+  section('function sync3Product(', 'function applyPrefill('),
   section('function apimYears(', 'function init()')
 ].join('\n');
 
