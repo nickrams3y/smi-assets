@@ -4503,10 +4503,10 @@ html.sm-product-options-active .sm-po-hub-size-confirmation .form-control__radio
     box-sizing: border-box;
     min-height: 44px;
     padding: 0 16px !important;
-    border: 1px solid #515e56 !important;
+    border: 1px solid #55585d !important;
     border-radius: 8px !important;
-    background: #2d3531 !important;
-    color: #f6f7f4 !important;
+    background: #303236 !important;
+    color: #fff !important;
     text-decoration: none !important;
     white-space: nowrap;
   }
@@ -4530,7 +4530,7 @@ html.sm-product-options-active .sm-po-hub-size-confirmation .form-control__radio
     animation: sm-support-signal 2.2s ease-out infinite;
   }
   .ins-header__cta--mobile a.ins-control[href="/support"]:hover {
-    background: #38473e !important;
+    background: #42454a !important;
   }
   .ins-header__cta--mobile a.ins-control[href="/support"]:focus-visible {
     outline: 2px solid #65d58d;
@@ -4563,10 +4563,10 @@ html.sm-product-options-active .sm-po-hub-size-confirmation .form-control__radio
   min-height: 44px;
   box-sizing: border-box;
   padding: 0 16px !important;
-  border: 1px solid #515e56 !important;
+  border: 1px solid #55585d !important;
   border-radius: 8px !important;
-  background: #2d3531 !important;
-  color: #f6f7f4 !important;
+  background: #303236 !important;
+  color: #fff !important;
   text-decoration: none !important;
   white-space: nowrap;
 }
@@ -4588,16 +4588,8 @@ html.sm-product-options-active .sm-po-hub-size-confirmation .form-control__radio
   border-radius: 50%;
   background: #65d58d;
 }
-.ins-header__cta a.ins-control[href="/support"]:hover { background: #38473e !important; }
+.ins-header__cta a.ins-control[href="/support"]:hover { background: #42454a !important; }
 .ins-header__cta a.ins-control[href="/support"]:focus-visible { outline: 2px solid #65d58d; outline-offset: 4px; }
-/* Let the desktop header show through without fading the label or signal. */
-.ins-header__cta--desktop a.ins-control[href="/support"] {
-  background: rgba(45, 53, 49, .72) !important;
-  border-color: rgba(81, 94, 86, .7) !important;
-}
-.ins-header__cta--desktop a.ins-control[href="/support"]:hover {
-  background: rgba(56, 71, 62, .88) !important;
-}
 @media (prefers-reduced-motion: reduce) {
   #smi-home-support .smi-dot,
   #sm-support .sh-hero .sh-eyebrow::before,
