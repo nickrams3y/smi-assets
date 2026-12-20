@@ -73,8 +73,14 @@ for(const engine of [chromium,webkit])test(engine.name()+' Aviator',async t=>{
     assert.equal(await model.inputValue(),'Lincoln Aviator');
     assert.equal(await year.inputValue(),y);
     assert.deepEqual((await enabled(year)).slice(1),years);
+    if(idx===0){
+     await year.selectOption('2021');
+     assert.equal(await page.locator('.sm-prefill-notice').count(),0);
+    }
     await model.selectOption('Lincoln MKC');
-    assert.equal(await year.inputValue(),y);
+    await page.evaluate(()=>init());
+    assert.equal(await page.locator('.sm-prefill-notice').count(),0);
+    assert.equal(await year.inputValue(),idx===0?'2021':y);
     await year.selectOption('2019');
     await model.selectOption('Lincoln Aviator');
     assert.equal(await year.inputValue(),'Please choose');

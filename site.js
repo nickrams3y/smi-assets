@@ -1120,16 +1120,26 @@ function apimYears(select,range){
  }
 }
 document.addEventListener("change",function(e){
- if(e.target.matches?.('.details-product-options select[aria-label="Model"],.details-product-options select[aria-label="Model Year"]'))apimModels()
+ if(!e.target.matches?.('.details-product-options select[aria-label="Model"],.details-product-options select[aria-label="Model Year"]'))return;
+ apimModels(e.target)
 },true);
 // Keep Ecwid option values and event handlers intact when the product is re-rendered.
-function apimModels(){
+function apimModels(changed){
  var sync3=/\/products\/ford-lincoln-sync-3-apim-replacement-with(?:out)?-navigation\/?$/.test(location.pathname);
  if(!sync3&&!location.pathname.includes("/ford-sync-4-apim-replacement-"))return;
  var select=document.querySelector('.details-product-options select[aria-label="Model"]');
  if(!select)return;
  if(sync3){
-  apimYears(select,select.value==="Lincoln Aviator"?F.Lincoln.Aviator:null);
+  var box=select.closest(".details-product-options"),aviator=select.value==="Lincoln Aviator";
+  // Retire the finder confirmation after a manual correction, including a model switch.
+  if(changed&&box.dataset.smPrefilled&&lastPrefill&&(aviator||lastPrefill.model==="Aviator")){
+   var expected=changed===select?lastPrefill.make+" "+lastPrefill.model:String(lastPrefill.year);
+   if(changed.value!==expected){
+    lastPrefill=null;
+    box.querySelector(".sm-prefill-notice")?.remove()
+   }
+  }
+  apimYears(select,aviator?F.Lincoln.Aviator:null);
   return
  }
  var options=Array.from(select.options),selected=select.selectedIndex;
