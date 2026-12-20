@@ -6124,3 +6124,75 @@ html body #sm-fit-checker.sm-fit--card .sm-fit__heading h3{letter-spacing:-.032e
 @media(min-width:1200px){
  #ecwid_html #ecwid_body #ec-instantsite .sku-help .sku-list{margin-right:max(0px,calc(780px - 50vw))}
 }
+
+/* Only apply to the APIM category when the matching description is present. */
+.ec-store__category-page--209663260:has(.sku-apim) .ec-page-title {
+  position:absolute!important;
+  width:1px!important;
+  height:1px!important;
+  clip-path:inset(50%);
+  overflow:hidden;
+  margin:0!important;
+}
+.ec-store__category-page--209663260:has(.sku-apim) .ec-page-title:focus-within {
+  position:static!important;
+  width:auto!important;
+  height:auto!important;
+  clip-path:none;
+}
+#ecwid_html #ecwid_body #ec-instantsite .sku-apim ~ .sku-perks {border-bottom:0}
+#ec-instantsite .sku-acm[role="note"] {
+  display:grid!important;
+  grid-template-columns:72px minmax(0,1fr) auto;
+  align-items:center;
+  gap:20px!important;
+  margin:0!important;
+  padding:14px 24px 14px 14px!important;
+  background:#f5f7f9!important;
+  border:1px solid #e3e7ea!important;
+  border-radius:18px!important;
+  box-sizing:border-box;
+  width:100%;
+  max-width:none;
+  text-align:left;
+  color:#171c22;
+  font-family:"DM Sans",system-ui,sans-serif;
+}
+#ec-instantsite .sku-acm img {
+  display:block;width:100%;height:auto;aspect-ratio:1;object-fit:contain;
+  background:white;border-radius:11px;border:1px solid #e3e7ea;box-sizing:border-box;
+}
+#ec-instantsite .sku-acm .sku-acm-copy {
+  display:block!important;
+  font:400 16px/1.4 "DM Sans",system-ui,sans-serif!important;
+  color:#49535e;
+  margin:0!important;
+}
+#ec-instantsite .sku-acm .sku-acm-copy strong {
+  display:block;margin:0 0 3px!important;font:700 21px/1.2 "DM Sans",system-ui,sans-serif!important;
+  letter-spacing:-.035em;color:#171c22;
+}
+#ec-instantsite .sku-acm[role="note"] a {
+  display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:44px;
+  background:white!important;border:1px solid #d6dce1!important;border-radius:11px!important;
+  font:650 15px/1.2 "DM Sans",system-ui,sans-serif!important;
+  padding:10px 16px!important;box-sizing:border-box;color:#20262d!important;
+  text-decoration:none!important;grid-column:auto;grid-row:auto;
+}
+#ec-instantsite .sku-acm a::after {content:"→";font-size:19px;color:#cc4919}
+#ec-instantsite .sku-acm[role="note"] a:hover {background:#fff4ed!important;border-color:#f3b897!important}
+#ec-instantsite .sku-acm a:focus-visible {outline:3px solid #376eab;outline-offset:3px}
+@media(min-width:1200px){
+ #ec-instantsite .sku-acm[role="note"] a {margin-right:max(0px,calc(756px - 50vw))!important}
+}
+@media(max-width:820px){
+ #ec-instantsite .sku-acm[role="note"] {grid-template-columns:64px minmax(0,1fr);gap:10px 14px!important;padding:14px!important}
+ #ec-instantsite .sku-acm[role="note"] a {grid-column:2;justify-self:start}
+ #ec-instantsite .sku-acm .sku-acm-copy {font-size:15px!important}
+ #ec-instantsite .sku-acm .sku-acm-copy strong {font-size:18px!important}
+}
+@media(max-width:580px){
+ #ec-instantsite .sku-acm[role="note"] {grid-template-columns:56px minmax(0,1fr);gap:12px!important}
+ #ec-instantsite .sku-acm[role="note"] a {grid-column:1/-1;justify-self:stretch}
+ #ec-instantsite .sku-acm .sku-acm-copy {font-size:14px!important}
+}
