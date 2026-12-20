@@ -5208,6 +5208,20 @@ html.sm-product-pending #tile-product-details .product-details__sidebar::before{
 .product-details__product-price-row .sm-price-promo--evergreen .sm-price-ticket__code { color: #f5cea0 !important; }
 .sm-price-promo--evergreen .sm-price-promo__copy:focus-visible { outline: 2px solid #f5cea0; outline-offset: 2px; }
 
+/* Let the store page fill the viewport once, including its branded footer. */
+#ecwid-products .ec-store__cart-page .ec-footer {
+  display: none;
+}
+#tile-product-details:has(.ec-store__cart-page) {
+  flex-grow: 1;
+}
+#tile-product-details > .ins-tile__wrap:has(.ec-store__cart-page) {
+  min-height: 0;
+}
+#ecwid-products:has(.ec-store__cart-page) {
+  min-height: 0 !important; /* Ecwid also sets a minimum inline. */
+}
+
 /* Charcoal checkout. Scope to populated carts, never account or receipt views. */
 #ecwid_body #tile-product-details .ins-tile__wrap:has(#ecwid-products :is(.ec-store__checkout-page,.ec-store__cart-page) .ec-cart:not(.ec-cart--empty)){
  margin-block:0 24px;
@@ -5274,7 +5288,12 @@ html.sm-product-pending #tile-product-details .product-details__sidebar::before{
 #ecwid_body :is(.ec-store__checkout-page,.ec-store__cart-page) .ec-cart:not(.ec-cart--empty) .sm-progress .sm-done{color:var(--sm-accent)}
 #ecwid_body :is(.ec-store__checkout-page,.ec-store__cart-page) .ec-cart:not(.ec-cart--empty) .sm-progress .sm-done i{background:#eef0f1;border-color:#bfc3c6}
 @media(min-width:801px){
- #ecwid_body :is(.ec-store__checkout-page,.ec-store__cart-page) .ec-cart:not(.ec-cart--empty){display:grid;grid-template-columns:42% 58%;min-height:calc(100vh - 88px);gap:0;align-items:stretch}
+ #ecwid_body :is(.ec-store__checkout-page,.ec-store__cart-page) .ec-cart:not(.ec-cart--empty){display:grid;grid-template-columns:42% 58%;gap:0;align-items:stretch}
+ #ecwid_body .ec-store__checkout-page .ec-cart:not(.ec-cart--empty){min-height:calc(100vh - 88px)}
+ /* The columns already have a 42px bottom inset. */
+ #ecwid_body #tile-product-details .ins-tile__wrap:has(#ecwid-products .ec-store__cart-page .ec-cart:not(.ec-cart--empty)){
+  margin-bottom:0;
+ }
  #ecwid_body :is(.ec-store__checkout-page,.ec-store__cart-page) .ec-cart:not(.ec-cart--empty) .ec-cart__sidebar{grid-column:1;grid-row:1;width:100%;max-width:none;background:var(--sm-wash);border-right:1px solid var(--sm-rule);padding:32px var(--sm-gap) 42px 0;box-shadow:-35vw 0 var(--sm-wash),-20vw 0 var(--sm-wash)}
  #ecwid_body :is(.ec-store__checkout-page,.ec-store__cart-page) .ec-cart:not(.ec-cart--empty) .ec-cart__sidebar-inner{position:static!important;padding:0;width:100%}
  #ecwid_body :is(.ec-store__checkout-page,.ec-store__cart-page) .ec-cart:not(.ec-cart--empty) .ec-cart__body{grid-column:2;grid-row:1;width:100%;max-width:none;padding:34px 0 42px var(--sm-gap)}
