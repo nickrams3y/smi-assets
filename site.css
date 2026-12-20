@@ -5831,3 +5831,14 @@ html body #sm-home-fit-checker.sm-home-fit--card .sm-home-fit__heading p {font-s
 }
 
 #ec-instantsite:has(#tile-custom-code-Ck45kM) #smi-home-support { --smi-bg: white; }
+
+/* Keep room for Ecwid's product arrows. On phones the gallery already
+   has a 20px inset. The store, account and checkout share this tile. */
+#ec-instantsite #tile-product-details > .ins-tile__wrap:has(.ecwid-productBrowser-ProductPage) {
+  margin-top: 16px;
+}
+@media (max-width: 480px) {
+  #ec-instantsite #tile-product-details > .ins-tile__wrap:has(.ecwid-productBrowser-ProductPage) {
+    margin-top: 0;
+  }
+}
