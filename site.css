@@ -708,15 +708,8 @@ body .smi-ai-launcher,
   width: 100%;
   box-sizing: border-box;
   padding: 22px 18px 24px;
-  background: #f4f3f2;
-  background: oklch(0.9594 0.00254 48.72);
   color: #222;
   font-family: inherit;
-}
-
-#tile-custom-code-EU4sza {
-  background: #f4f3f2;
-  background: oklch(0.9594 0.00254 48.72);
 }
 
 #tile-custom-code-EU4sza + #tile-category-products-r5kGz9 .section__container {
@@ -5789,4 +5782,34 @@ html body #sm-home-fit-checker.sm-home-fit--card .sm-home-fit__heading p {font-s
   html body #sm-home-fit-checker.sm-home-fit--card .sm-home-fit__heading h2 {margin-bottom:2px!important}
   html body #sm-home-fit-checker.sm-home-fit--card .sm-home-fit__heading p {font-size:13px!important;line-height:1.3!important}
   #sm-home-fit-checker.sm-home-fit--card #sm-home-fit-form button[type=submit] {min-height:44px;margin-top:0!important}
+}
+
+/* Match the Ambassador and Warranty page canvas. Leave cards, imagery,
+   promotional bands and native checkout surfaces independent. */
+#ec-instantsite {
+  --sm-page-background: #f6f7f8;
+  background-color: var(--sm-page-background);
+}
+
+/* Ecwid sets colors on the individual sections as well as the page. */
+#ec-instantsite :is(
+  #tile-custom-code-Ck45kM, #tile-custom-code-EU4sza, #sm-home-fit-checker,
+  #tile-category-products-r5kGz9, #tile-category-products-eqfZnr, #smi-facebook-section,
+  #smi-home-support-section, #tile-image-text-zMadpQ, #tile-location-3yzHsh,
+  #tile-text-uasSyF, #tile-image-text-n6MpAq, #tile-image-text-UeEfqe,
+  #tile-image-text-dsMAot, #tile-category-products-iWSDVA, #tile-contact-us-mMiwRZ,
+  #tile-contact-us-ZNGYK5, #sm-support, [id^="tile-media-list-"],
+  [id^="tile-blog-post-intro-"], [id^="tile-blog-text-"]
+) {
+  background-color: var(--sm-page-background);
+}
+
+#ec-instantsite #smi-home-support { --smi-bg: white; }
+
+/* Ecwid shares a wrapper between shopping, accounts and checkout. */
+#ec-instantsite #tile-product-details:has(.ecwid-productBrowser-CategoryPage,
+  .ecwid-productBrowser-ProductPage, .ecwid-productBrowser-SearchPage),
+#ec-instantsite #tile-product-details :is(.ecwid-productBrowser-CategoryPage,
+  .ecwid-productBrowser-ProductPage, .ecwid-productBrowser-SearchPage) {
+  background-color: var(--sm-page-background) !important;
 }
