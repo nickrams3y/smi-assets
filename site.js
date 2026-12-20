@@ -720,7 +720,7 @@ SMI_DOM_RUNNER.add(function(){
 
 (function(){
 var D={Ford:{"C-Max":[2013,2015,"Standard"],Edge:[2011,2015,"Recessed"],Escape:[2013,2015,"Standard"],Expedition:[2015,2015,"Standard"],Explorer:[2011,2016,"Recessed"],"F-150":[2013,2015,"F150"],"F-250":[2013,2016,"Recessed"],"F-350":[2013,2016,"Recessed"],"F-450":[2013,2016,"Recessed"],Fiesta:[2013,2015,"Special"],Flex:[2013,2015,"Recessed"],Focus:[2012,2015,"Standard"],Fusion:[2013,2016,"Standard"],Mustang:[2015,2015,"Standard"],Taurus:[2013,2015,"Recessed"],Transit:[2015,2015,"Special"]},Lincoln:{MKC:[2015,2015,"Standard"],MKS:[2013,2015,"Recessed"],MKT:[2013,2015,"Recessed"],MKX:[2011,2016,"Recessed"],MKZ:[2013,2016,"Standard"],Navigator:[2015,2015,"Standard"]}};
-var A={Ford:{"C-Max":[2013,2018],Edge:[2011,2024],Escape:[2013,2022],Expedition:[2015,2024],Explorer:[2011,2024],"F-150":[2013,2024],"F-250":[2013,2024],"F-350":[2013,2024],"F-450":[2013,2024],Fiesta:[2013,2019],Flex:[2013,2019],Focus:[2012,2018],Fusion:[2013,2020],Mustang:[2015,2023],Taurus:[2013,2019],Transit:[2015,2024],EcoSport:[2018,2022],Ranger:[2019,2023]},Lincoln:{Aviator:[2020,2021],Continental:[2017,2020],Corsair:[2020,2022],MKC:[2015,2019],MKS:[2013,2016],MKT:[2013,2019],MKX:[2011,2018],MKZ:[2013,2020],Nautilus:[2019,2023],Navigator:[2015,2021]}};
+var A={Ford:{"C-Max":[2013,2018],Edge:[2011,2024],Escape:[2013,2022],Expedition:[2015,2024],Explorer:[2011,2024],"F-150":[2013,2024],"F-250":[2013,2024],"F-350":[2013,2024],"F-450":[2013,2024],Fiesta:[2013,2019],Flex:[2013,2019],Focus:[2012,2018],Fusion:[2013,2020],Mustang:[2015,2023],Taurus:[2013,2019],Transit:[2015,2024],EcoSport:[2018,2022],Ranger:[2019,2023]},Lincoln:{Aviator:[2020,2024],Continental:[2017,2020],Corsair:[2020,2022],MKC:[2015,2019],MKS:[2013,2016],MKT:[2013,2019],MKX:[2011,2018],MKZ:[2013,2020],Nautilus:[2019,2023],Navigator:[2015,2021]}};
 /* Factory 4-inch SYNC 3 Lite replacement ranges from the published product fitment table.
    These ranges describe applications, not universal APIM interchangeability. */
 var L={"F-150":[2018,2020],Expedition:[2018,2021],"Expedition MAX":[2018,2021],EcoSport:[2018,2022],Mustang:[2019,2023],Ranger:[2019,2023],Edge:[2019,2019],Escape:[2020,2022],"F-250":[2020,2022],"F-350":[2020,2022],Transit:[2020,2025]};
@@ -782,7 +782,8 @@ function finderCards(links,home){
  if(!hasProducts)return '<div class="'+cls+'">'+links.map(function(x){return '<a'+(x[2]?' class="sm-fit__secondary"':'')+' href="'+x[1]+'">'+x[0]+'</a>'}).join('')+'</div>';
  return '<div class="'+cls+' sm-finder-catalog" data-count="'+links.length+'">'+links.map(finderCard).join('')+'</div>'
 }
-function finderOther(links,system,home){
+function finderOther(links,system,home,model){
+ if(model==="Aviator")return "";
  // Do not infer compatibility for unknown systems, Sync 3 Lite or invalid Sync 2 selections.
  if(!finderLoadCatalog()||!FINDER_CATALOG[FINDER_HUB]||!links||!(system==='3'||system==='8'&&links.some(function(x){return x[1]===U.y||x[1]===U.n||x[1]===U.s})))return '';
  var p=FINDER_CATALOG[FINDER_HUB],conversion=system==='8',note=finderEscape(conversion?FINDER_CONTENT.sync2Note:FINDER_CONTENT.sync3Note);if(conversion)note=note.replace('Sync 3 conversion required first.','<strong>Sync 3 conversion required first.</strong>');
@@ -829,6 +830,17 @@ function finderHydrate(result){
 }
 
 function display(a,v){if(a[2]&&typeof a[2]==="object")return a[2][v]||"Unverified";return a[2]==="F150"?(v>=2015?"Standard":"Recessed"):a[2]}
+// Aviator uses the 10.1-inch center display. Only offer the standalone APIMs.
+function aviatorResult(make,model,year,system,show){
+ if(make!=="Lincoln"||model!=="Aviator")return false;
+ var range=F.Lincoln.Aviator;
+ if(system==="3"&&year>=range[0]&&year<=range[1]){
+  show("Your vehicle uses Sync 3","Choose a replacement APIM for your 10.1-inch Sync 3 touchscreen. Keep your existing display.",[["APIM with Factory Navigation",U.an],["APIM without Factory Navigation",U.ax]])
+ }else{
+  show("We can identify it for you","Send us a clear dashboard photo and your model year, and we will identify your system.",[["Contact Us",U.c]],1)
+ }
+ return true
+}
 function sync4Result(make,model,year,system,show){
  var size=system==="s4non"||system==="s4nav"?8:system==="s412"||system==="s412non"?12:0;
  if(!size&&(make!=="Ford"||legacyFits(model,year)||system==="u"))return false;
@@ -1023,9 +1035,11 @@ function visualSystemPicker(s){
  var form=s.closest("form"),field=function(name){return form.querySelector('[id$="-'+name+'"]').value};
  var syncChoices=[["s4non",'8" Sync 4',"Without factory navigation","sync-4-8.jpg"],["s4nav",'8" Sync 4',"With factory navigation","sync-4-8-nav.jpg"],["s412",'12" Sync 4',"With factory navigation","sync-4-12.jpg"],["s412non",'12" Sync 4',"Without factory navigation","sync-4-12.jpg"]];
  syncChoices.forEach(function(choice){s.add(new Option(choice[1]+" "+choice[2],choice[0]))});
+ var aviatorChoice=["3",'10.1" Sync 3',"Touch screen","sync-3.jpg"];
  function available(){
   var make=field("brand"),model=field("model"),year=+field("year");
   if(!year)return legacyChoices;
+  if(make==="Lincoln"&&model==="Aviator")return [aviatorChoice,legacyChoices[3]];
   var sync2=(D[make]||{})[model],eight=make==="Ford"&&sync4Fits(model,year,8),twelve=make==="Ford"&&sync4Fits(model,year,12);
   var current=[];
   if(sync2&&year>=sync2[0]&&year<=sync2[1])current.push(legacyChoices[0]);
@@ -1051,6 +1065,7 @@ function visualSystemPicker(s){
   if(next.length!==choices.length||next.some(function(x,i){return x!==choices[i]})){
    choices=next;dialog.querySelector(".sm-system-picker__choices").innerHTML=cards();
    Array.from(s.options).forEach(function(option){
+    if(option.value==="3")option.textContent=(choices.includes(aviatorChoice)?aviatorChoice:legacyChoices[1])[1]+" (touch screen)";
     if(option.value)option.hidden=option.disabled=!choices.some(function(x){return x[0]===option.value})
    });
   }
@@ -1068,11 +1083,11 @@ function home(){
  function years(){var a=base();y.innerHTML='<option value="">Select year</option>';y.disabled=!a;if(a)for(var i=a[0];i<=max(a);i++){var o=document.createElement("option");o.value=o.textContent=i;y.appendChild(o)}system()}
  function has12(k,v){return b.value==="Ford"&&((k==="F-150"&&v>=2015&&v<=2020)||((k==="F-250"||k==="F-350")&&v>=2017&&v<=2022))}
  function actions(a){return finderCards(a,true)}
- function show(t,p,a,n){r.className="sm-home-fit__result"+(n?" sm-home-fit__result--notice":"")+(t==="Your vehicle is eligible"||/^We have a complete kit for your /.test(t)?" sm-home-fit__result--eligible":"");r.innerHTML="<h3>"+t+"</h3><p>"+p+"</p>"+(a?actions(a):"")+finderOther(a,s.value,true);r.hidden=false;finderHydrate(r)}
+ function show(t,p,a,n){r.className="sm-home-fit__result"+(n?" sm-home-fit__result--notice":"")+(t==="Your vehicle is eligible"||/^We have a complete kit for your /.test(t)?" sm-home-fit__result--eligible":"");r.innerHTML="<h3>"+t+"</h3><p>"+p+"</p>"+(a?actions(a):"")+finderOther(a,s.value,true,m.value);r.hidden=false;finderHydrate(r)}
  // Honor a Make selection made before the delayed enhancer attached its listeners.
  b.addEventListener("change",models);m.addEventListener("change",years);y.addEventListener("change",system);if(b.value&&!m.value)models();else system();
  f.addEventListener("submit",function(e){e.preventDefault();var k=m.value,a=base(),v=+y.value,z=s.value;if(!b.value||!k||!a||!v||!z){show("Please complete all four fields","Select a make, model, year and current system.",0,1);return}
-  if(sync4Result(b.value,k,v,z,show))return;
+  if(aviatorResult(b.value,k,v,z,show)||sync4Result(b.value,k,v,z,show))return;
   if(z==="4"&&liteReplacement(b.value,k,v,show))return;
   if(z==="4"){
    var kit=conversionKit(b.value,k,v);if(kit){var links=[["View the "+kit.name+" Kit",kit.url]];if(kit.twelve)links.push(["12&quot; Upgrade Kit",U.t]);show("We have a complete kit for your "+kit.name,"This kit includes all of the hardware and programming needed to upgrade your factory 4&quot; system to Sync 3.",links);return}
@@ -1086,13 +1101,12 @@ function home(){
  });
 }
 // Keep native option indices intact for Ecwid and finder prefills.
-function sync4Years(select,size){
+function apimYears(select,range){
  var year=select.closest('.details-product-options').querySelector('select[aria-label="Model Year"]');
  if(!year)return;
- var model=select.value.replace(/^Ford (?:Super Duty )?/,'');
- var known=Object.hasOwn(sync4Ranges[size],model);
  Array.from(year.options).forEach(function(o){
-  var exclude=known&&/^\d{4}$/.test(o.value)&&!sync4Fits(model,+o.value,size);
+  var value=parseInt(o.value,10);
+  var exclude=range&&/^\d{4}(?:\s|$)/.test(o.value)&&(value<range[0]||value>range[1]);
   if(exclude&&!o.disabled&&!o.hidden){
    o.dataset.smYearExcluded="1";o.disabled=true;o.hidden=true
   }else if(!exclude&&o.dataset.smYearExcluded){
@@ -1106,13 +1120,18 @@ function sync4Years(select,size){
  }
 }
 document.addEventListener("change",function(e){
- if(e.target.matches?.('.details-product-options select[aria-label="Model"],.details-product-options select[aria-label="Model Year"]'))sync4Models()
+ if(e.target.matches?.('.details-product-options select[aria-label="Model"],.details-product-options select[aria-label="Model Year"]'))apimModels()
 },true);
 // Keep Ecwid option values and event handlers intact when the product is re-rendered.
-function sync4Models(){
- if(!location.pathname.includes("/ford-sync-4-apim-replacement-"))return;
+function apimModels(){
+ var sync3=/\/products\/ford-lincoln-sync-3-apim-replacement-with(?:out)?-navigation\/?$/.test(location.pathname);
+ if(!sync3&&!location.pathname.includes("/ford-sync-4-apim-replacement-"))return;
  var select=document.querySelector('.details-product-options select[aria-label="Model"]');
  if(!select)return;
+ if(sync3){
+  apimYears(select,select.value==="Lincoln Aviator"?F.Lincoln.Aviator:null);
+  return
+ }
  var options=Array.from(select.options),selected=select.selectedIndex;
  var models=options.filter(function(o){return o.value.startsWith("Ford ")});
  var sorted=models.slice().sort(function(a,b){return a.text.localeCompare(b.text,"en",{ignorePunctuation:true})});
@@ -1122,14 +1141,15 @@ function sync4Models(){
   if(twelve&&!o.disabled){o.dataset.smExcluded="1";o.disabled=true;o.hidden=true}
   else if(!twelve&&o.dataset.smExcluded){delete o.dataset.smExcluded;o.disabled=false;o.hidden=false}
  });
- sync4Years(select,twelve?12:8);
+ var model=select.value.replace(/^Ford (?:Super Duty )?/,'');
+ apimYears(select,sync4Ranges[twelve?12:8][model]);
  if(sorted.every(function(o,i){return o===models[i]}))return;
  var last=options[options.indexOf(models[models.length-1])+1]||null;
  sorted.forEach(function(o){select.insertBefore(o,last)});
  if(selected>=0)options[selected].selected=true
 }
 function init(){
- sync4Models();
+ apimModels();
  lazyEmbeds();
  fitmentAlert();
  pricePromo();
@@ -1146,11 +1166,11 @@ function init(){
  function models(){m.innerHTML='<option value="">Select model</option>';years();Object.keys(V[b.value]||{}).sort(function(a,b){return a.localeCompare(b,"en",{ignorePunctuation:true})}).forEach(function(k){var o=document.createElement("option");o.value=o.textContent=k;m.appendChild(o)});m.disabled=!b.value}
  function years(){var k=key(),a=k&&V[b.value][k],end=a&&(isApim?a[1]:Math.max(a[1],conversionYearMax(b.value,k)));y.innerHTML='<option value="">Select model year</option>';y.disabled=!a;if(a)for(var i=a[0];i<=end;i++){var o=document.createElement("option");o.value=o.textContent=i;y.appendChild(o)}system()}
  function buttons(a){return finderCards(a,false)}
- function show(t,p,a,n){r.className="sm-fit__result"+(n?" sm-fit__result--notice":"")+(t==="Your vehicle is eligible"||/^We have a complete kit for your /.test(t)?" sm-fit__result--eligible":"");r.innerHTML="<h4>"+t+"</h4><p>"+p+"</p>"+(a?buttons(a):"")+finderOther(a,s.value,false);r.hidden=false;finderHydrate(r)}
+ function show(t,p,a,n){r.className="sm-fit__result"+(n?" sm-fit__result--notice":"")+(t==="Your vehicle is eligible"||/^We have a complete kit for your /.test(t)?" sm-fit__result--eligible":"");r.innerHTML="<h4>"+t+"</h4><p>"+p+"</p>"+(a?buttons(a):"")+finderOther(a,s.value,false,m.value);r.hidden=false;finderHydrate(r)}
  // Honor a Make selection made before the delayed enhancer attached its listeners.
  b.addEventListener("change",models);m.addEventListener("change",years);y.addEventListener("change",system);if(b.value&&!m.value)models();else system();
  f.addEventListener("submit",function(e){e.preventDefault();var k=key(),a=k&&V[b.value][k],v=+y.value,z=s.value;if(!b.value||!k||!a||!v||!z){show("Please complete all four fields","Select a make, model, year and current system.",0,1);return}
- if(sync4Result(b.value,k,v,z,show))return;
+ if(aviatorResult(b.value,k,v,z,show)||sync4Result(b.value,k,v,z,show))return;
   if(z==="4"&&liteReplacement(b.value,k,v,show))return;
  if(isApim){
   if(z==="3"){

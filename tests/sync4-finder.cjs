@@ -13,7 +13,7 @@ const script = [
   section('var SYSTEM_IMAGE_ROOT=', 'function home()'),
   section('var finderPrices=', 'function finderCard('),
   section('function finderUpdatePrice(', 'function display('),
-  section(source.includes('function sync4Years(') ? 'function sync4Years(' : 'function sync4Models(', 'function init()')
+  section('function apimYears(', 'function init()')
 ].join('\n');
 
 for (const engine of [chromium, webkit]) {
@@ -159,7 +159,7 @@ for (const engine of [chromium, webkit]) {
     });
     await t.test('switching models clears only incompatible years and restores native choices', async () => {
       await page.evaluate(html=>{document.body.innerHTML=html},'<div class="details-product-options"><select aria-label="Model"><option>Ford Bronco</option><option>Ford Escape</option><option>Other</option></select><select aria-label="Model Year"><option>Please choose</option>'+[2021,2022,2023,2024,2025,2026,2027].map(y=>'<option>'+y+'</option>').join('')+'</select></div>');
-      await page.evaluate(()=>sync4Models());
+      await page.evaluate(()=>apimModels());
       const model=page.locator('[aria-label="Model"]'), year=page.locator('[aria-label="Model Year"]');
       const years=()=>year.locator('option:not([disabled]):not([hidden])').allTextContents();
       assert.deepEqual(await years(),['Please choose','2021','2022','2023']);
