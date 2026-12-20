@@ -3147,6 +3147,35 @@ dialog.sm-upgrade-modal .sm-upgrade-modal__body a {
   }
 }
 
+/* F-150/F-250 12-inch kit: WebKit counts the full option text as page width. */
+.ec-store__product-page--856856038 :is(
+  .details-product-option--Choose-Your-Connectivity-Upgrade,
+  .details-product-option--Extended-Warranty-Coverage
+) .form-control--select {
+  overflow-x: clip;
+}
+
+/* Give the previous price its own line when the purchase column is narrow. */
+.ec-store__product-page--856856038 .product-details__product-price-row {
+  container: kit-pricing / inline-size;
+}
+@container kit-pricing (max-width: 320px) {
+  .ec-store__product-page--856856038 .product-details-module__content:has(> .sm-price-promo) {
+    grid-template-areas:
+      "price sale-label ."
+      "comparison comparison comparison"
+      "promotion promotion promotion"
+      "paypal paypal paypal" !important;
+  }
+}
+
+/* Reserve room for the review button before the widget switches to stacked rows. */
+@media (min-width: 601px) {
+  .ecwid-productBrowser-ProductPage-856856038 .hc-reviews-overview__column-4 {
+    min-width: 168px;
+  }
+}
+
 /* Connectivity explanations: gray edge, native Ecwid title and selections. */
 .ec-size .ec-store .details-product-option { --sm-connectivity-card: 1; }
 .ec-size .ec-store .sm-connectivity-intro { padding-bottom: 18px; }
