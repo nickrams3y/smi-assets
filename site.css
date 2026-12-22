@@ -5010,18 +5010,86 @@ html.sm-product-pending #tile-product-details .product-details__sidebar::before{
     text-decoration: underline;
     text-underline-offset: 3px;
   }
-  /* Keep the reminder above the address fields, out of pickup and billing-only forms. */
-  #ecwid_body .ec-size .ec-cart__steps .ec-cart-step--address.ec-cart-step--current .ec-cart-step__mandatory-fields-notice::before,
-  #ecwid_body .ec-size .ec-cart__steps .ec-cart-step--address.ec-cart-step--current:not(:has(.ec-cart-step__mandatory-fields-notice)) .ec-cart-step__body:has(.ec-form__cell--country)::before {
-    content: "Your billing and shipping addresses must match.";
-    display: block;
-    margin-bottom: 6px;
-    font-family: inherit;
-    font-size: 14px;
-    font-weight: 600;
-    line-height: 1.5;
-    color: var(--sm-step-ink, #41464b);
-    white-space: normal;
+  /* Only the active combined address step. Keep Ecwid's own required-field text below both lines. */
+  #ecwid_body .ec-size .ec-cart__steps .ec-cart-step--address.ec-cart-step--current {
+    --sm-address-padding: 15px;
+    --sm-address-icon: 32px;
+    --sm-address-indent: 58px;
+    --sm-address-top: 14px;
+    --sm-address-size: 16px;
+    @media (max-width: 550px) {
+      --sm-address-padding: 12px;
+      --sm-address-icon: 28px;
+      --sm-address-indent: 49px;
+      --sm-address-top: 12px;
+      --sm-address-size: 15px;
+    }
+    @media (max-width: 355px) {
+      --sm-address-padding: 10px;
+      --sm-address-indent: 46px;
+    }
+    & .ec-cart-step__mandatory-fields-notice {
+      display: flex;
+      flex-direction: column;
+      align-items: stretch;
+      gap: 0;
+    }
+    & .ec-cart-step__mandatory-fields-notice::before,
+    & .ec-cart-step__mandatory-fields-notice::after,
+    &:not(:has(.ec-cart-step__mandatory-fields-notice)) .ec-cart-step__body:has(.ec-form__cell--country)::before {
+      box-sizing: border-box;
+      display: block;
+      background-color: var(--sm-step-ink, #41464b);
+      padding-inline: var(--sm-address-indent) var(--sm-address-padding);
+      text-align: left;
+      white-space: normal;
+      font-family: inherit;
+      text-transform: none;
+      color: #fff;
+    }
+    & .ec-cart-step__mandatory-fields-notice::before,
+    &:not(:has(.ec-cart-step__mandatory-fields-notice)) .ec-cart-step__body:has(.ec-form__cell--country)::before {
+      content: "Your billing and shipping addresses must match.";
+      order: -2;
+      margin-top: 2px;
+      border-radius: 16px 16px 0 0;
+      padding-block: var(--sm-address-top) 15px;
+      min-height: calc(var(--sm-address-top) + var(--sm-address-icon) + 1px);
+      background-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22bg%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20stop-color%3D%22%23ff7028%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23ed401c%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Ccircle%20cx%3D%2216%22%20cy%3D%2216%22%20r%3D%2216%22%20fill%3D%22url%28%23bg%29%22%2F%3E%3Csvg%20x%3D%226%22%20y%3D%226%22%20width%3D%2220%22%20height%3D%2220%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22white%22%20stroke-width%3D%221.7%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Crect%20x%3D%222%22%20y%3D%225%22%20width%3D%2220%22%20height%3D%2214%22%20rx%3D%222.5%22%2F%3E%3Cpath%20d%3D%22M2%2010h20M6%2015h4%22%2F%3E%3C%2Fsvg%3E%3C%2Fsvg%3E");
+      background-repeat: no-repeat;
+      background-position: var(--sm-address-padding) calc(var(--sm-address-top) + 1px);
+      background-size: var(--sm-address-icon);
+      font-size: var(--sm-address-size);
+      font-weight: 700;
+      letter-spacing: -.015em;
+      line-height: 1.32;
+      text-wrap: balance;
+    }
+    & .ec-cart-step__mandatory-fields-notice::after {
+      content: "Use the street address and ZIP code on file for your card.";
+      order: -1;
+      /* Keep the full card icon beside a one-line heading. Overlap the fills
+         by 2px to avoid a hairline at fractional display scales. */
+      margin-top: -12px;
+      background: linear-gradient(transparent 10px, var(--sm-step-ink, #41464b) 10px);
+      border-radius: 0 0 16px 16px;
+      margin-bottom: 12px;
+      padding-bottom: var(--sm-address-top);
+      color: #f1f3f4;
+      font-size: 14px;
+      font-weight: 400;
+      letter-spacing: normal;
+      line-height: 1.45;
+      text-wrap: pretty;
+    }
+    /* Some Ecwid forms omit the required-field notice. Keep both instructions together there. */
+    &:not(:has(.ec-cart-step__mandatory-fields-notice)) .ec-cart-step__body:has(.ec-form__cell--country)::before {
+      content: "Your billing and shipping addresses must match.\A Use the street address and ZIP code on file for your card.";
+      white-space: pre-line;
+      border-radius: 16px;
+      padding-bottom: var(--sm-address-top);
+      margin-bottom: 12px;
+    }
   }
   #ecwid_body .ec-size .ec-cart__steps .ec-cart-step--done .ec-cart-step__text {
     color: #505559;
