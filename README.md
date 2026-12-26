@@ -34,7 +34,7 @@ All finders use the same selectable model/year catalog, built from replacement h
 
 The 2019–2023 Ford Ranger with the factory 4-inch Base Sync system offers both the Sync 3 Lite APIM replacement and the Ranger 4-inch-to-8-inch complete conversion kit in all finders. The conversion link does not appear for existing 8-inch systems or uncertain system selections.
 
-The 2017–2019 F-250, F-350 and F-450 factory 4-inch systems route to the dedicated 2017–2019 Super Duty conversion kit. The 2020–2022 Super Duty kit remains separate. F-450 is included in the published product fitment, but does not receive a 12-inch upgrade recommendation. This does not expand Sync 3 Lite replacement eligibility.
+The 2017–2019 F-250, F-350 and F-450 factory 4-inch systems route to the dedicated 2017–2019 Super Duty conversion kit. The 2020–2022 4-to-8 kit remains separate. All four finders offer the 12-inch truck upgrade for 2017–2022 F-450s with compatible 8-inch or 4-inch Sync 3. A 4-inch selection leaves navigation to the customer. Keep the original Sync 4 and Sync 3 Lite replacement rules. Run `node tests/finder-super-duty.cjs` for the model, year and system matrix.
 
 The `L` table in `site.js` lists the published U.S. factory 4-inch SYNC 3 Lite replacement model/year ranges. It expands the selectable catalog without changing the original `D` table used for Sync 2 conversion eligibility. For the 4-inch system choice, eligible vehicles receive a Lite replacement link alongside existing conversion kits where available. VIN verification and the Transit/Expedition equipment qualifiers remain in the result. Do not add conditional applications omitted from the published product listing.
 
