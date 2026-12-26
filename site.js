@@ -878,6 +878,26 @@ function sync4Result(make,model,year,system,show){
 function expeditionKit(make,model,year){
  return make==="Ford"&&(model==="Expedition"||model==="Expedition MAX")&&year>=2018&&year<=2021?U.exp12:null
 }
+// The 12-inch truck kit has a separate model-year range from the 4-to-8 kits.
+function f450Kit(make,model,year){
+ return make==="Ford"&&model==="F-450"&&year>=2017&&year<=2022
+}
+function screenKit(make,model,year){
+ return f450Kit(make,model,year)?U.t:expeditionKit(make,model,year)
+}
+function f450Base(make,model,year,system,show,apim){
+ if(system!=="4"||!f450Kit(make,model,year))return false;
+ var kit=conversionKit(make,model,year),links=[];
+ if(kit)links.push(["View the Super Duty Kit",kit.url]);
+ links.push(["12&quot; Upgrade Kit",U.t]);
+ if(!kit){
+  if(apim)links.push(["Find a Complete Upgrade",P+"sync-2-to-sync-3-upgrades"]);
+  links.push(["Read the 4&quot; to 8&quot; Guide",U.g]);
+ }
+ links.push(["Check fitment",U.c,1]);
+ show("F-450 screen upgrades","Upgrading from a 4&quot; screen to 12&quot; requires Sync 3 and FORScan. Choose a kit with or without factory navigation. If you’re unsure which system you have, send us a dashboard photo before ordering.",links);
+ return true
+}
 function replacements(t,twelve,sync4){var q=[];if(twelve)q.push(['12&quot; Upgrade Kit',twelve]);q.push(["APIM (Navigation)",U.an],["APIM (Non-Navigation)",U.ax]);if(t==="Special"||t==="Unverified"){q.push(["Contact Us About a Display",U.c],["ACM Replacement",U.acm]);return q}q.push(['Sync 3 8.0&quot; Screen',t==="Standard"?U.ds:U.dr]);if(sync4)q.push(['Sync 4 8.46&quot; Screen Upgrade',U.d4]);q.push(["ACM Replacement",U.acm]);return q}
 function conversionKit(make,model,year){
  if(make!=="Ford")return null;
@@ -927,7 +947,11 @@ function applyPrefill(h,box){
   if(/^(vehicle model|model|truck model)$/.test(t))ok=choose(row,function(x){var match=x===wanted||x.indexOf(wanted+" (")===0;if(!match)return false;return t!=="vehicle model"||!/^(standard|recessed)$/i.test(h.display)||x.indexOf(clean(h.display)+" display")!==-1});
   else if(t==="model year")ok=choose(row,function(x){return new RegExp("^"+h.year+"(?:\\s|\\(|$)").test(x)});
   else if(/choose your display/.test(t)&&h.display!=="Special")ok=choose(row,function(x){return x.indexOf(clean(h.display)+" 8.0")===0});
-  else if(/choose your upgrade path/.test(t)){var p=h.system==="3"?'sync 3 (8")':h.system==="8"?'sync 2 (8")':h.system==="4"?'sync 3 (4")':"";if(p)ok=choose(row,function(x){return x.indexOf(p)===0})}
+  else if(/choose your upgrade path/.test(t)){
+   // The 4-inch finder does not ask for a navigation preference.
+   if(h.system==="4"&&f450Kit(h.make,h.model,h.year)&&h.target===new URL(U.t).pathname)return;
+   var p=h.system==="3"?'sync 3 (8")':h.system==="8"?'sync 2 (8")':h.system==="4"?'sync 3 (4")':"";if(p)ok=choose(row,function(x){return x.indexOf(p)===0})
+  }
   if(ok)done.push(t)
  });
  // A year alone must never produce a successful APIM handoff notice.
@@ -1153,12 +1177,12 @@ function home(){
  b.addEventListener("change",models);m.addEventListener("change",years);y.addEventListener("change",system);if(b.value&&!m.value)models();else system();
  f.addEventListener("submit",function(e){e.preventDefault();var k=m.value,a=base(),v=+y.value,z=s.value;if(!b.value||!k||!a||!v||!z){show("Please complete all four fields","Select a make, model, year and current system.",0,1);return}
   if(apimResult(b.value,k,v,z,show)||sync4Result(b.value,k,v,z,show))return;
-  if(z==="4"&&liteReplacement(b.value,k,v,show))return;
+  if(f450Base(b.value,k,v,z,show)||z==="4"&&liteReplacement(b.value,k,v,show))return;
   if(z==="4"){
    var kit=conversionKit(b.value,k,v);if(kit){var links=[["View the "+kit.name+" Kit",kit.url]];if(kit.twelve)links.push(["12&quot; Upgrade Kit",U.t]);show("We have a complete kit for your "+kit.name,"This kit includes all of the hardware and programming needed to upgrade your factory 4&quot; system to Sync 3.",links);return}
    show("This vehicle may be convertible","A factory base Sync 4&quot; system needs additional hardware and programming. Review the conversion guide or contact us and we will help identify what you need.",[["Read the 4&quot; to 8&quot; Guide",U.g],["Contact Us",U.c]],1);return
   }
-  if(z==="3"){var t=display(a,v),twelve=has12(k,v)?U.t:expeditionKit(b.value,k,v),q=replacements(t,twelve,!(b.value==="Lincoln"&&(k==="MKZ"||k==="MKC"))),p=twelve?'Your vehicle is eligible for our 12&quot; screen upgrade, which retains your existing Sync 3 system. We also offer VIN programmed APIM modules, replacement displays, and ACM replacements for your vehicle.':"We offer VIN programmed APIM modules, replacement displays, and ACM replacements for your vehicle.";show("Looking for replacement hardware?",p,q);return}
+  if(z==="3"){var t=display(a,v),twelve=has12(k,v)?U.t:screenKit(b.value,k,v),q=replacements(t,twelve,!(b.value==="Lincoln"&&(k==="MKZ"||k==="MKC"))),p=twelve?'Your vehicle is eligible for our 12&quot; screen upgrade, which retains your existing Sync 3 system. We also offer VIN programmed APIM modules, replacement displays, and ACM replacements for your vehicle.':"We offer VIN programmed APIM modules, replacement displays, and ACM replacements for your vehicle.";show("Looking for replacement hardware?",p,q);return}
   if(z==="u"){show("We can identify it for you","Send us a clear dashboard photo and your model year, and we will identify your system.",[["Contact Us",U.c]],1);return}
   var sync2=(D[b.value]||{})[k];if(!sync2||v<sync2[0]||v>sync2[1]){show("Let’s verify this combination","That model year was not normally equipped with Sync 2. Contact us and we will confirm what is currently installed.",[["Contact Us",U.c]],1);return}
   var t=display(a,v);if(t==="Special"){show("Your vehicle is eligible","Your "+v+" "+b.value+" "+k+" uses our dedicated Fiesta/Transit Sync 3 upgrade kit. Alternatively, if you’re looking to resolve an audio issue, we also offer ACM (audio control module) replacements.",[["View the Correct Kit",U.s],["ACM Replacement",U.acm]]);return}
@@ -1247,10 +1271,10 @@ function init(){
  b.addEventListener("change",models);m.addEventListener("change",years);y.addEventListener("change",system);if(b.value&&!m.value)models();else system();
  f.addEventListener("submit",function(e){e.preventDefault();var k=key(),a=k&&V[b.value][k],v=+y.value,z=s.value;if(!b.value||!k||!a||!v||!z){show("Please complete all four fields","Select a make, model, year and current system.",0,1);return}
  if(apimResult(b.value,k,v,z,show)||sync4Result(b.value,k,v,z,show))return;
-  if(z==="4"&&liteReplacement(b.value,k,v,show))return;
+  if(f450Base(b.value,k,v,z,show,isApim)||z==="4"&&liteReplacement(b.value,k,v,show))return;
  if(isApim){
   if(z==="3"){
-   var links=[["APIM with Factory Navigation",U.an],["APIM without Factory Navigation",U.ax]],upgrade=expeditionKit(b.value,k,v);
+   var links=[["APIM with Factory Navigation",U.an],["APIM without Factory Navigation",U.ax]],upgrade=screenKit(b.value,k,v);
    if(upgrade)links.push(['12&quot; Upgrade Kit',upgrade]);
    show("Your vehicle uses Sync 3","Choose the replacement APIM you prefer. Both options are tested, fully updated, and programmed to your VIN before shipping.",links);return
   }
@@ -1259,7 +1283,7 @@ function init(){
   show("We can identify it for you","Send us a clear dashboard photo along with your vehicle model and year, and we will identify your system.",[["Contact Us",U.c]],1);return
  }
  if(z==="4"){var kit=conversionKit(b.value,k,v);if(kit){var links=[["View the "+kit.name+" Kit",kit.url]];if(kit.twelve)links.push(["12&quot; Upgrade Kit",U.t]);show("We have a complete kit for your "+kit.name,"This kit includes all of the hardware and programming needed to upgrade your factory 4&quot; system to Sync 3.",links);return}show("This may be convertible","A factory 4&quot; base Sync system needs additional hardware and programming. Unfortunately we don't currently stock a complete kit for your vehicle, but we can definitely get you most of the way there. You would just need to source a few parts elsewhere. Review the conversion guide and contact us if you have any questions; we would be happy to help.",[["Read the 4&quot; to 8&quot; Guide",U.g],["Contact Us",U.c,1]],1);return}
- if(z==="3"){var t=display(a,v),twelve=b.value==="Ford"&&k==="F-150"&&v===2015?U.t:expeditionKit(b.value,k,v),q=replacements(t,twelve,!(b.value==="Lincoln"&&(k==="MKZ"||k==="MKC"))),p=twelve?'Your vehicle is eligible for our 12&quot; screen upgrade, which retains your existing Sync 3 system. We also offer VIN programmed APIM modules, replacement displays, and ACM replacements for your vehicle.':"We offer VIN programmed APIM modules, replacement displays, and ACM replacements for your vehicle.";show("Looking for replacement hardware?",p,q);return}
+ if(z==="3"){var t=display(a,v),twelve=b.value==="Ford"&&k==="F-150"&&v===2015?U.t:screenKit(b.value,k,v),q=replacements(t,twelve,!(b.value==="Lincoln"&&(k==="MKZ"||k==="MKC"))),p=twelve?'Your vehicle is eligible for our 12&quot; screen upgrade, which retains your existing Sync 3 system. We also offer VIN programmed APIM modules, replacement displays, and ACM replacements for your vehicle.':"We offer VIN programmed APIM modules, replacement displays, and ACM replacements for your vehicle.";show("Looking for replacement hardware?",p,q);return}
  if(z==="u"){show("We can identify it for you","Send us a clear dashboard photo and your model year, and we will identify your system.",[["Send Us Your Details",U.c]],1);return}
  var sync2=(D[b.value]||{})[k];if(!sync2||v<sync2[0]||v>sync2[1]){show("Let’s verify this combination","That model year was not normally equipped with Sync 2. Contact us and we will confirm what is currently installed.",[["Contact Us",U.c]],1);return}
  var t=display(a,v);if(t==="Special"){show("Your vehicle is eligible","Your "+v+" "+b.value+" "+k+" uses our dedicated 6.5-inch Fiesta/Transit Sync 3 upgrade kit. Alternatively, if you’re looking to resolve an audio issue, we also offer ACM (audio control module) replacements.",[["View the Correct Kit",U.s],["ACM Replacement",U.acm]]);return}
