@@ -885,11 +885,15 @@ function f450Kit(make,model,year){
 function screenKit(make,model,year){
  return f450Kit(make,model,year)?U.t:expeditionKit(make,model,year)
 }
-function f450Base(make,model,year,system,show){
+function f450Base(make,model,year,system,show,apim){
  if(system!=="4"||!f450Kit(make,model,year))return false;
  var kit=conversionKit(make,model,year),links=[];
  if(kit)links.push(["View the Super Duty Kit",kit.url]);
  links.push(["12&quot; Upgrade Kit",U.t]);
+ if(!kit){
+  if(apim)links.push(["Find a Complete Upgrade",P+"sync-2-to-sync-3-upgrades"]);
+  links.push(["Read the 4&quot; to 8&quot; Guide",U.g]);
+ }
  links.push(["Check fitment",U.c,1]);
  show("F-450 screen upgrades","Upgrading from a 4&quot; screen to 12&quot; requires Sync 3 and FORScan. Choose a kit with or without factory navigation. If you’re unsure which system you have, send us a dashboard photo before ordering.",links);
  return true
@@ -1267,7 +1271,7 @@ function init(){
  b.addEventListener("change",models);m.addEventListener("change",years);y.addEventListener("change",system);if(b.value&&!m.value)models();else system();
  f.addEventListener("submit",function(e){e.preventDefault();var k=key(),a=k&&V[b.value][k],v=+y.value,z=s.value;if(!b.value||!k||!a||!v||!z){show("Please complete all four fields","Select a make, model, year and current system.",0,1);return}
  if(apimResult(b.value,k,v,z,show)||sync4Result(b.value,k,v,z,show))return;
-  if(f450Base(b.value,k,v,z,show)||z==="4"&&liteReplacement(b.value,k,v,show))return;
+  if(f450Base(b.value,k,v,z,show,isApim)||z==="4"&&liteReplacement(b.value,k,v,show))return;
  if(isApim){
   if(z==="3"){
    var links=[["APIM with Factory Navigation",U.an],["APIM without Factory Navigation",U.ax]],upgrade=screenKit(b.value,k,v);

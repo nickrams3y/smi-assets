@@ -35,7 +35,11 @@ for(const route of ['home','guide','upgrades','apims']){
       assert.equal(links.includes(ctx.U.sd1719),year>=2017&&year<=2019&&system==='4',label)
       assert.ok(!links.includes(ctx.U.sd4)&&!links.includes(ctx.U.lite)&&!links.includes(ctx.U.exp12),label)
       if(fits&&system==='3')assert.ok(links.includes(ctx.U.an)&&links.includes(ctx.U.ax),label)
-      if(fits&&system==='4')assert.ok(links.includes(ctx.U.c),label)
+      if(fits&&system==='4'){
+        assert.ok(links.includes(ctx.U.c),label)
+        assert.equal(links.includes(ctx.U.g),year>=2020,label)
+        assert.equal(links.includes(ctx.P+'sync-2-to-sync-3-upgrades'),route==='apims'&&year>=2020,label)
+      }
       if(year===2022&&system==='s412')assert.deepEqual([...links],[ctx.U.s412])
       count++
     }
