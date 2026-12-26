@@ -98,6 +98,26 @@ for(const engine of [chromium,webkit])test(engine.name()+' Super Duty finder',as
    return captures.length
   },prefix)
   assert.equal(n,12)
+  if(width===320){
+   await page.addStyleTag({path:require('node:path').join(__dirname,'../site.css')})
+   const overflows=await page.evaluate(home=>{
+    // 122 px is one card in the two-column mobile home finder at 320 px.
+    const section=document.createElement('section')
+    section.id=home?'sm-home-fit-checker':'sm-fit-checker'
+    section.style.fontFamily='Arial, sans-serif'
+    section.innerHTML='<div style="width:122px">'+finderCards([['Screen',U.t]],home)+'</div>'
+    document.body.replaceChildren(section)
+    const row=section.querySelector('[data-sm-finder-sku="K12"] .sm-finder-bottom')
+    const measure=()=>row.scrollWidth-row.clientWidth
+    const values=[measure()]
+    for(const value of [null,799,1299.99]){
+     finderUpdatePrice(U.t,value)
+     values.push(measure())
+    }
+    return values
+   },route==='/')
+   assert.deepEqual(overflows,[0,0,0,0])
+  }
   assert.deepEqual(errors,[])
  })
 })
