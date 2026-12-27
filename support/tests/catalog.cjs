@@ -31,3 +31,20 @@ assert.equal(suggest('zzzznotfound').articles.length,0);
 assert(suggest('carp','26647').articles.every(a=>a.category==='26647'));
 assert(suggest('carplay zzzznotfound').partial);
 console.log('Live suggestions: partial words, empty/no matches and category filtering passed.');
+
+// The published warranty intake link is sent privately after troubleshooting.
+const articleByID = id => data.articles.find(a => a.id === id);
+for (const id of ['104300','104450']) {
+  const a = articleByID(id);
+  assert.match(a.body, /href="https:\/\/simplymichigan\.co\/contact-us"/);
+  assert.doesNotMatch(a.body+' '+a.text+' '+a.excerpt, /520378285|warranty-service-form|warranty\.simplymichigan\.co|place a deposit|refund the deposit/i);
+}
+assert.match(articleByID('104450').text,/standard Express.*14 days.*courtesy replacement/);
+assert.match(articleByID('104450').text,/cover shipping and transaction processing fees/);
+for (const id of ['104443','105546'])
+  assert.ok(articleByID(id).body.includes('href="https://simplymichigan.co/products/4-to-8-upgrade-kits"'));
+for (const a of data.articles)
+  assert.doesNotMatch(a.body,/141409261|520378285|\/products\/sync-3-conversion-kits/);
+assert.ok(fs.readFileSync(__dirname+'/../../site.js','utf8')
+  .includes("resume.href='https://simplymichigan.co/support'"));
+console.log('Support article destinations and expired troubleshooting handoff passed.');

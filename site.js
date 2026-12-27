@@ -516,7 +516,7 @@ function mount(){
  decorate(form,native);
  syncPhoneNote(document.querySelector('.sm-contact-description'));
  if(form.dataset.smTroubleshooting)return;
- if(!data){if(new URL(location.href).searchParams.has('troubleshooting')&&!document.getElementById('sm-results-unavailable')){const warning=document.createElement('p');warning.id='sm-results-unavailable';warning.setAttribute('role','status');warning.append('Your troubleshooting results are no longer available in this tab. ');const resume=document.createElement('a');resume.href='https://simplymichigan.co/troubleshoot';resume.textContent='Return to the guide';warning.append(resume,' or paste your copied results into the message below.');form.prepend(warning);}return;}
+ if(!data){if(new URL(location.href).searchParams.has('troubleshooting')&&!document.getElementById('sm-results-unavailable')){const warning=document.createElement('p');warning.id='sm-results-unavailable';warning.setAttribute('role','status');warning.append('Your troubleshooting results are no longer available in this tab. ');const resume=document.createElement('a');resume.href='https://simplymichigan.co/support';resume.textContent='Visit the support center';warning.append(resume,' or paste your copied results into the message below.');form.prepend(warning);}return;}
  form.dataset.smTroubleshooting='true';
  const label=form.querySelector('label[for="'+native.id+'"]'),required=native.required;
  const comment=native.cloneNode(false);comment.id=native.id+'-comment';comment.removeAttribute('name');comment.value=native.value;comment.required=required;comment.placeholder='Add your question or anything else we should know. Your troubleshooting results will be included automatically.';
