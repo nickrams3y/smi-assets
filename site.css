@@ -6564,7 +6564,6 @@ body:has(#sm-support) .ins-tile--announcement-bar {
    row where the page lacks room for both controls in the right gutter. */
 @media (max-width: 1319px) {
   html:has(#sm-support) { scroll-padding-bottom: calc(80px + env(safe-area-inset-bottom, 0px)); }
-  body:has(#sm-support) #ec-instantsite-website { padding-bottom: calc(68px + env(safe-area-inset-bottom, 0px)); }
   body:has(#sm-support .sh-wrap):has(.smi-ai-launcher:not([hidden]))::after {
     content: "";
     position: fixed;
@@ -6600,6 +6599,14 @@ body:has(#sm-support) .ins-tile--announcement-bar {
     font-size: 14px;
     box-shadow: none;
   }
+}
+/* The storefront hides both controls when the mobile menu or footer is visible. */
+@media (max-width: 1199px) {
+  html.sm-footer-in-view body:has(#sm-support)::after,
+  body:has(#sm-support):has(.ins-tile--header.ins-tile--open-menu)::after { display: none; }
+}
+@media (min-width: 1200px) and (max-width: 1319px) {
+  body:has(#sm-support) #ec-instantsite-website { padding-bottom: calc(68px + env(safe-area-inset-bottom, 0px)); }
 }
 @media (max-width: 365px) {
   #ecwid_body:has(#sm-support) .smi-ai-launcher { font-size: 13px; }
