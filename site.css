@@ -6471,12 +6471,6 @@ html body #sm-fit-checker.sm-fit--card .sm-fit__heading h3{letter-spacing:-.032e
 #ecwid_body #sm-support .sh-vehicle-year li::marker { color: var(--sh-muted); }
 
 /* These storefront controls are outside the Support section. */
-body:has(#sm-support) .smi-ai-launcher {
-  background: #242a30;
-  border-color: #505860;
-  box-shadow: 0 3px 14px #141a2126;
-}
-body:has(#sm-support) .smi-ai-launcher:hover { background: #41464b; }
 body:has(#sm-support) .smi-ai-dialog { border-color: #dce0e4; background: #f5f6f7; color: #191f25; }
 body:has(#sm-support) .smi-ai-dialog::backdrop { background: #191f2540; }
 body:has(#sm-support) .smi-ai-dialog :is(.smi-ai-dialog-bar, .smi-ai-recovery) { border-color: #dce0e4; }
