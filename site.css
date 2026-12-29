@@ -6483,15 +6483,6 @@ body:has(#sm-support) .smi-ai-dialog :is(a, button) { color: #242a30; border-col
 body:has(#sm-support) .smi-ai-dialog-links a { background: #f1f3f5; }
 body:has(#sm-support) .smi-ai-dialog :is(a, button):hover { background: #e6e9ed; }
 body:has(#sm-support) .smi-ai-dialog :is(a, button):focus-visible { outline-color: #606970; }
-body:has(#sm-support) .ins-header__cta a.ins-control[href="/support"]::before {
-  background: #ff7947;
-  animation: none !important;
-}
-body:has(#sm-support) .ins-header__cta a.ins-control[href="/support"]:focus-visible { outline-color: white; }
-body:has(#sm-support) .ins-tile--announcement-bar {
-  --background-color: #30363b;
-  --text-color: #f4f5f6;
-}
 @media (max-width: 950px) {
   #ecwid_body #sm-support .sh-quick a { padding: 6px 10px; gap: 9px; }
   #ecwid_body #sm-support .sh-quick strong { font-size: 14px; }
