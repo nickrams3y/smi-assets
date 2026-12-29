@@ -6620,8 +6620,8 @@ body:has(#sm-support) .smi-ai-dialog :is(a, button):focus-visible { outline-colo
 #ecwid_body #tile-contact-us-ZNGYK5 .order-1 > .section__grid > div:has(> h1) {
   grid-column: 1 / -1 !important;
   background:
-    linear-gradient(90deg, #10161c 66%, #10161c88 71%, transparent 81%),
-    url("./images/branding/support-console.webp") right 75% / 34% auto no-repeat, #10161c;
+    linear-gradient(90deg, #10161c 56%, #10161c99 63%, transparent 74%),
+    url("./images/branding/contact-wheel.webp") right 18% / 44% auto no-repeat, #10161c;
   border-radius: 24px;
   padding: clamp(28px, 3.2vw, 46px);
   text-align: left;
@@ -6748,10 +6748,9 @@ body:has(#sm-support) .smi-ai-dialog :is(a, button):focus-visible { outline-colo
   #ecwid_body #tile-contact-us-ZNGYK5 .order-1 > .section__grid > div:has(> h1) {
     padding: 26px 20px;
     border-radius: 18px;
-    --console-width: min(45%, 245px);
-    background-size: 100% 100%, var(--console-width) auto;
-    background-position: center, right 79%;
-    background-image: linear-gradient(270deg, transparent 9%, #10161c38 27%, #10161c var(--console-width)), url("./images/branding/support-console.webp");
+    background-size: 100% 100%, max(50%, 180px) auto;
+    background-position: center, right 20%;
+    background-image: linear-gradient(90deg, #10161c 52%, #10161ccc 58%, transparent 71%), url("./images/branding/contact-wheel.webp");
   }
   #ecwid_body #tile-contact-us-ZNGYK5 .order-1 h1 { font-size: clamp(32px, 8vw, 42px) !important; }
   #ecwid_body #tile-contact-us-ZNGYK5 .order-1 .section__grid > div:has(a, .sm-contact-phone) { padding: 16px; }
@@ -6761,7 +6760,7 @@ body:has(#sm-support) .smi-ai-dialog :is(a, button):focus-visible { outline-colo
 
 @media (max-width: 365px) {
   #ecwid_body #tile-contact-us-ZNGYK5 .order-1 > .section__grid > div:has(> h1) {
-    --console-width: 39%;
-    background-position: center, right bottom;
+    background-position: center, right -34px center;
+    background-image: linear-gradient(90deg, #10161c 64%, #10161cd9 68%, transparent 78%), url("./images/branding/contact-wheel.webp");
   }
 }
