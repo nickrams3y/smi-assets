@@ -6279,8 +6279,8 @@ html body #sm-fit-checker.sm-fit--card .sm-fit__heading h3{letter-spacing:-.032e
   padding: clamp(32px, 3.5vw, 48px);
   border-radius: 24px;
   background:
-    linear-gradient(90deg, #10161c 32%, #10161ce6 40%, #10161c45 62%, #10161c0a 90%),
-    url("./images/branding/support-driver.webp") right 41% / 69% auto no-repeat, #10161c;
+    linear-gradient(90deg, #10161c 48%, #10161ccc 54%, #10161c1a 72%, transparent 90%),
+    url("./images/branding/support-console.webp") right 59% / 52% auto no-repeat, #10161c;
   margin-bottom: 20px;
 }
 /* Keep the embedded and dynamically rendered photo banners headline-only. */
@@ -6470,9 +6470,9 @@ body:has(#sm-support) .smi-ai-dialog :is(a, button):focus-visible { outline-colo
   #ecwid_body #sm-support .sh-quick a { padding: 6px 10px; gap: 9px; }
   #ecwid_body #sm-support .sh-quick strong { font-size: 14px; }
   #ecwid_body #sm-support .sh-hero {
-    background-size: cover, cover, max(78%, 610px) auto;
-    background-position: center, center, calc(50% + 145px) 40%;
-    background-image: linear-gradient(0deg, #10161c88, transparent 40%), linear-gradient(90deg, #10161c 30%, #10161cd4 51%, #10161c40 85%), url("./images/branding/support-driver.webp");
+    background-size: cover, cover, min(48%, 307px) auto;
+    background-position: center, center, right 0 top -111px;
+    background-image: linear-gradient(0deg, #10161c 36%, transparent 57%), linear-gradient(270deg, transparent 15%, #10161c min(48%, 307px)), url("./images/branding/support-console.webp");
   }
 }
 @media (max-width: 619px) {
@@ -6483,9 +6483,9 @@ body:has(#sm-support) .smi-ai-dialog :is(a, button):focus-visible { outline-colo
     border-radius: 18px;
     background:
       linear-gradient(0deg, #10161c 0%, #10161c 51%, #10161c88 65%, #10161c00 88%),
-      linear-gradient(90deg, #10161c 46%, #10161cbd 59%, #10161c0d 95%),
-      /* Start the photo at 45% of the banner so the driver sits beside the title. */
-      url("./images/branding/support-driver.webp") 300% top / 85% auto no-repeat, #10161c;
+      linear-gradient(270deg, #10161c0d 7%, #10161caa min(36%, 147px), #10161c min(49%, 200px)),
+      /* Position the dial beside the heading, above the search field. */
+      url("./images/branding/support-console.webp") right 0 top -50px / min(49%, 200px) auto no-repeat, #10161c;
   }
   #ecwid_body #sm-support .sh-hero h1 { font-size: clamp(32px, 9vw, 45px); margin-bottom: 12px; }
   #ecwid_body #sm-support .sh-lead { font-size: 14px; text-wrap: pretty; margin-bottom: 18px; }
@@ -6582,6 +6582,10 @@ body:has(#sm-support) .smi-ai-dialog :is(a, button):focus-visible { outline-colo
   body:has(#sm-support, #tile-contact-us-ZNGYK5, #sm-install-library) #ec-instantsite-website { padding-bottom: calc(68px + env(safe-area-inset-bottom, 0px)); }
 }
 @media (max-width: 365px) {
+  #ecwid_body #sm-support .sh-hero {
+    background-position: center, center, right -6px top -30px;
+    background-size: cover, cover, 40% auto;
+  }
   #ecwid_body:has(#sm-support, #tile-contact-us-ZNGYK5, #sm-install-library) .smi-ai-launcher { font-size: 13px; }
   #ecwid_body:has(#sm-support, #tile-contact-us-ZNGYK5, #sm-install-library) .smi-ai-launcher svg { width: 17px; }
 }
