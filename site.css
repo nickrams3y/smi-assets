@@ -3530,7 +3530,7 @@ dialog.sm-upgrade-modal .sm-upgrade-modal__body a {
 :is(.sm-contact-content,.section__content:has(#contact-us-ZNGYK5-message)){max-width:1080px!important;width:100%!important}
 :is(.sm-contact-spacing,.section__container:has(#contact-us-ZNGYK5-message)){margin-top:52px!important;margin-bottom:56px!important}
 :is(.sm-contact-layout,.section__content:has(#contact-us-ZNGYK5-message) > .section__grid){display:grid!important;grid-template-columns:minmax(220px,.8fr) minmax(0,1.55fr)!important;gap:48px!important;align-items:start!important;color:#252728}
-:is(.sm-contact-layout,.section__content:has(#contact-us-ZNGYK5-message) > .section__grid)>:is(.sm-contact-intro,.section__content:has(#contact-us-ZNGYK5-message) > .section__grid > .order-1),:is(.sm-contact-layout,.section__content:has(#contact-us-ZNGYK5-message) > .section__grid)>:is(.sm-contact-form-column,.section__content:has(#contact-us-ZNGYK5-message) > .section__grid > .order-2){grid-column:auto!important;min-width:0;margin:0!important}
+:is(.sm-contact-layout,.section__content:has(#contact-us-ZNGYK5-message) > .section__grid)>:is(.sm-contact-intro,.section__content:has(#contact-us-ZNGYK5-message) > .section__grid > .order-1),:is(.sm-contact-layout,.section__content:has(#contact-us-ZNGYK5-message) > .section__grid)>:is(.sm-contact-form-column,.section__content:has(#contact-us-ZNGYK5-message) > .section__grid > .order-2){grid-column:auto;min-width:0;margin:0!important}
 :is(.sm-contact-intro,.section__content:has(#contact-us-ZNGYK5-message) > .section__grid > .order-1) h1{font-size:38px!important;line-height:1.14!important;letter-spacing:-1px!important;font-weight:700!important;text-align:left!important;color:#252728!important}
 :is(.sm-contact-intro,.section__content:has(#contact-us-ZNGYK5-message) > .section__grid > .order-1) .section__grid{gap:16px!important}
 .sm-contact-eyebrow{font-size:11px;letter-spacing:1.7px;text-transform:uppercase;font-weight:700;color:#666966;margin:0 0 12px}
@@ -6539,23 +6539,23 @@ body:has(#sm-support) .smi-ai-dialog :is(a, button):focus-visible { outline-colo
 
 @media (min-width: 1320px) and (max-width: 1539px) {
   #ecwid_body #sm-support .sh-wrap { max-width: min(1120px, calc(100vw - 326px)); }
-  #ecwid_body:has(#sm-support) .smi-ai-launcher,
-  #ecwid_body:has(#sm-support) #tile-contacts-widget:has(.ins-contacts-widget__collapsed) .ins-contacts-widget__button {
+  #ecwid_body:has(#sm-support, #tile-contact-us-ZNGYK5, #sm-install-library) .smi-ai-launcher,
+  #ecwid_body:has(#sm-support, #tile-contact-us-ZNGYK5, #sm-install-library) #tile-contacts-widget:has(.ins-contacts-widget__collapsed) .ins-contacts-widget__button {
     width: 143px;
     min-height: 48px;
     padding: 9px 4px;
     gap: 5px;
     font-size: 13px;
   }
-  #ecwid_body:has(#sm-support) .smi-ai-launcher,
-  #ecwid_body:has(#sm-support) #tile-contacts-widget:has(.ins-contacts-widget__collapsed) { right: 12px; }
+  #ecwid_body:has(#sm-support, #tile-contact-us-ZNGYK5, #sm-install-library) .smi-ai-launcher,
+  #ecwid_body:has(#sm-support, #tile-contact-us-ZNGYK5, #sm-install-library) #tile-contacts-widget:has(.ins-contacts-widget__collapsed) { right: 12px; }
 }
 
 /* The shared widgets own their colors. Keep the actions in their native
    tab order and fit them in one row when there is no right gutter. */
 @media (max-width: 1319px) {
-  html:has(#sm-support) { scroll-padding-bottom: calc(80px + env(safe-area-inset-bottom, 0px)); }
-  body:has(#sm-support .sh-wrap):has(.smi-ai-launcher:not([hidden]))::after {
+  html:has(#sm-support, #tile-contact-us-ZNGYK5, #sm-install-library) { scroll-padding-bottom: calc(80px + env(safe-area-inset-bottom, 0px)); }
+  body:has(#sm-support .sh-wrap, #tile-contact-us-ZNGYK5, #sm-install-library):has(.smi-ai-launcher:not([hidden]))::after {
     content: "";
     position: fixed;
     pointer-events: none;
@@ -6565,12 +6565,12 @@ body:has(#sm-support) .smi-ai-dialog :is(a, button):focus-visible { outline-colo
     border-top: 1px solid #dce0e4;
     z-index: 998;
   }
-  #ecwid_body:has(#sm-support) :is(.smi-ai-launcher, #tile-contacts-widget:has(.ins-contacts-widget__collapsed)) {
+  #ecwid_body:has(#sm-support, #tile-contact-us-ZNGYK5, #sm-install-library) :is(.smi-ai-launcher, #tile-contacts-widget:has(.ins-contacts-widget__collapsed)) {
     width: min(175px, calc(50% - 16px));
     bottom: calc(10px + env(safe-area-inset-bottom, 0px)) !important;
     z-index: 999;
   }
-  #ecwid_body:has(#sm-support) .smi-ai-launcher {
+  #ecwid_body:has(#sm-support, #tile-contact-us-ZNGYK5, #sm-install-library) .smi-ai-launcher {
     right: calc(50% + 4px);
     min-height: 48px;
     padding: 9px 4px;
@@ -6578,11 +6578,11 @@ body:has(#sm-support) .smi-ai-dialog :is(a, button):focus-visible { outline-colo
     font-size: 14px;
     box-shadow: none;
   }
-  #ecwid_body:has(#sm-support) #tile-contacts-widget:has(.ins-contacts-widget__collapsed) {
+  #ecwid_body:has(#sm-support, #tile-contact-us-ZNGYK5, #sm-install-library) #tile-contacts-widget:has(.ins-contacts-widget__collapsed) {
     left: calc(50% + 4px);
     right: auto;
   }
-  #ecwid_body:has(#sm-support) #tile-contacts-widget:has(.ins-contacts-widget__collapsed) .ins-contacts-widget__button {
+  #ecwid_body:has(#sm-support, #tile-contact-us-ZNGYK5, #sm-install-library) #tile-contacts-widget:has(.ins-contacts-widget__collapsed) .ins-contacts-widget__button {
     width: min(175px, calc(50vw - 16px));
     height: auto;
     min-height: 48px;
@@ -6593,13 +6593,197 @@ body:has(#sm-support) .smi-ai-dialog :is(a, button):focus-visible { outline-colo
 }
 /* The storefront hides both controls when the mobile menu or footer is visible. */
 @media (max-width: 1199px) {
-  html.sm-footer-in-view body:has(#sm-support)::after,
-  body:has(#sm-support):has(.ins-tile--header.ins-tile--open-menu)::after { display: none; }
+  html.sm-footer-in-view body:has(#sm-support, #tile-contact-us-ZNGYK5, #sm-install-library)::after,
+  body:has(#sm-support, #tile-contact-us-ZNGYK5, #sm-install-library):has(.ins-tile--header.ins-tile--open-menu)::after { display: none; }
 }
 @media (min-width: 1200px) and (max-width: 1319px) {
-  body:has(#sm-support) #ec-instantsite-website { padding-bottom: calc(68px + env(safe-area-inset-bottom, 0px)); }
+  body:has(#sm-support, #tile-contact-us-ZNGYK5, #sm-install-library) #ec-instantsite-website { padding-bottom: calc(68px + env(safe-area-inset-bottom, 0px)); }
 }
 @media (max-width: 365px) {
-  #ecwid_body:has(#sm-support) .smi-ai-launcher { font-size: 13px; }
-  #ecwid_body:has(#sm-support) .smi-ai-launcher svg { width: 17px; }
+  #ecwid_body:has(#sm-support, #tile-contact-us-ZNGYK5, #sm-install-library) .smi-ai-launcher { font-size: 13px; }
+  #ecwid_body:has(#sm-support, #tile-contact-us-ZNGYK5, #sm-install-library) .smi-ai-launcher svg { width: 17px; }
+}
+
+/* Contact and installation pages share the Support page's content width.
+   The outer tile IDs also work before Ecwid enhances each native form. */
+:is(#tile-contact-us-ZNGYK5, #tile-text-KxDxiG, #tile-custom-code-eQThJ5, #tile-contact-us-SndLp5) {
+  --help-width: 1120px;
+  --help-gutter: clamp(16px, 3vw, 32px);
+  background: #f5f6f7 !important;
+}
+@media (min-width: 1320px) and (max-width: 1539px) {
+  :is(#tile-contact-us-ZNGYK5, #tile-text-KxDxiG, #tile-custom-code-eQThJ5, #tile-contact-us-SndLp5) {
+    --help-width: min(1120px, calc(100vw - 326px));
+  }
+}
+:is(#tile-contact-us-ZNGYK5, #tile-text-KxDxiG, #tile-contact-us-SndLp5) .section__container {
+  padding-inline: var(--help-gutter) !important;
+  margin-block: 28px 52px !important;
+}
+:is(#tile-contact-us-ZNGYK5, #tile-text-KxDxiG, #tile-contact-us-SndLp5) .section__content {
+  max-width: var(--help-width) !important;
+  width: 100% !important;
+}
+#ecwid_body #tile-contact-us-ZNGYK5 .section__content > .section__grid {
+  grid-template-columns: minmax(0, 2fr) minmax(0, 3fr) !important;
+  gap: 20px !important;
+}
+#ecwid_body #tile-contact-us-ZNGYK5 .order-1,
+#ecwid_body #tile-contact-us-ZNGYK5 .order-1 > .section__grid { display: contents !important; }
+#ecwid_body #tile-contact-us-ZNGYK5 .order-1 > .section__grid > * { grid-column: 1 !important; }
+#ecwid_body #tile-contact-us-ZNGYK5 .section__content > .section__grid > .order-2 {
+  grid-column: 2 !important;
+  grid-row: 2 / span 2;
+}
+#ecwid_body #tile-contact-us-ZNGYK5 .order-1 > .section__grid > div:has(> h1) {
+  grid-column: 1 / -1 !important;
+  background:
+    linear-gradient(90deg, #10161c 27%, #10161cea 37%, #10161c35 65%, transparent),
+    url("./images/branding/support-driver.webp") right 34% / 66% auto no-repeat, #10161c;
+  border-radius: 24px;
+  padding: clamp(28px, 3.2vw, 46px);
+  text-align: left;
+}
+#ecwid_body #tile-contact-us-ZNGYK5 .order-1 .section__grid > div:has(> h1) > .sm-contact-eyebrow,
+#ecwid_body #tile-contact-us-ZNGYK5 .order-1 .section__grid > div:has(> h1)::before {
+  color: white !important;
+  font-size: 13px !important;
+  font-weight: 600;
+  text-transform: none !important;
+  letter-spacing: .01em;
+  text-align: left !important;
+  padding-left: 18px;
+  background: radial-gradient(circle at 4px 50%, #ff642d 3.5px, transparent 4.5px);
+  margin: 0 0 14px !important;
+}
+#ecwid_body #tile-contact-us-ZNGYK5 .order-1 h1 {
+  margin: 0 !important;
+  max-width: 6.9em;
+  font-size: clamp(42px, 4.3vw, 62px) !important;
+  line-height: 1.04 !important;
+  letter-spacing: -.045em !important;
+  font-weight: 700 !important;
+  color: white !important;
+  text-align: left !important;
+  text-wrap: wrap;
+}
+#ecwid_body #tile-contact-us-ZNGYK5 .order-1 .section__grid > div:has(a, .sm-contact-phone) {
+  padding: 24px;
+  background: white;
+  border: 1px solid #dce0e4;
+  border-radius: 18px;
+}
+#ecwid_body #tile-contact-us-ZNGYK5 .order-1 .section__grid > div > p p:not(:has(> strong:only-child)) {
+  color: #505b65 !important;
+  text-align: left !important;
+}
+#ecwid_body #tile-contact-us-ZNGYK5 .order-1 p:has(> strong:only-child),
+#ecwid_body #tile-contact-us-ZNGYK5 .order-1 p:has(> strong:only-child) + p {
+  padding-inline: 0;
+  background: transparent;
+  border: none;
+  border-radius: 0;
+}
+#ecwid_body #tile-contact-us-ZNGYK5 .order-1 p:has(> strong:only-child) {
+  color: #191f25 !important;
+  border-top: 1px solid #dce0e4;
+  margin-top: 18px !important;
+}
+#ecwid_body #tile-contact-us-ZNGYK5 .order-1 p:has(> strong:only-child) + p { padding-bottom: 0; }
+#ecwid_body #tile-contact-us-ZNGYK5 .sm-contact-phone summary:focus-visible { outline-color: #30495f; }
+
+/* Recolor only the embedded Contact assistant. The floating buttons remain shared. */
+#tile-contact-us-ZNGYK5 #smi-ai-contact-card #contact-ai-option-a.design-a {
+  --forest: #30495f;
+  background: #e6edf3;
+  border-color: #cbd9e5;
+  border-radius: 18px;
+  padding: 22px;
+}
+#smi-ai-contact-card #contact-ai-option-a.design-a .widget-head h2 { color: #191f25; }
+#tile-contact-us-ZNGYK5 #smi-ai-contact-card #contact-ai-option-a .widget-icon { background: white; }
+#tile-contact-us-ZNGYK5 #smi-ai-contact-card #contact-ai-option-a :is(.subtitle, .eyebrow, .pause, .widget-foot) { color: #455b70; }
+#tile-contact-us-ZNGYK5 #smi-ai-contact-card #contact-ai-option-a .bubble {
+  height: auto;
+  min-height: 108px;
+  border-color: #cbd9e5;
+  color: #213649;
+}
+#tile-contact-us-ZNGYK5 #smi-ai-contact-card #contact-ai-option-a .dot:not([aria-pressed=true])::after { background: #869bae; }
+#tile-contact-us-ZNGYK5 #smi-ai-contact-card #contact-ai-option-a .open-chat:hover { background: #22394d; }
+#tile-contact-us-ZNGYK5 #smi-ai-contact-card #contact-ai-option-a .pause:hover { background: #d3e1ec; }
+#tile-contact-us-ZNGYK5 #smi-ai-contact-card #contact-ai-option-a button:focus-visible { outline-color: #30495f; }
+
+/* Preserve native labels, validation, notes and submission. */
+:is(#tile-contact-us-ZNGYK5, #tile-contact-us-SndLp5) form {
+  border: 1px solid #dce0e4;
+  border-radius: 18px;
+  color: #191f25;
+  background: white;
+}
+#ecwid_body :is(#tile-contact-us-ZNGYK5, #tile-contact-us-SndLp5) form:has(#contact-us-ZNGYK5-message, #contact-us-SndLp5-message) :is(input[id^="contact-us-"], textarea) {
+  border: 1px solid #cbd1d7 !important;
+  border-radius: 10px !important;
+  padding: 12px !important;
+  background: white !important;
+  color: #191f25 !important;
+  font-style: normal !important;
+  font-size: 16px !important;
+  line-height: 1.45 !important;
+}
+#ecwid_body :is(#tile-contact-us-ZNGYK5, #tile-contact-us-SndLp5) form:has(#contact-us-ZNGYK5-message, #contact-us-SndLp5-message) :is(input, textarea)::placeholder {
+  color: #626c76 !important;
+  font-style: normal !important;
+}
+#ecwid_body :is(#tile-contact-us-ZNGYK5, #tile-contact-us-SndLp5) form:has(#contact-us-ZNGYK5-message, #contact-us-SndLp5-message) :is(input, textarea, button):focus-visible {
+  outline: 2px solid #30495f !important;
+  outline-offset: 3px !important;
+}
+#ecwid_body :is(#contact-us-ZNGYK5-submit-button, #contact-us-SndLp5-submit-button).section__button {
+  background: #242a30 !important;
+  border-radius: 10px !important;
+  color: white !important;
+}
+#ecwid_body :is(#contact-us-ZNGYK5-submit-button, #contact-us-SndLp5-submit-button).section__button:hover { background: #39434d !important; }
+#ecwid_body #tile-contact-us-ZNGYK5 .sm-contact-form-heading h2 { font-size: 24px !important; letter-spacing: -.035em; }
+#tile-contact-us-ZNGYK5 #contact-us-ZNGYK5-message ~ div.mt-2 {
+  background: #f5f6f7;
+  border-color: #e1e5e9;
+  color: #545e68;
+}
+#tile-contact-us-ZNGYK5 #contact-us-ZNGYK5-message ~ div.mt-2 p:first-child { color: #242a30; }
+#ecwid_body #tile-contact-us-ZNGYK5 form:has(#contact-us-ZNGYK5-message) [data-sm-contact-actions] { margin-top: 6px !important; }
+#ecwid_body :is(#tile-contact-us-ZNGYK5, #tile-contact-us-SndLp5) form:has(#contact-us-ZNGYK5-message, #contact-us-SndLp5-message) :is(input, textarea):is(:user-invalid, [aria-invalid=true]) {
+  border-color: #b84236 !important;
+}
+@media (min-width: 941px) {
+  #ecwid_body #tile-contact-us-ZNGYK5 form:has(#contact-us-ZNGYK5-message) textarea:not([hidden]) { min-height: 184px !important; }
+}
+@media (max-width: 940px) {
+  #ecwid_body #tile-contact-us-ZNGYK5 .section__content > .section__grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr) !important; }
+  #ecwid_body #tile-contact-us-ZNGYK5 .sm-contact-form-heading h2 { font-size: 20px !important; }
+  #tile-contact-us-ZNGYK5 #smi-ai-contact-card #contact-ai-option-a.design-a { padding: 16px; }
+}
+@media (max-width: 760px) {
+  :is(#tile-contact-us-ZNGYK5, #tile-text-KxDxiG, #tile-contact-us-SndLp5) .section__container { margin-block: 16px 32px !important; }
+  #ecwid_body #tile-contact-us-ZNGYK5 .section__content > .section__grid {
+    grid-template-columns: minmax(0, 1fr) !important;
+    gap: 14px !important;
+    reading-flow: grid-rows;
+  }
+  #ecwid_body #tile-contact-us-ZNGYK5 .section__content > .section__grid > .order-2 {
+    grid-column: 1 !important;
+    grid-row: 3;
+  }
+  #ecwid_body #tile-contact-us-ZNGYK5 .order-1 > .section__grid > div:has(> h1) {
+    padding: 26px 20px;
+    border-radius: 18px;
+    background-size: 100% 100%, cover;
+    background-position: center, right 35%;
+    background-image: linear-gradient(90deg, #10161cf2 5%, #10161caa 54%, #10161c20), url("./images/branding/support-driver.webp");
+  }
+  #ecwid_body #tile-contact-us-ZNGYK5 .order-1 h1 { font-size: clamp(32px, 8vw, 42px) !important; }
+  #ecwid_body #tile-contact-us-ZNGYK5 .order-1 .section__grid > div:has(a, .sm-contact-phone) { padding: 16px; }
+  #ecwid_body #tile-contact-us-ZNGYK5 form.sm-contact-form .sm-contact-form-heading { flex-wrap: wrap; gap: 4px; }
+  #ecwid_body #tile-contact-us-ZNGYK5 .sm-contact-form-heading h2 { font-size: 18px !important; }
 }
