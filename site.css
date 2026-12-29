@@ -3991,13 +3991,6 @@ html.sm-contact-loading #tile-contact-us-ZNGYK5 .order-1 > .section__grid:has(a[
   white-space: normal !important;
 }
 
-/* Match the homepage support label, including its decorative green pulse. */
-#sm-support .sh-hero .sh-eyebrow{display:flex;align-items:center;justify-content:center;gap:10px;text-transform:none;letter-spacing:.2px;font-size:18px;font-weight:700;line-height:1.4;color:#222;margin:0 0 12px}
-#sm-support .sh-hero .sh-eyebrow::before{content:'';display:inline-block;flex:0 0 8px;width:8px;height:8px;border-radius:50%;background:#35a66b;box-shadow:0 0 0 3px #35a66b16;animation:sh-support-pulse 3.6s ease-in-out infinite}
-@keyframes sh-support-pulse{0%,100%{opacity:1;box-shadow:0 0 0 3px #35a66b16}50%{opacity:.6;box-shadow:0 0 0 6px #35a66b06}}
-@media(max-width:619px){#sm-support .sh-hero .sh-eyebrow{font-size:16px}}
-@media(prefers-reduced-motion:reduce){#sm-support .sh-hero .sh-eyebrow::before{animation:none}}
-
 /* Conversion parts guide: model cards and separate year groups. */
 #sm-support .sh-body .sh-conversion-notes {
   margin: 28px 0 34px;
@@ -4575,7 +4568,6 @@ html.sm-product-options-active .sm-po-hub-size-confirmation .form-control__radio
 
 /* Shared support signal: blink the center, then expand the halo. */
 #smi-home-support .smi-dot,
-#sm-support .sh-hero .sh-eyebrow::before,
 .ins-header__cta a.ins-control[href="/support"]::before {
   animation: sm-support-signal 2.2s ease-out infinite !important;
 }
@@ -4623,7 +4615,6 @@ html.sm-product-options-active .sm-po-hub-size-confirmation .form-control__radio
 .ins-header__cta a.ins-control[href="/support"]:focus-visible { outline: 2px solid #65d58d; outline-offset: 4px; }
 @media (prefers-reduced-motion: reduce) {
   #smi-home-support .smi-dot,
-  #sm-support .sh-hero .sh-eyebrow::before,
   .ins-header__cta a.ins-control[href="/support"]::before {
     animation: none !important;
     opacity: 1;
@@ -6270,4 +6261,354 @@ html body #sm-fit-checker.sm-fit--card .sm-fit__heading h3{letter-spacing:-.032e
  #ec-instantsite .sku-acm[role="note"] {grid-template-columns:56px minmax(0,1fr);gap:12px!important}
  #ec-instantsite .sku-acm[role="note"] a {grid-column:1/-1;justify-self:stretch}
  #ec-instantsite .sku-acm .sku-acm-copy {font-size:14px!important}
+}
+
+/* Support library. The published section has inline base rules and the hub
+   inserts search styles on each route. Keep this palette scoped to both. */
+#ecwid_body #sm-support {
+  --sh-ink: #191f25;
+  --sh-muted: #545e68;
+  --sh-line: #dce0e4;
+  --sh-soft: #f1f3f5;
+  --sh-green: #303840; /* Legacy link token in the Ecwid section */
+  --sh-orange: #cd4616;
+  --sh-action: #242a30;
+  --sh-focus: #606970;
+  background: #f5f6f7;
+  padding-block: 28px 56px;
+}
+#ecwid_body #sm-support .sh-hero {
+  text-align: left;
+  padding: clamp(32px, 3.5vw, 48px);
+  border-radius: 24px;
+  background:
+    linear-gradient(90deg, #10161c 32%, #10161ce6 40%, #10161c45 62%, #10161c0a 90%),
+    url("./images/branding/support-driver.webp") right 41% / 69% auto no-repeat, #10161c;
+  margin-bottom: 20px;
+}
+#ecwid_body #sm-support .sh-hero .sh-eyebrow {
+  display: flex;
+  justify-content: flex-start;
+  gap: 10px;
+  color: #f1f3f5;
+  font-size: 13px;
+  line-height: 1.4;
+  font-weight: 600;
+  text-transform: none;
+  letter-spacing: .01em;
+  margin-bottom: 16px;
+}
+#ecwid_body #sm-support .sh-hero .sh-eyebrow::before {
+  background: #ff642d;
+  width: 8px;
+  height: 8px;
+  box-shadow: none;
+  animation: none !important;
+}
+#ecwid_body #sm-support .sh-hero h1 {
+  color: white;
+  font-size: clamp(46px, 4.8vw, 66px);
+  line-height: 1.02;
+  letter-spacing: -.05em;
+  margin-bottom: 16px;
+}
+#ecwid_body #sm-support .sh-lead {
+  color: #e0e4e8;
+  margin: 0 0 24px;
+  max-width: 430px;
+  font-size: 17px;
+  line-height: 1.5;
+  text-wrap: balance;
+}
+#ecwid_body #sm-support .sh-hero :is(.sh-search-box, .sh-search) {
+  max-width: 570px;
+  margin: 0;
+}
+#ecwid_body #sm-support .sh-search {
+  border-color: #bac1c9;
+  box-shadow: none;
+  border-radius: 14px;
+  padding-block: 7px;
+}
+#ecwid_body #sm-support .sh-search > svg,
+#ecwid_body #sm-support .sh-search input::placeholder { color: #616b76; opacity: 1; }
+#ecwid_body #sm-support .sh-search button {
+  min-height: 46px;
+  padding: 10px 23px;
+  font-size: 15px;
+  border-radius: 9px;
+}
+#ecwid_body #sm-support .sh-suggestions {
+  justify-content: flex-start;
+  align-items: center;
+  color: #c9cfd6;
+  font-size: 13px;
+  margin-top: 14px;
+}
+#ecwid_body #sm-support .sh-suggestions button {
+  font-size: inherit;
+  color: white;
+  min-height: 26px;
+  border-color: #919ca6;
+}
+#ecwid_body #sm-support .sh-suggestions button:hover { border-color: white; }
+#ecwid_body #sm-support :is(a, button, input, summary, [data-focus]):focus-visible {
+  outline-color: var(--sh-focus);
+}
+#ecwid_body #sm-support .sh-search input { outline: none; }
+#ecwid_body #sm-support .sh-search:focus-within {
+  border-color: var(--sh-focus);
+  box-shadow: 0 0 0 3px var(--sh-focus);
+}
+#ecwid_body #sm-support .sh-hero .sh-search:focus-within {
+  box-shadow: 0 0 0 2px #191f25, 0 0 0 5px white;
+}
+#ecwid_body #sm-support .sh-suggestions button:focus-visible { outline-color: white; }
+#ecwid_body #sm-support .sh-search button:focus-visible { outline-offset: 1px; }
+#ecwid_body #sm-support .sh-wrap .sh-live-results {
+  border-color: var(--sh-line);
+  box-shadow: 0 14px 34px #141a2129;
+}
+#ecwid_body #sm-support .sh-mobile-dialog :is(.sh-live-link, .sh-live-all) { padding-inline: 10px; }
+#ecwid_body #sm-support :is(.sh-live-link, .sh-mobile-dialog, .sh-live-all, .sh-mobile-close) {
+  color: var(--sh-ink);
+  border-color: var(--sh-line);
+  overflow-wrap: anywhere;
+}
+#ecwid_body #sm-support :is(.sh-mobile-close, .sh-live-link:hover, .sh-live-link:focus-visible) {
+  background: var(--sh-soft);
+}
+#ecwid_body #sm-support :is(.sh-live-link, .sh-live-all, .sh-filter):focus-visible { outline-offset: -3px; }
+#ecwid_body #sm-support :is(.sh-live-heading, .sh-live-link small, .sh-live-link > svg, .sh-live-empty,
+  .sh-result small, .sh-featured-link > svg, .sh-arrow, [data-loading]) { color: var(--sh-muted); }
+
+/* Keep the injected assistant card and all three quick links in document order. */
+#sm-support #smi-ai-support-card {
+  --sh-chat: #30495f;
+  border: 1px solid #cbd8e3;
+  border-radius: 18px;
+  background: #e6edf3;
+  margin-bottom: 16px;
+  padding: 22px 26px;
+}
+#sm-support #smi-ai-support-card h2 { color: var(--sh-ink); letter-spacing: -.03em; }
+#sm-support #smi-ai-support-card p { color: var(--sh-muted); }
+#sm-support #smi-ai-support-card .smi-ai-card-icon {
+  background: white;
+  color: var(--sh-chat);
+}
+#sm-support #smi-ai-support-card .smi-ai-open {
+  background: var(--sh-chat);
+  border-color: var(--sh-chat);
+}
+#sm-support #smi-ai-support-card .smi-ai-open:hover { background: #203547; }
+#ecwid_body #sm-support :is(.sh-search button, .sh-button, .sh-filter[aria-current=true]) {
+  background: var(--sh-action);
+  border-color: var(--sh-action);
+  color: white;
+}
+#ecwid_body #sm-support :is(.sh-search button, .sh-button, .sh-filter[aria-current=true]):hover {
+  background: #41464b;
+}
+#ecwid_body #sm-support .sh-quick {
+  margin: 0 0 40px;
+  border: none;
+  padding: 12px 0;
+  gap: 0;
+}
+#ecwid_body #sm-support .sh-quick a { padding: 8px 22px; }
+#ecwid_body #sm-support .sh-quick .sh-icon { background: #e6e9ed; color: var(--sh-action); border-radius: 12px; }
+#ecwid_body #sm-support .sh-quick strong { font-size: 15px; }
+#ecwid_body #sm-support :is(.sh-arrow, .sh-button) { flex-shrink: 0; }
+#ecwid_body #sm-support .sh-filter[aria-current=true]:focus-visible { outline-color: white; outline-offset: -5px; }
+#ecwid_body #sm-support :is(.sh-quick a:hover strong, .sh-featured-link:hover strong,
+  .sh-result:hover h2, .sh-related a:hover, .sh-live-all, .sh-empty a:not(.sh-button), [data-loading] a) {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+#ecwid_body #sm-support .sh-section-head h2 {
+  font-size: clamp(24px, 2.3vw, 32px);
+  letter-spacing: -.04em;
+}
+#ecwid_body #sm-support .sh-category {
+  border-radius: 18px;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+#ecwid_body #sm-support .sh-category-top { margin-bottom: 19px; }
+#ecwid_body #sm-support .sh-category-top svg {
+  width: 44px;
+  height: 44px;
+  padding: 11px;
+  border-radius: 12px;
+  background: var(--sh-soft);
+}
+#ecwid_body #sm-support .sh-category h3 { font-size: 19px; letter-spacing: -.03em; }
+#ecwid_body #sm-support .sh-category p { font-size: 14px; }
+#ecwid_body #sm-support .sh-category-footer { font-size: 13px; gap: 4px; }
+#ecwid_body #sm-support .sh-category.sh-resource { background: var(--sh-action); border-color: var(--sh-action); color: white; }
+#ecwid_body #sm-support .sh-resource :is(p, .sh-category-top span) { color: #d7dce2; }
+#ecwid_body #sm-support .sh-resource .sh-category-top svg { background: #ffffff1a; }
+#ecwid_body #sm-support .sh-resource .sh-category-footer span { color: #ff8558; }
+#ecwid_body #sm-support .sh-category:hover { border-color: #7e8994; box-shadow: 0 5px 16px #171b200a; }
+#ecwid_body #sm-support .sh-featured {
+  background: white;
+  border: 1px solid var(--sh-line);
+  border-radius: 20px;
+}
+#ecwid_body #sm-support .sh-featured-link { border-color: var(--sh-line); }
+#ecwid_body #sm-support .sh-contact { padding-bottom: 0; }
+#ecwid_body #sm-support :is(.sh-reading, .sh-list-layout, .sh-compact) { overflow-wrap: anywhere; }
+#ecwid_body #sm-support .sh-compact { padding-top: 0; }
+#ecwid_body #sm-support :is(.sh-crumb, .sh-related, .sh-empty, .sh-filter:not([aria-current=true]):hover) { background: white; }
+#ecwid_body #sm-support :is(.sh-crumb a, .sh-body a, .sh-filter) { color: var(--sh-action); }
+#ecwid_body #sm-support mark { background: #ffe3d5; }
+#ecwid_body #sm-support .sh-body blockquote { background: white; }
+#ecwid_body #sm-support .sh-vehicle > summary { background: white; }
+#ecwid_body #sm-support .sh-vehicle > summary::after { border-color: var(--sh-muted); }
+#ecwid_body #sm-support .sh-vehicle[open] > summary,
+#ecwid_body #sm-support .sh-vehicle > summary:hover { background: #e7ebef; border-color: var(--sh-line); }
+#ecwid_body #sm-support :is(.sh-vehicle, .sh-vehicle-year, .sh-conversion-notes) { border-color: var(--sh-line); }
+#ecwid_body #sm-support .sh-vehicle[open] { border-color: #939ca5; }
+#ecwid_body #sm-support .sh-conversion-notes { background: white; }
+#ecwid_body #sm-support .sh-vehicle-name { color: var(--sh-ink); }
+#ecwid_body #sm-support .sh-vehicle-years,
+#ecwid_body #sm-support .sh-vehicle-year li::marker { color: var(--sh-muted); }
+
+/* These storefront controls are outside the Support section. */
+body:has(#sm-support) .smi-ai-dialog { border-color: #dce0e4; background: #f5f6f7; color: #191f25; }
+body:has(#sm-support) .smi-ai-dialog::backdrop { background: #191f2540; }
+body:has(#sm-support) .smi-ai-dialog :is(.smi-ai-dialog-bar, .smi-ai-recovery) { border-color: #dce0e4; }
+body:has(#sm-support) .smi-ai-dialog :is(a, button) { color: #242a30; border-color: #cdd3d9; }
+body:has(#sm-support) .smi-ai-dialog-links a { background: #f1f3f5; }
+body:has(#sm-support) .smi-ai-dialog :is(a, button):hover { background: #e6e9ed; }
+body:has(#sm-support) .smi-ai-dialog :is(a, button):focus-visible { outline-color: #606970; }
+body:has(#sm-support) .ins-header__cta a.ins-control[href="/support"]::before {
+  background: #ff7947;
+  animation: none !important;
+}
+body:has(#sm-support) .ins-header__cta a.ins-control[href="/support"]:focus-visible { outline-color: white; }
+body:has(#sm-support) .ins-tile--announcement-bar {
+  --background-color: #30363b;
+  --text-color: #f4f5f6;
+}
+@media (max-width: 950px) {
+  #ecwid_body #sm-support .sh-quick a { padding: 6px 10px; gap: 9px; }
+  #ecwid_body #sm-support .sh-quick strong { font-size: 14px; }
+  #ecwid_body #sm-support .sh-hero {
+    background-size: cover, cover, max(78%, 610px) auto;
+    background-position: center, center, calc(50% + 145px) 40%;
+    background-image: linear-gradient(0deg, #10161c88, transparent 40%), linear-gradient(90deg, #10161c 30%, #10161cd4 51%, #10161c40 85%), url("./images/branding/support-driver.webp");
+  }
+}
+@media (max-width: 619px) {
+  #ecwid_body #sm-support { padding: 16px 16px 36px; }
+  #ecwid_body #sm-support .sh-hero {
+    padding: 22px 18px 16px;
+    margin-bottom: 12px;
+    border-radius: 18px;
+    background:
+      linear-gradient(0deg, #10161c 0%, #10161c 51%, #10161c88 65%, #10161c00 88%),
+      linear-gradient(90deg, #10161c 46%, #10161cbd 59%, #10161c0d 95%),
+      /* Start the photo at 45% of the banner so the driver sits beside the title. */
+      url("./images/branding/support-driver.webp") 300% top / 85% auto no-repeat, #10161c;
+  }
+  #ecwid_body #sm-support .sh-hero h1 { font-size: clamp(32px, 9vw, 45px); margin-bottom: 12px; }
+  #ecwid_body #sm-support .sh-hero .sh-eyebrow { font-size: 12px; margin-bottom: 14px; }
+  #ecwid_body #sm-support .sh-lead { font-size: 14px; text-wrap: pretty; margin-bottom: 18px; }
+  #ecwid_body #sm-support .sh-search { padding: 6px 6px 6px 10px; gap: 7px; }
+  #ecwid_body #sm-support .sh-search input { text-overflow: ellipsis; }
+  #ecwid_body #sm-support .sh-search button { padding: 9px 13px; font-size: 13px; min-height: 44px; }
+  #ecwid_body #sm-support .sh-suggestions { gap: 2px 10px; margin-top: 10px; font-size: 12px; justify-content: space-between; }
+  #ecwid_body #sm-support .sh-suggestions > span { width: 100%; }
+  #sm-support #smi-ai-support-card { padding: 14px; gap: 10px; border-radius: 16px; margin-bottom: 10px; flex-wrap: wrap; }
+  #sm-support #smi-ai-support-card .smi-ai-card-copy { min-width: 0; }
+  #sm-support #smi-ai-support-card h2 { font-size: 17px; }
+  #sm-support #smi-ai-support-card p { font-size: 13px; }
+  #sm-support #smi-ai-support-card .smi-ai-open { width: 100%; }
+  #ecwid_body #sm-support .sh-quick { padding-block: 8px; margin-bottom: 18px; }
+  #ecwid_body #sm-support .sh-quick a { padding: 0 5px; gap: 6px; }
+  #ecwid_body #sm-support .sh-quick strong { font-size: 12px; text-wrap: balance; }
+  #ecwid_body #sm-support .sh-category { border-radius: 15px; padding: 16px clamp(10px, 3.3vw, 14px); }
+  #ecwid_body #sm-support .sh-category h3 { font-size: clamp(14px, 4.25vw, 16px); line-height: 1.3; }
+  #ecwid_body #sm-support .sh-category p { font-size: 13px; }
+  #ecwid_body #sm-support .sh-category-top { margin-bottom: 14px; align-items: center; }
+  #ecwid_body #sm-support .sh-category-top svg { width: 36px; height: 36px; padding: 8px; }
+  #ecwid_body #sm-support .sh-category-footer { font-size: 12px; }
+  #ecwid_body #sm-support .sh-featured { padding: 20px 16px; }
+}
+@media (max-width: 359px) {
+  #ecwid_body #sm-support .sh-hero { padding-inline: 14px; }
+  #ecwid_body #sm-support .sh-suggestions { font-size: 11px; column-gap: 6px; }
+  #ecwid_body #sm-support .sh-quick strong { font-size: 11px; }
+  #sm-support #smi-ai-support-card .smi-ai-card-icon { align-self: flex-start; width: 30px; height: 30px; }
+  #sm-support #smi-ai-support-card h2 { font-size: 15px; }
+  #ecwid_body #sm-support .sh-category-footer { font-size: 11px; }
+}
+
+@media (min-width: 1320px) and (max-width: 1539px) {
+  #ecwid_body #sm-support .sh-wrap { max-width: min(1120px, calc(100vw - 326px)); }
+  #ecwid_body:has(#sm-support) .smi-ai-launcher,
+  #ecwid_body:has(#sm-support) #tile-contacts-widget:has(.ins-contacts-widget__collapsed) .ins-contacts-widget__button {
+    width: 143px;
+    min-height: 48px;
+    padding: 9px 4px;
+    gap: 5px;
+    font-size: 13px;
+  }
+  #ecwid_body:has(#sm-support) .smi-ai-launcher,
+  #ecwid_body:has(#sm-support) #tile-contacts-widget:has(.ins-contacts-widget__collapsed) { right: 12px; }
+}
+
+/* The shared widgets own their colors. Keep the actions in their native
+   tab order and fit them in one row when there is no right gutter. */
+@media (max-width: 1319px) {
+  html:has(#sm-support) { scroll-padding-bottom: calc(80px + env(safe-area-inset-bottom, 0px)); }
+  body:has(#sm-support .sh-wrap):has(.smi-ai-launcher:not([hidden]))::after {
+    content: "";
+    position: fixed;
+    pointer-events: none;
+    inset: auto 0 0;
+    height: calc(68px + env(safe-area-inset-bottom, 0px));
+    background: white;
+    border-top: 1px solid #dce0e4;
+    z-index: 998;
+  }
+  #ecwid_body:has(#sm-support) :is(.smi-ai-launcher, #tile-contacts-widget:has(.ins-contacts-widget__collapsed)) {
+    width: min(175px, calc(50% - 16px));
+    bottom: calc(10px + env(safe-area-inset-bottom, 0px)) !important;
+    z-index: 999;
+  }
+  #ecwid_body:has(#sm-support) .smi-ai-launcher {
+    right: calc(50% + 4px);
+    min-height: 48px;
+    padding: 9px 4px;
+    gap: 5px;
+    font-size: 14px;
+    box-shadow: none;
+  }
+  #ecwid_body:has(#sm-support) #tile-contacts-widget:has(.ins-contacts-widget__collapsed) {
+    left: calc(50% + 4px);
+    right: auto;
+  }
+  #ecwid_body:has(#sm-support) #tile-contacts-widget:has(.ins-contacts-widget__collapsed) .ins-contacts-widget__button {
+    width: min(175px, calc(50vw - 16px));
+    height: auto;
+    min-height: 48px;
+    padding: 9px 4px;
+    font-size: 14px;
+    box-shadow: none;
+  }
+}
+/* The storefront hides both controls when the mobile menu or footer is visible. */
+@media (max-width: 1199px) {
+  html.sm-footer-in-view body:has(#sm-support)::after,
+  body:has(#sm-support):has(.ins-tile--header.ins-tile--open-menu)::after { display: none; }
+}
+@media (min-width: 1200px) and (max-width: 1319px) {
+  body:has(#sm-support) #ec-instantsite-website { padding-bottom: calc(68px + env(safe-area-inset-bottom, 0px)); }
+}
+@media (max-width: 365px) {
+  #ecwid_body:has(#sm-support) .smi-ai-launcher { font-size: 13px; }
+  #ecwid_body:has(#sm-support) .smi-ai-launcher svg { width: 17px; }
 }
