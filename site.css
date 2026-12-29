@@ -6282,8 +6282,8 @@ html body #sm-fit-checker.sm-fit--card .sm-fit__heading h3{letter-spacing:-.032e
   padding: clamp(32px, 3.5vw, 48px);
   border-radius: 24px;
   background:
-    linear-gradient(90deg, #10161c 21%, #10161cf5 34%, #10161c99 55%, #10161c0a 90%),
-    url("./images/branding/ford-grille.jpg") right 49% / 80% auto no-repeat, #10161c;
+    linear-gradient(90deg, #10161c 32%, #10161ce6 40%, #10161c45 62%, #10161c0a 90%),
+    url("./images/branding/support-driver.webp") right 41% / 69% auto no-repeat, #10161c;
   margin-bottom: 20px;
 }
 #ecwid_body #sm-support .sh-hero .sh-eyebrow {
@@ -6384,25 +6384,30 @@ html body #sm-fit-checker.sm-fit--card .sm-fit__heading h3{letter-spacing:-.032e
 
 /* Keep the injected assistant card and all three quick links in document order. */
 #sm-support #smi-ai-support-card {
-  border: 1px solid var(--sh-line);
+  --sh-chat: #30495f;
+  border: 1px solid #cbd8e3;
   border-radius: 18px;
-  background: white;
+  background: #e6edf3;
   margin-bottom: 16px;
   padding: 22px 26px;
 }
 #sm-support #smi-ai-support-card h2 { color: var(--sh-ink); letter-spacing: -.03em; }
 #sm-support #smi-ai-support-card p { color: var(--sh-muted); }
-#ecwid_body #sm-support :is(.smi-ai-card-icon, .sh-quick .sh-icon) {
-  background: var(--sh-soft);
-  color: var(--sh-action);
-  border-radius: 12px;
+#sm-support #smi-ai-support-card .smi-ai-card-icon {
+  background: white;
+  color: var(--sh-chat);
 }
-#ecwid_body #sm-support :is(.sh-search button, .sh-button, .smi-ai-open, .sh-filter[aria-current=true]) {
+#sm-support #smi-ai-support-card .smi-ai-open {
+  background: var(--sh-chat);
+  border-color: var(--sh-chat);
+}
+#sm-support #smi-ai-support-card .smi-ai-open:hover { background: #203547; }
+#ecwid_body #sm-support :is(.sh-search button, .sh-button, .sh-filter[aria-current=true]) {
   background: var(--sh-action);
   border-color: var(--sh-action);
   color: white;
 }
-#ecwid_body #sm-support :is(.sh-search button, .sh-button, .smi-ai-open, .sh-filter[aria-current=true]):hover {
+#ecwid_body #sm-support :is(.sh-search button, .sh-button, .sh-filter[aria-current=true]):hover {
   background: #41464b;
 }
 #ecwid_body #sm-support .sh-quick {
@@ -6412,7 +6417,7 @@ html body #sm-fit-checker.sm-fit--card .sm-fit__heading h3{letter-spacing:-.032e
   gap: 0;
 }
 #ecwid_body #sm-support .sh-quick a { padding: 8px 22px; }
-#ecwid_body #sm-support .sh-quick .sh-icon { background: #e6e9ed; }
+#ecwid_body #sm-support .sh-quick .sh-icon { background: #e6e9ed; color: var(--sh-action); border-radius: 12px; }
 #ecwid_body #sm-support .sh-quick strong { font-size: 15px; }
 #ecwid_body #sm-support :is(.sh-arrow, .sh-button) { flex-shrink: 0; }
 #ecwid_body #sm-support .sh-filter[aria-current=true]:focus-visible { outline-color: white; outline-offset: -5px; }
@@ -6491,9 +6496,9 @@ body:has(#sm-support) .ins-tile--announcement-bar {
   #ecwid_body #sm-support .sh-quick a { padding: 6px 10px; gap: 9px; }
   #ecwid_body #sm-support .sh-quick strong { font-size: 14px; }
   #ecwid_body #sm-support .sh-hero {
-    background-size: cover, cover;
-    background-position: center, 30% 50%;
-    background-image: linear-gradient(90deg, #10161cf7, #10161cc9 48%, #10161c40), url("./images/branding/ford-grille.jpg");
+    background-size: cover, cover, max(78%, 610px) auto;
+    background-position: center, center, calc(50% + 145px) 40%;
+    background-image: linear-gradient(0deg, #10161c88, transparent 40%), linear-gradient(90deg, #10161c 30%, #10161cd4 51%, #10161c40 85%), url("./images/branding/support-driver.webp");
   }
 }
 @media (max-width: 619px) {
@@ -6503,9 +6508,10 @@ body:has(#sm-support) .ins-tile--announcement-bar {
     margin-bottom: 12px;
     border-radius: 18px;
     background:
-      linear-gradient(0deg, #10161c 0%, #10161c 40%, #10161c00 90%),
-      linear-gradient(90deg, #10161cf2, #10161cbb 54%, #10161c22),
-      url("./images/branding/ford-grille.jpg") 50% top / max(130%, 490px) auto no-repeat, #10161c;
+      linear-gradient(0deg, #10161c 0%, #10161c 51%, #10161c88 65%, #10161c00 88%),
+      linear-gradient(90deg, #10161c 46%, #10161cbd 59%, #10161c0d 95%),
+      /* Start the photo at 45% of the banner so the driver sits beside the title. */
+      url("./images/branding/support-driver.webp") 300% top / 85% auto no-repeat, #10161c;
   }
   #ecwid_body #sm-support .sh-hero h1 { font-size: clamp(32px, 9vw, 45px); margin-bottom: 12px; }
   #ecwid_body #sm-support .sh-hero .sh-eyebrow { font-size: 12px; margin-bottom: 14px; }
@@ -6554,8 +6560,8 @@ body:has(#sm-support) .ins-tile--announcement-bar {
   #ecwid_body:has(#sm-support) #tile-contacts-widget:has(.ins-contacts-widget__collapsed) { right: 12px; }
 }
 
-/* Leave the two floating actions in their original tab order. Use a single
-   row where the page lacks room for both controls in the right gutter. */
+/* The shared widgets own their colors. Keep the actions in their native
+   tab order and fit them in one row when there is no right gutter. */
 @media (max-width: 1319px) {
   html:has(#sm-support) { scroll-padding-bottom: calc(80px + env(safe-area-inset-bottom, 0px)); }
   body:has(#sm-support .sh-wrap):has(.smi-ai-launcher:not([hidden]))::after {
