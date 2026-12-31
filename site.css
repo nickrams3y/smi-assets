@@ -6521,69 +6521,6 @@ body:has(#sm-support) .smi-ai-dialog :is(a, button):focus-visible { outline-colo
 
 @media (min-width: 1320px) and (max-width: 1539px) {
   #ecwid_body #sm-support .sh-wrap { max-width: min(1120px, calc(100vw - 326px)); }
-  #ecwid_body:has(#sm-support, #tile-contact-us-ZNGYK5, #sm-install-library) .smi-ai-launcher,
-  #ecwid_body:has(#sm-support, #tile-contact-us-ZNGYK5, #sm-install-library) #tile-contacts-widget:has(.ins-contacts-widget__collapsed) .ins-contacts-widget__button {
-    width: 143px;
-    min-height: 48px;
-    padding: 9px 4px;
-    gap: 5px;
-    font-size: 13px;
-  }
-  #ecwid_body:has(#sm-support, #tile-contact-us-ZNGYK5, #sm-install-library) .smi-ai-launcher,
-  #ecwid_body:has(#sm-support, #tile-contact-us-ZNGYK5, #sm-install-library) #tile-contacts-widget:has(.ins-contacts-widget__collapsed) { right: 12px; }
-}
-
-/* The shared widgets own their colors. Keep the actions in their native
-   tab order and fit them in one row when there is no right gutter. */
-@media (max-width: 1319px) {
-  html:has(#sm-support, #tile-contact-us-ZNGYK5, #sm-install-library) { scroll-padding-bottom: calc(80px + env(safe-area-inset-bottom, 0px)); }
-  body:has(#sm-support .sh-wrap, #tile-contact-us-ZNGYK5, #sm-install-library):has(.smi-ai-launcher:not([hidden]))::after {
-    content: "";
-    position: fixed;
-    pointer-events: none;
-    inset: auto 0 0;
-    height: calc(68px + env(safe-area-inset-bottom, 0px));
-    background: white;
-    border-top: 1px solid #dce0e4;
-    z-index: 998;
-  }
-  #ecwid_body:has(#sm-support, #tile-contact-us-ZNGYK5, #sm-install-library) :is(.smi-ai-launcher, #tile-contacts-widget:has(.ins-contacts-widget__collapsed)) {
-    width: min(175px, calc(50% - 16px));
-    bottom: calc(10px + env(safe-area-inset-bottom, 0px)) !important;
-    z-index: 999;
-  }
-  #ecwid_body:has(#sm-support, #tile-contact-us-ZNGYK5, #sm-install-library) .smi-ai-launcher {
-    right: calc(50% + 4px);
-    min-height: 48px;
-    padding: 9px 4px;
-    gap: 5px;
-    font-size: 14px;
-    box-shadow: none;
-  }
-  #ecwid_body:has(#sm-support, #tile-contact-us-ZNGYK5, #sm-install-library) #tile-contacts-widget:has(.ins-contacts-widget__collapsed) {
-    left: calc(50% + 4px);
-    right: auto;
-  }
-  #ecwid_body:has(#sm-support, #tile-contact-us-ZNGYK5, #sm-install-library) #tile-contacts-widget:has(.ins-contacts-widget__collapsed) .ins-contacts-widget__button {
-    width: min(175px, calc(50vw - 16px));
-    height: auto;
-    min-height: 48px;
-    padding: 9px 4px;
-    font-size: 14px;
-    box-shadow: none;
-  }
-}
-/* The storefront hides both controls when the mobile menu or footer is visible. */
-@media (max-width: 1199px) {
-  html.sm-footer-in-view body:has(#sm-support, #tile-contact-us-ZNGYK5, #sm-install-library)::after,
-  body:has(#sm-support, #tile-contact-us-ZNGYK5, #sm-install-library):has(.ins-tile--header.ins-tile--open-menu)::after { display: none; }
-}
-@media (min-width: 1200px) and (max-width: 1319px) {
-  body:has(#sm-support, #tile-contact-us-ZNGYK5, #sm-install-library) #ec-instantsite-website { padding-bottom: calc(68px + env(safe-area-inset-bottom, 0px)); }
-}
-@media (max-width: 365px) {
-  #ecwid_body:has(#sm-support, #tile-contact-us-ZNGYK5, #sm-install-library) .smi-ai-launcher { font-size: 13px; }
-  #ecwid_body:has(#sm-support, #tile-contact-us-ZNGYK5, #sm-install-library) .smi-ai-launcher svg { width: 17px; }
 }
 
 /* Contact and installation pages share the Support page's content width.
