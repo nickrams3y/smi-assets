@@ -23,7 +23,11 @@ async function scenario(fault){
      location:{origin,pathname:phase?'/products':'/products/cart',hash:phase||fault==='plain'?'':'#smi-continue='+'a'.repeat(64),replace:path=>redirects.push(path)},
      history:{replaceState(){}},sessionStorage:{getItem:k=>storage.get(k),setItem:(k,v)=>storage.set(k,v),removeItem:k=>storage.delete(k)},
      setTimeout(fn,n){if(n<25000){now+=n;queueMicrotask(fn)}},clearTimeout(){},
-     Ecwid:{Cart:{get:ok=>ok(cart),setAddress(a,ok){cart.shippingPerson=a;prefill.push('address');ok()},setCustomerEmail(e,ok){prefill.push('email');ok()}}},
+     Ecwid:{Cart:{get:ok=>ok(cart),setAddress(a,ok,fail){
+       if(fault==='setterFailed')return fail()
+       if(fault!=='hidden')cart.shippingPerson=fault==='conflict'?{street:'2 Other St'}:a
+       prefill.push('address');ok()
+     },setCustomerEmail(e,ok){prefill.push('email');ok()}}},
      async fetch(url,opts){
        assert.equal(url,'https://checkout.simplymichigan.co/nmi/continue')
        assert.equal(opts.credentials,'include');assert.equal(opts.redirect,'error')
@@ -45,13 +49,13 @@ async function scenario(fault){
    await page()
  }
  assert.equal(storage.size,0)
- if(!fault){
+ if(!fault||fault==='hidden'){
    assert.deepEqual(posted,['start','profile']);assert.deepEqual(prefill,['address','email'])
    assert.equal(alerts.length,0)
  }else{
-   assert.deepEqual(prefill,[])
+   assert.deepEqual(prefill,fault==='conflict'?['address','email']:[])
    assert.equal(alerts.length,fault==='plain'?0:1)
-   assert.equal(posted.length,fault==='plain'?0:1)
+   assert.equal(posted.length,fault==='plain'?0:['setterFailed','conflict'].includes(fault)?2:1)
  }
 }
-for(const fault of ['', 'plain','changed','denied','stale','option'])test('Storefront continuation '+(fault||'once'),()=>scenario(fault))
+for(const fault of ['','hidden','setterFailed','conflict','plain','changed','denied','stale','option'])test('Storefront continuation '+(fault||'once'),()=>scenario(fault))

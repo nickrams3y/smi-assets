@@ -2375,6 +2375,14 @@ SMI_DOM_RUNNER.add(function(){
  var slot='smi.cart.continue.v1',pending;
  try{pending=sessionStorage.getItem(slot);}catch(e){if(!ticket)return;}
  if(!ticket&&!pending)return;
+ if(!ticket){
+   try{
+     if(!/^\/products(?:\/cart)?\/?$/.test(location.pathname)||JSON.parse(pending).expires<=Date.now()){
+       sessionStorage.removeItem(slot);
+       return;
+     }
+   }catch(e){return;}
+ }
  if(window.smiCartContinue)return;
  window.smiCartContinue=true;
  var limit=Date.now()+25000;
@@ -2446,8 +2454,11 @@ SMI_DOM_RUNNER.add(function(){
    await apply('setAddress',profile.address);
    await apply('setCustomerEmail',profile.email);
    var after=await read();
+   // Ecwid may expose shippingPerson only on the delivery page. Require
+   // both successful setters and reject any visible conflicting address.
+   // Payment intake compares the full signed and current order independently.
    check(after.cartId===fresh.cartId&&lines(after.items)===lines(move.items)&&
-     after.shippingPerson&&after.shippingPerson.street===profile.address.street);
+     (!after.shippingPerson||after.shippingPerson.street===profile.address.street));
    panel.close();
    panel.remove();
    var input=document.querySelector('input[name=email]');
