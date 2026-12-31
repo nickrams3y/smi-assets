@@ -26,7 +26,7 @@ for (const guide of guides) {
 }
 
 for (const test of [
-  'tests/cart-options.cjs', 'tests/product-options.cjs', 'tests/finder-mkx.cjs',
+  'tests/continue-cart.cjs', 'tests/cart-options.cjs', 'tests/product-options.cjs', 'tests/finder-mkx.cjs',
   'tests/finder-startup.cjs', 'tests/finder-super-duty.cjs', 'tests/price-promo.cjs', 'support/tests/catalog.cjs',
   'support/tests/search.cjs', 'troubleshoot/tests/routing.cjs',
 ]) run(test);
