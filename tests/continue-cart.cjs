@@ -20,7 +20,7 @@ async function scenario(fault){
    const panel={style:{},setAttribute(){},addEventListener(){},showModal(){this.open=true},close(){this.open=false},remove(){},appendChild(){alerts.push(true)},focus(){}}
    const context={
      Date:{now:()=>now},document:{body:{appendChild(){}},createElement:()=>panel,querySelector:()=>({focus(){}})},
-     location:{origin,pathname:phase?'/products':'/products/cart',hash:phase||fault==='plain'?'':'#smi-continue='+'a'.repeat(64),replace:path=>redirects.push(path)},
+     location:{origin,pathname:phase||fault==='sameDocument'?'/products':'/products/cart',search:'',hash:phase||fault==='plain'?'':'#smi-continue='+'a'.repeat(64),replace:path=>redirects.push(path)},
      history:{replaceState(){}},sessionStorage:{getItem:k=>storage.get(k),setItem:(k,v)=>storage.set(k,v),removeItem:k=>storage.delete(k)},
      setTimeout(fn,n){if(n<25000){now+=n;queueMicrotask(fn)}},clearTimeout(){},
      Ecwid:{Cart:{get:ok=>ok(cart),setAddress(a,ok,fail){
@@ -44,12 +44,13 @@ async function scenario(fault){
  await page()
  if(redirects.length){
    assert.equal(redirects.length,1)
+   if(fault==='sameDocument')assert.equal(new URL(redirects[0],origin).search,'?resume=1')
    assert.deepEqual(JSON.parse(decodeURIComponent(redirects[0].split('create=')[1])),{products:items,gotoCheckout:false})
    phase++
    await page()
  }
  assert.equal(storage.size,0)
- if(!fault||fault==='hidden'){
+ if(!fault||fault==='hidden'||fault==='sameDocument'){
    assert.deepEqual(posted,['start','profile']);assert.deepEqual(prefill,['address','email'])
    assert.equal(alerts.length,0)
  }else{
@@ -58,4 +59,4 @@ async function scenario(fault){
    assert.equal(posted.length,fault==='plain'?0:['setterFailed','conflict'].includes(fault)?2:1)
  }
 }
-for(const fault of ['','hidden','setterFailed','conflict','plain','changed','denied','stale','option'])test('Storefront continuation '+(fault||'once'),()=>scenario(fault))
+for(const fault of ['','sameDocument','hidden','setterFailed','conflict','plain','changed','denied','stale','option'])test('Storefront continuation '+(fault||'once'),()=>scenario(fault))

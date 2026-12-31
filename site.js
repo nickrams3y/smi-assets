@@ -2433,7 +2433,9 @@ SMI_DOM_RUNNER.add(function(){
      sessionStorage.setItem(slot,JSON.stringify({expires:Date.now()+60000,cart:before.cartId,
        items:transfer.items,challenge:transfer.challenge}));
      var code=encodeURIComponent(JSON.stringify({products:transfer.items,gotoCheckout:false}));
-     location.replace('/products#!/~/cart/create='+code);
+     // Changing only a fragment would leave this document and dialog in place.
+     var base=location.pathname==='/products'&&!location.search?'/products?resume=1':'/products';
+     location.replace(base+'#!/~/cart/create='+code);
      return;
    }
    var move=JSON.parse(pending);
