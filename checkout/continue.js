@@ -59,10 +59,11 @@
      history.replaceState(history.state,'',location.pathname+location.search);
      var before=await read();
      while(!before.cartId||!before.id){await delay(200);before=await read();}
-     var transfer=await request({step:'start',challenge:ticket[1],id:before.id});
+     var sourceId=before.id,sourceCart=before.cartId;
+     var transfer=await request({step:'start',challenge:ticket[1],id:sourceId,notes:typeof Ecwid.Cart.setOrderComments==='function'});
      var current=await read();
-     check(current.id===before.id&&current.cartId===before.cartId&&lines(current.items)===lines(transfer.items));
-     sessionStorage.setItem(slot,JSON.stringify({expires:Date.now()+60000,cart:before.cartId,
+     check(current.id===sourceId&&current.cartId===sourceCart&&lines(current.items)===lines(transfer.items));
+     sessionStorage.setItem(slot,JSON.stringify({expires:Date.now()+60000,cart:sourceCart,
        items:transfer.items,challenge:transfer.challenge}));
      var code=encodeURIComponent(JSON.stringify({products:transfer.items,gotoCheckout:false}));
      // Changing only a fragment would leave this document and dialog in place.
@@ -79,19 +80,26 @@
    while(!fresh.cartId||fresh.cartId===move.cart||fresh.id||lines(fresh.items)!==lines(move.items)){
      await delay(250);fresh=await read();
    }
+   var replacementCart=fresh.cartId;
    var profile=await request({step:'profile',challenge:move.challenge});
    async function apply(method,value){
      var c=await read();
-     check(!c.id&&c.cartId===fresh.cartId&&lines(c.items)===lines(move.items));
+     check(!c.id&&c.cartId===replacementCart&&lines(c.items)===lines(move.items));
      await new Promise(function(ok,fail){Ecwid.Cart[method](value,ok,fail);});
    }
    await apply('setAddress',profile.address);
+   // The private profile is redeemed only after cart replacement. Keep free
+   // text out of the cart link, session storage, logs and markup.
+   if(profile.orderComments!=null){
+     check(typeof profile.orderComments==='string'&&profile.orderComments.length>0);
+     await apply('setOrderComments',profile.orderComments);
+   }
    await apply('setCustomerEmail',profile.email);
    var after=await read();
    // Ecwid may expose shippingPerson only on the delivery page. Require
    // both successful setters and reject any visible conflicting address.
    // Payment intake compares the full signed and current order independently.
-   check(after.cartId===fresh.cartId&&lines(after.items)===lines(move.items)&&
+   check(after.cartId===replacementCart&&lines(after.items)===lines(move.items)&&
      (!after.shippingPerson||after.shippingPerson.street===profile.address.street));
    panel.close();
    panel.remove();

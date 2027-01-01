@@ -10,6 +10,8 @@ const before={id:'12',cartId:'a',items:[{product:{id:9},quantity:2,options:items
 const after={...before,id:null,cartId:'b'}
 async function scenario(fault){
  const storage=new Map(),posted=[],redirects=[],prefill=[],alerts=[]
+ const note='Private hint 🔑 café\n<test> & https://example.invalid/'
+ const withNote=fault.startsWith('note')
  let phase=0
  const page=async()=>{
    const cart=structuredClone(phase?after:before)
@@ -21,19 +23,26 @@ async function scenario(fault){
    const context={
      Date:{now:()=>now},document:{body:{appendChild(){}},createElement:()=>panel,querySelector:()=>({focus(){}})},
      location:{origin,pathname:phase||fault==='sameDocument'?'/products':'/products/cart',search:'',hash:phase||fault==='plain'?'':'#smi-continue='+'a'.repeat(64),replace:path=>redirects.push(path)},
-     history:{replaceState(){}},sessionStorage:{getItem:k=>storage.get(k),setItem:(k,v)=>storage.set(k,v),removeItem:k=>storage.delete(k)},
+     history:{replaceState(){}},sessionStorage:{getItem:k=>storage.get(k),setItem:(k,v)=>{assert.ok(!v.includes('Private hint'));storage.set(k,v)},removeItem:k=>storage.delete(k)},
      setTimeout(fn,n){if(n<25000){now+=n;queueMicrotask(fn)}},clearTimeout(){},
      Ecwid:{Cart:{get:ok=>ok(cart),setAddress(a,ok,fail){
        if(fault==='setterFailed')return fail()
        if(fault!=='hidden')cart.shippingPerson=fault==='conflict'?{street:'2 Other St'}:a
        prefill.push('address');ok()
+     },setOrderComments(value,ok,fail){
+       assert.equal(value,note)
+       if(fault==='noteFailed')return fail()
+       if(fault==='noteSwapped')cart.cartId='another'
+       prefill.push('note');ok()
      },setCustomerEmail(e,ok){prefill.push('email');ok()}}},
      async fetch(url,opts){
        assert.equal(url,'https://checkout.simplymichigan.co/nmi/continue')
        assert.equal(opts.credentials,'include');assert.equal(opts.redirect,'error')
        const input=JSON.parse(opts.body)
+       assert.ok(!opts.body.includes('Private hint'))
+       if(!phase)assert.equal(input.notes,true)
        posted.push(input.step)
-       return {ok:fault!=='denied',json:async()=>phase?{email:'example@example.invalid',address:{street:'1 Test St'}}:{items,challenge:'b'.repeat(64)}}
+       return {ok:fault!=='denied',json:async()=>phase?{email:'example@example.invalid',address:{street:'1 Test St'},orderComments:withNote?(fault==='noteInvalid'?{}:note):undefined}:{items,challenge:'b'.repeat(64)}}
      }
    }
    context.window=context.self=context.top=context
@@ -50,7 +59,11 @@ async function scenario(fault){
    await page()
  }
  assert.equal(storage.size,0)
- if(!fault||fault==='hidden'||fault==='sameDocument'){
+ if(withNote){
+   assert.deepEqual(posted,['start','profile'])
+   assert.deepEqual(prefill,fault==='noteOk'?['address','note','email']:fault==='noteSwapped'?['address','note']:['address'])
+   assert.equal(alerts.length,fault==='noteOk'?0:1)
+ }else if(!fault||fault==='hidden'||fault==='sameDocument'){
    assert.deepEqual(posted,['start','profile']);assert.deepEqual(prefill,['address','email'])
    assert.equal(alerts.length,0)
  }else{
@@ -59,4 +72,4 @@ async function scenario(fault){
    assert.equal(posted.length,fault==='plain'?0:['setterFailed','conflict'].includes(fault)?2:1)
  }
 }
-for(const fault of ['','sameDocument','hidden','setterFailed','conflict','plain','changed','denied','stale','option'])test('Storefront continuation '+(fault||'once'),()=>scenario(fault))
+for(const fault of ['noteOk','noteFailed','noteSwapped','noteInvalid','','sameDocument','hidden','setterFailed','conflict','plain','changed','denied','stale','option'])test('Storefront continuation '+(fault||'once'),()=>scenario(fault))
