@@ -87,7 +87,11 @@ for (const engine of ['chromium', 'webkit']) {
           for (const [offer, amount] of [['MITTEN5', '5%'], ['MITTEN10', '10%']]) {
             if (offer === 'MITTEN10') await selectSku(page, 'K3-NON');
             assert.equal(await code(page), offer);
-            assert.equal(await page.locator('.sm-price-ticket__amount').innerText(), amount);
+            assert.equal(await page.locator('.sm-price-promo__label').innerText(), amount + ' off at checkout');
+            assert.equal(await page.locator('.sm-price-promo__code').innerText(), offer);
+            assert.equal(await page.locator('.sm-price-promo__tag[aria-hidden=true]').count(), 1);
+            assert.equal(await css(page, ticket, 'background-color'), 'rgb(255, 244, 235)');
+            assert.equal(await css(page, ticket + ' button', 'background-color'), 'rgb(168, 53, 11)');
             assert.equal(await page.getByRole('button', { name: 'Copy coupon code ' + offer }).count(), 1);
             assert.equal(await css(page, box, 'display'), 'grid');
             assert.equal(await page.locator('[itemprop=price]').innerText(), '$849.00');

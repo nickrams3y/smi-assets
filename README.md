@@ -163,6 +163,6 @@ The two largest instruction PDFs were optimized by recompressing embedded JPEG p
 
 ## Product coupon notices
 
-The price box reads announcements such as “Save 10% on most items with code MITTEN10” or “Use code MITTEN10 for 10% off”. The MITTEN ticket shows 5% with MITTEN5 on K12 and K12E, and 10% with MITTEN10 on listed products only. AP4-12 is a module. Missing or unlisted SKUs, incorrect MITTEN rates and retired Black Friday and Holiday codes get no ticket. Removing the announcement removes the ticket. Other promotions retain the gray fallback.
+The price box reads announcements such as “Save 10% on most items with code MITTEN10” or “Use code MITTEN10 for 10% off”. The orange MITTEN price tag shows 5% with MITTEN5 on K12 and K12E, and 10% with MITTEN10 on listed products only. AP4-12 is a module. Missing or unlisted SKUs, incorrect MITTEN rates and retired Black Friday and Holiday codes get no ticket. Removing the announcement removes the ticket. Other promotions retain the gray fallback.
 
 Ecwid controls redemption. Recheck both product lists and rates before changing the announcement. Setting PRICE_PROMO_THEME to "gray" changes the presentation only. Test with `node tests/price-promo.cjs` and `node --test tests/price-promo-lifecycle.cjs` (Playwright, Chrome and WebKit).

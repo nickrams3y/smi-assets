@@ -5246,61 +5246,46 @@ html.sm-product-pending #tile-product-details .product-details__sidebar::before{
 #tile-product-details .sm-accessory-fit thead th { background: #f5f6f3; }
 #tile-product-details .sm-accessory-fit details p { margin: 0; padding: 12px; }
 
-/* MITTEN ticket. Keep the discount, checkout hint and copy action together. */
-.sm-price-promo--mitten {
- --sm-ticket-stub-width: 80px;
- container-type: inline-size;
- --sm-ticket-mask: radial-gradient(circle at var(--sm-ticket-stub-width) top, transparent 4px, black 5px) top / 100% 51% no-repeat,
-                   radial-gradient(circle at var(--sm-ticket-stub-width) bottom, transparent 4px, black 5px) bottom / 100% 51% no-repeat;
- -webkit-mask: var(--sm-ticket-mask);
- mask: var(--sm-ticket-mask);
+/* MITTEN price tag. Fit the product column independently of viewport size. */
+.sm-price-promo--mitten { container: sm-mitten / inline-size; }
+.sm-price-promo--mitten .sm-price-promo__tag {
+ flex: none;
+ color: #a8350b;
 }
-.product-details__product-price-row .sm-price-promo--mitten .sm-price-ticket__discount {
- gap: 1px !important;
- padding: 10px 3px !important;
- background: #ff743f !important;
- border-right: 1px dashed #713419 !important;
+.sm-price-promo--mitten .sm-price-promo__terms {
+ flex: 1;
+ min-width: 0;
+ text-align: left;
+ white-space: normal;
+ overflow-wrap: anywhere;
 }
-.product-details__product-price-row .sm-price-promo--mitten .sm-price-ticket__amount {
- font-size: 28px !important;
- color: #17191d !important;
-}
-.product-details__product-price-row .sm-price-promo--mitten .sm-price-ticket__off {
- letter-spacing: .14em !important;
- color: #17191d !important;
-}
-.product-details__product-price-row .sm-price-promo--mitten .sm-price-ticket__details {
- display: flex !important;
- align-items: center;
- justify-content: space-between;
- flex-wrap: wrap;
- gap: 8px;
- padding: 11px 14px !important;
-}
-.sm-price-promo--mitten .sm-price-ticket__terms { min-width: 0; text-align: left; }
-.product-details__product-price-row .sm-price-promo--mitten .sm-price-ticket__code {
+.sm-price-promo--mitten .sm-price-promo__label {
  display: block;
- font-size: 20px !important;
- letter-spacing: .025em !important;
- line-height: 1.25 !important;
- color: #fff !important;
+ margin-bottom: 2px;
+ font-size: 14px;
+ font-weight: 650;
+ line-height: 1.3;
+ color: #a8350b;
+}
+.sm-price-promo--mitten .sm-price-promo__code {
+ display: block;
+ font-size: 20px;
+ font-weight: 700;
+ letter-spacing: .025em;
+ line-height: 1.22;
+ color: #20252b;
  user-select: all;
 }
-.product-details__product-price-row .sm-price-promo--mitten .sm-price-ticket__label {
- margin-top: 2px;
- font-size: 13px !important;
- font-weight: 400 !important;
- letter-spacing: 0 !important;
- color: #d2d8df !important;
-}
-.sm-price-promo--mitten .sm-price-promo__copy { min-width: 76px; cursor: pointer; }
 .sm-price-promo--mitten .sm-price-promo__copy:hover { filter: brightness(.91); }
-.sm-price-promo--mitten .sm-price-promo__copy:focus-visible { outline: 2px solid #ff9467 !important; outline-offset: 3px; }
-@container (max-width: 310px) {
- .product-details__product-price-row .sm-price-promo--mitten .sm-price-ticket__details { gap: 4px; padding: 10px 8px !important; }
- .product-details__product-price-row .sm-price-promo--mitten .sm-price-ticket__code { font-size: 17px !important; }
- .product-details__product-price-row .sm-price-promo--mitten .sm-price-ticket__label { font-size: 12px !important; }
- .sm-price-promo--mitten .sm-price-promo__copy { min-width: 68px; }
+.sm-price-promo--mitten .sm-price-promo__copy:focus-visible { outline: 3px solid #1664c3 !important; outline-offset: 3px; }
+@container sm-mitten (max-width: 285px) {
+ .sm-price-promo--mitten .sm-price-promo__tag { width: 22px; height: 22px; }
+ .sm-price-promo--mitten .sm-price-promo__label { font-size: 12px; }
+ .sm-price-promo--mitten .sm-price-promo__code { font-size: 17px; }
+ .sm-price-promo--mitten .sm-price-promo__copy { --sm-copy-width: 65px; }
+}
+@container sm-mitten (max-width: 225px) {
+ .sm-price-promo--mitten .sm-price-promo__tag { display: none; }
 }
 
 /* Let the store page fill the viewport once, including its branded footer. */
