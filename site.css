@@ -5246,30 +5246,62 @@ html.sm-product-pending #tile-product-details .product-details__sidebar::before{
 #tile-product-details .sm-accessory-fit thead th { background: #f5f6f3; }
 #tile-product-details .sm-accessory-fit details p { margin: 0; padding: 12px; }
 
-/* Compact evergreen holiday ticket. The original gray coupon remains available. */
-.sm-price-promo--evergreen {
- --sm-ticket-stub-width: 84px;
- /* Center the cuts on the perforation, including the outer border. */
- --sm-ticket-seam: calc(var(--sm-ticket-stub-width) + .5px);
- --sm-ticket-mask: radial-gradient(circle at var(--sm-ticket-seam) top, transparent 4px, black 5px) top / 100% 51% no-repeat,
-                   radial-gradient(circle at var(--sm-ticket-seam) bottom, transparent 4px, black 5px) bottom / 100% 51% no-repeat;
+/* MITTEN ticket. Keep the discount, checkout hint and copy action together. */
+.sm-price-promo--mitten {
+ --sm-ticket-stub-width: 80px;
+ container-type: inline-size;
+ --sm-ticket-mask: radial-gradient(circle at var(--sm-ticket-stub-width) top, transparent 4px, black 5px) top / 100% 51% no-repeat,
+                   radial-gradient(circle at var(--sm-ticket-stub-width) bottom, transparent 4px, black 5px) bottom / 100% 51% no-repeat;
  -webkit-mask: var(--sm-ticket-mask);
  mask: var(--sm-ticket-mask);
 }
-.product-details__product-price-row .sm-price-promo--evergreen .sm-price-ticket__discount {
- position: relative;
- gap: 2px !important;
- padding: 8px 4px !important;
- background: repeating-linear-gradient(90deg,transparent 0 17px,#dcb77724 17px 18px,transparent 18px 22px,#081d1755 22px 29px),
-             repeating-linear-gradient(0deg,transparent 0 18px,#b5b58228 18px 19px,#0d221e55 19px 27px),#13372e !important;
- border-right: 1px dashed #acc0a8 !important;
+.product-details__product-price-row .sm-price-promo--mitten .sm-price-ticket__discount {
+ gap: 1px !important;
+ padding: 10px 3px !important;
+ background: #ff743f !important;
+ border-right: 1px dashed #713419 !important;
 }
-.product-details__product-price-row .sm-price-promo--evergreen .sm-price-ticket__amount { font-size: 28px !important; color: #fbdeb0 !important; }
-.product-details__product-price-row .sm-price-promo--evergreen .sm-price-ticket__details { padding: 8px 12px !important; }
-.product-details__product-price-row .sm-price-promo--evergreen .sm-price-ticket__label { display: flex !important; gap: 6px; align-items: center; color: #fffaf0 !important; }
-.product-details__product-price-row .sm-price-promo--evergreen .sm-price-ticket__code-row { margin: 3px 0 0 !important; }
-.product-details__product-price-row .sm-price-promo--evergreen .sm-price-ticket__code { color: #f5cea0 !important; }
-.sm-price-promo--evergreen .sm-price-promo__copy:focus-visible { outline: 2px solid #f5cea0; outline-offset: 2px; }
+.product-details__product-price-row .sm-price-promo--mitten .sm-price-ticket__amount {
+ font-size: 28px !important;
+ color: #17191d !important;
+}
+.product-details__product-price-row .sm-price-promo--mitten .sm-price-ticket__off {
+ letter-spacing: .14em !important;
+ color: #17191d !important;
+}
+.product-details__product-price-row .sm-price-promo--mitten .sm-price-ticket__details {
+ display: flex !important;
+ align-items: center;
+ justify-content: space-between;
+ flex-wrap: wrap;
+ gap: 8px;
+ padding: 11px 14px !important;
+}
+.sm-price-promo--mitten .sm-price-ticket__terms { min-width: 0; text-align: left; }
+.product-details__product-price-row .sm-price-promo--mitten .sm-price-ticket__code {
+ display: block;
+ font-size: 20px !important;
+ letter-spacing: .025em !important;
+ line-height: 1.25 !important;
+ color: #fff !important;
+ user-select: all;
+}
+.product-details__product-price-row .sm-price-promo--mitten .sm-price-ticket__label {
+ margin-top: 2px;
+ font-size: 13px !important;
+ font-weight: 400 !important;
+ letter-spacing: 0 !important;
+ color: #d2d8df !important;
+}
+.sm-price-promo--mitten .sm-price-promo__copy { min-width: 76px; cursor: pointer; }
+.sm-price-promo--mitten .sm-price-promo__copy:hover { filter: brightness(.91); }
+.sm-price-promo--mitten .sm-price-promo__copy:focus-visible { outline: 2px solid #ff9467 !important; outline-offset: 3px; }
+@container (max-width: 310px) {
+ .product-details__product-price-row .sm-price-promo--mitten .sm-price-ticket__details { gap: 4px; padding: 10px 8px !important; }
+ .product-details__product-price-row .sm-price-promo--mitten .sm-price-ticket__code { font-size: 17px !important; }
+ .product-details__product-price-row .sm-price-promo--mitten .sm-price-ticket__label { font-size: 12px !important; }
+ .sm-price-promo--mitten .sm-price-promo__copy { min-width: 68px; }
+}
 
 /* Let the store page fill the viewport once, including its branded footer. */
 #ecwid-products .ec-store__cart-page .ec-footer {
