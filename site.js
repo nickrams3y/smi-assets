@@ -1008,9 +1008,9 @@ function bannerPromo(text){
  var savingsFirst=text.match(/save\s+(\d+(?:\.\d+)?%)[^%]*?\b(?:with|use)\s+code\s+([a-z0-9_-]+)/i);
  return savingsFirst?{code:savingsFirst[2].toUpperCase(),amount:savingsFirst[1]}:null;
 }
-// Holiday eligibility mirrors the product limits on the two Ecwid coupons.
-var PRICE_PROMO_THEME="evergreen";
-var holidayTenSkus=new Set([
+// Match the MITTEN product restrictions in Ecwid. A 12-inch module is not a kit.
+var PRICE_PROMO_THEME="mitten";
+var mittenTenSkus=new Set([
  "K48-F13", "K48-F15", "1617-APIM-BASE", "K48-FS17", "K48-F18", "K48-M15", "K48-M19",
  "K48-R19", "K48-SD20", "UPD-S3", "H48-13", "H48-15", "H48-18",
  "GLS-8", "AMP", "ADP-WL", "ACM", "REP-DIG", "ELM-USB",
@@ -1019,16 +1019,17 @@ var holidayTenSkus=new Set([
  "ADJ-SHIP", "SM-STK", "CARE", "CARE-UPD", "Bottle", "ACC-S3",
  "HUB", "BRK3", "SCR3-R", "SCR3-S", "GPS-S3", "PRG-S3",
  "USBEX-A", "USBEX-B", "HUB-CW", "BRK4", "SCR4-K", "SCR42",
- "USBC", "SVC-REQ", "00001"
+ "USBC", "SVC-REQ", "SVC-EXPRESS", "00001"
 ]);
 function productCoupon(announcement,sku){
- if(!announcement || /^(BF26|BF26-12)$/.test(announcement.code))return null;
- if(announcement.code!=="HOLIDAY10" && announcement.code!=="HOLIDAY5")return announcement;
- if(sku==="K12")return {code:"HOLIDAY5",amount:"5%"};
- return holidayTenSkus.has(sku)?{code:"HOLIDAY10",amount:"10%"}:null;
+ if(!announcement || /^(BF26|BF26-12|HOLIDAY10|HOLIDAY5)$/.test(announcement.code))return null;
+ if(announcement.code!=="MITTEN10" && announcement.code!=="MITTEN5")return announcement;
+ if(announcement.amount!==(announcement.code==="MITTEN10"?"10%":"5%"))return null;
+ if(sku==="K12" || sku==="K12E")return {code:"MITTEN5",amount:"5%"};
+ return mittenTenSkus.has(sku)?{code:"MITTEN10",amount:"10%"}:null;
 }
 function pricePromoTheme(code){
- return PRICE_PROMO_THEME==="evergreen" && /^(HOLIDAY10|HOLIDAY5)$/.test(code)?"evergreen":"gray";
+ return PRICE_PROMO_THEME==="mitten" && /^(MITTEN10|MITTEN5)$/.test(code)?"mitten":"gray";
 }
 // Ecwid may detach a price box and reuse it later. Keep only our current ticket.
 var currentPricePromo = null;
@@ -1061,9 +1062,9 @@ function pricePromo(){
  if (promo.dataset.code === offer.code && promo.dataset.amount === offer.amount) return;
  promo.dataset.code = offer.code;
  promo.dataset.amount = offer.amount;
- if (theme === "evergreen") {
-  promo.querySelector(".sm-price-ticket__amount").textContent = offer.amount;
-  promo.querySelector(".sm-price-ticket__code").textContent = offer.code;
+ if (theme === "mitten") {
+  promo.querySelector(".sm-price-promo__amount").textContent = offer.amount;
+  promo.querySelector(".sm-price-promo__code").textContent = offer.code;
  } else {
   promo.querySelector(".sm-price-promo__text").textContent = "Extra "+offer.amount+" off with code "+offer.code;
  }
@@ -1074,13 +1075,13 @@ function pricePromo(){
 }
 function createPricePromo(theme){
  var promo = document.createElement("div");
- promo.className = "sm-price-promo" + (theme === "evergreen" ? " sm-price-promo--evergreen" : "");
+ promo.className = "sm-price-promo" + (theme === "mitten" ? " sm-price-promo--mitten" : "");
  promo.setAttribute("role", "note");
  promo.dataset.theme = theme;
-  promo.innerHTML=theme==="evergreen"?
-   '<span class="sm-price-ticket__discount"><span class="sm-price-ticket__amount"></span><span class="sm-price-ticket__off">OFF</span></span>'+
-   '<span class="sm-price-ticket__details"><span class="sm-price-ticket__label"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="m12 2 5 6h-3l5 6h-3l4 5H4l4-5H5l5-6H7zM12 19v3"/></svg>Holiday savings</span>'+
-   '<span class="sm-price-ticket__code-row"><span class="sm-price-ticket__code"></span><button class="sm-price-promo__copy" type="button">Copy</button></span></span>'+
+  promo.innerHTML=theme==="mitten"?
+   '<svg class="sm-price-promo__tag" width="29" height="29" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M3 4a1 1 0 0 1 1-1h8l9 9a1.6 1.6 0 0 1 0 2l-7 7a1.6 1.6 0 0 1-2 0l-9-9Z"/><circle cx="8" cy="8" r="1.5"/></svg>'+
+   '<span class="sm-price-promo__terms"><span class="sm-price-promo__label"><span class="sm-price-promo__amount"></span> off at checkout</span>'+
+   '<span class="sm-price-promo__code"></span></span><button class="sm-price-promo__copy" type="button">Copy</button>'+
    '<span class="sm-price-promo__status" role="status" aria-live="polite"></span>' :'<span class="sm-price-promo__text"></span><button class="sm-price-promo__copy" type="button">Copy</button><span class="sm-price-promo__status" role="status" aria-live="polite"></span>';
  var copy = promo.querySelector(".sm-price-promo__copy");
  var status = promo.querySelector(".sm-price-promo__status");
@@ -1088,9 +1089,9 @@ function createPricePromo(theme){
   if (el) Object.keys(rules).forEach(function(k){el.style.setProperty(k,rules[k],"important")});
  }
  set(promo,{"grid-area":"promotion",display:"flex",width:"100%","max-width":"100%","box-sizing":"border-box","align-items":"center","justify-content":"space-between",gap:"8px","justify-self":"stretch",margin:"0",padding:"7px 9px 7px 12px",color:"#222",background:"#f3f4f6",border:"1px solid #d7d9dd","border-radius":"10px","font-size":"13px","font-weight":"700","line-height":"1.25"});set(promo.querySelector(".sm-price-promo__text"),{"white-space":"normal","min-width":"0"});set(copy,{appearance:"none",flex:"0 0 auto","min-height":"28px",padding:"4px 9px",color:"#222",background:"#fff",border:"1px solid #b9bdc4","border-radius":"7px",font:"inherit","font-size":"12px","line-height":"1.2"});set(status,{position:"absolute",width:"1px",height:"1px",padding:"0",margin:"-1px",overflow:"hidden",clip:"rect(0, 0, 0, 0)","white-space":"nowrap",border:"0"});
- if(theme==="evergreen"){
-  set(promo,{display:"grid","grid-template-columns":"var(--sm-ticket-stub-width, 84px) minmax(0, 1fr)","align-items":"stretch",gap:"0",padding:"0",background:"#193f36",color:"#fffaf0",border:"1px solid #254d43",overflow:"hidden"});
-  set(copy,{"min-height":"32px",padding:"6px 10px",background:"#fff9ef",border:"1px solid #fff9ef","border-radius":"5px",color:"#1c4239","font-size":"13px"});
+ if(theme==="mitten"){
+  set(promo,{"min-height":"70px",gap:"clamp(8px, 3.2%, 11px)",padding:"10px clamp(9px, 3.4%, 12px) 10px clamp(10px, 4.5%, 16px)",background:"#fff4eb",color:"#20252b",border:"1px solid #efb38e","border-radius":"11px"});
+  set(copy,{"min-height":"44px","min-width":"var(--sm-copy-width, 76px)",padding:"8px 9px",background:"#a8350b",border:"0","border-radius":"9px",color:"#fff","font-size":"14px","font-weight":"650"});
  }
  return promo;
 }

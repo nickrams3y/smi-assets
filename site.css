@@ -5246,30 +5246,47 @@ html.sm-product-pending #tile-product-details .product-details__sidebar::before{
 #tile-product-details .sm-accessory-fit thead th { background: #f5f6f3; }
 #tile-product-details .sm-accessory-fit details p { margin: 0; padding: 12px; }
 
-/* Compact evergreen holiday ticket. The original gray coupon remains available. */
-.sm-price-promo--evergreen {
- --sm-ticket-stub-width: 84px;
- /* Center the cuts on the perforation, including the outer border. */
- --sm-ticket-seam: calc(var(--sm-ticket-stub-width) + .5px);
- --sm-ticket-mask: radial-gradient(circle at var(--sm-ticket-seam) top, transparent 4px, black 5px) top / 100% 51% no-repeat,
-                   radial-gradient(circle at var(--sm-ticket-seam) bottom, transparent 4px, black 5px) bottom / 100% 51% no-repeat;
- -webkit-mask: var(--sm-ticket-mask);
- mask: var(--sm-ticket-mask);
+/* MITTEN price tag. Fit the product column independently of viewport size. */
+.sm-price-promo--mitten { container: sm-mitten / inline-size; }
+.sm-price-promo--mitten .sm-price-promo__tag {
+ flex: none;
+ color: #a8350b;
 }
-.product-details__product-price-row .sm-price-promo--evergreen .sm-price-ticket__discount {
- position: relative;
- gap: 2px !important;
- padding: 8px 4px !important;
- background: repeating-linear-gradient(90deg,transparent 0 17px,#dcb77724 17px 18px,transparent 18px 22px,#081d1755 22px 29px),
-             repeating-linear-gradient(0deg,transparent 0 18px,#b5b58228 18px 19px,#0d221e55 19px 27px),#13372e !important;
- border-right: 1px dashed #acc0a8 !important;
+.sm-price-promo--mitten .sm-price-promo__terms {
+ flex: 1;
+ min-width: 0;
+ text-align: left;
+ white-space: normal;
+ overflow-wrap: anywhere;
 }
-.product-details__product-price-row .sm-price-promo--evergreen .sm-price-ticket__amount { font-size: 28px !important; color: #fbdeb0 !important; }
-.product-details__product-price-row .sm-price-promo--evergreen .sm-price-ticket__details { padding: 8px 12px !important; }
-.product-details__product-price-row .sm-price-promo--evergreen .sm-price-ticket__label { display: flex !important; gap: 6px; align-items: center; color: #fffaf0 !important; }
-.product-details__product-price-row .sm-price-promo--evergreen .sm-price-ticket__code-row { margin: 3px 0 0 !important; }
-.product-details__product-price-row .sm-price-promo--evergreen .sm-price-ticket__code { color: #f5cea0 !important; }
-.sm-price-promo--evergreen .sm-price-promo__copy:focus-visible { outline: 2px solid #f5cea0; outline-offset: 2px; }
+.sm-price-promo--mitten .sm-price-promo__label {
+ display: block;
+ margin-bottom: 2px;
+ font-size: 14px;
+ font-weight: 650;
+ line-height: 1.3;
+ color: #a8350b;
+}
+.sm-price-promo--mitten .sm-price-promo__code {
+ display: block;
+ font-size: 20px;
+ font-weight: 700;
+ letter-spacing: .025em;
+ line-height: 1.22;
+ color: #20252b;
+ user-select: all;
+}
+.sm-price-promo--mitten .sm-price-promo__copy:hover { filter: brightness(.91); }
+.sm-price-promo--mitten .sm-price-promo__copy:focus-visible { outline: 3px solid #1664c3 !important; outline-offset: 3px; }
+@container sm-mitten (max-width: 285px) {
+ .sm-price-promo--mitten .sm-price-promo__tag { width: 22px; height: 22px; }
+ .sm-price-promo--mitten .sm-price-promo__label { font-size: 12px; }
+ .sm-price-promo--mitten .sm-price-promo__code { font-size: 17px; }
+ .sm-price-promo--mitten .sm-price-promo__copy { --sm-copy-width: 65px; }
+}
+@container sm-mitten (max-width: 225px) {
+ .sm-price-promo--mitten .sm-price-promo__tag { display: none; }
+}
 
 /* Let the store page fill the viewport once, including its branded footer. */
 #ecwid-products .ec-store__cart-page .ec-footer {

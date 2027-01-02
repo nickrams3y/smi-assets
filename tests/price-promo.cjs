@@ -15,17 +15,25 @@ for(const text of ['No current offer','Save 14%','Use code BF26','Save 10% today
 }
 console.log('Coupon announcement format regressions passed.');
 
-const holiday = {code:'HOLIDAY10',amount:'10%'};
-const offerFor = sku => context.productCoupon(holiday,sku);
-for(const sku of ['K3-NAV','K3-NON','ADP-WL','K48-M15','AP4-NON','AP4-NAV','AP4-12'])assert.equal(offerFor(sku).code,'HOLIDAY10');
-assert.equal(offerFor('K12').code,'HOLIDAY5');
-assert.equal(offerFor('K12').amount,'5%');
-for(const sku of [null,'','UNLISTED'])assert.equal(offerFor(sku),null);
+const mitten = context.bannerPromo('Save 10% on most items with code MITTEN10. Exclusions apply.');
+for(const banner of [mitten,context.bannerPromo('Use code mitten5 for 5% off.')]){
+ const offerFor = sku => context.productCoupon(banner,sku);
+ for(const sku of ['K3-NAV','K3-NON','ADP-WL','K48-M15','AP4-NON','AP4-NAV','AP4-12','SVC-EXPRESS']){
+  assert.equal(offerFor(sku).code,'MITTEN10');
+  assert.equal(offerFor(sku).amount,'10%');
+ }
+ for(const sku of ['K12','K12E']){
+  assert.equal(offerFor(sku).code,'MITTEN5');
+  assert.equal(offerFor(sku).amount,'5%');
+ }
+ for(const sku of [null,'','UNLISTED','GIFT','BRKS1','K12-OTHER'])assert.equal(offerFor(sku),null);
+}
 assert.equal(context.productCoupon(null,'K12'),null);
-assert.equal(context.productCoupon({code:'BF26',amount:'14%'},'K12'),null);
+for(const code of ['BF26','BF26-12','HOLIDAY10','HOLIDAY5','MITTEN5','MITTEN10'])
+ assert.equal(context.productCoupon({code,amount:'14%'},'K12'),null);
 assert.equal(context.productCoupon({code:'HELLOFALL',amount:'10%'},'ADP-WL').code,'HELLOFALL');
-for(const code of ['HOLIDAY10','HOLIDAY5'])assert.equal(context.pricePromoTheme(code),'evergreen');
+for(const code of ['MITTEN10','MITTEN5'])assert.equal(context.pricePromoTheme(code),'mitten');
 assert.equal(context.pricePromoTheme('OTHER'),'gray');
 vm.runInContext('PRICE_PROMO_THEME="gray"',context);
-assert.equal(context.pricePromoTheme('HOLIDAY10'),'gray');
-console.log('Holiday coupon eligibility and gray fallback passed.');
+assert.equal(context.pricePromoTheme('MITTEN10'),'gray');
+console.log('MITTEN coupon eligibility and gray fallback passed.');

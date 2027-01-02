@@ -5,7 +5,7 @@ const path = require('node:path');
 const { chromium, webkit } = require('playwright');
 
 const root = path.join(__dirname, '..');
-const holiday = 'Save 10% on most items with code HOLIDAY10.';
+const mitten = 'Save 10% on most items with code MITTEN10.';
 const gray = 'Use code SPRING for 12% off.';
 const ticket = '.sm-price-promo';
 const sku = '[itemprop=sku]';
@@ -49,7 +49,7 @@ for (const engine of ['chromium', 'webkit']) {
     let browser;
     before(async () => { browser = engine === 'webkit' ? await webkit.launch() : await chromium.launch({ channel: 'chrome' }); });
     after(async () => { await browser?.close(); });
-    for (const width of [1440, 390]) {
+    for (const width of [1440, 390, 320]) {
       describe(width + 'px', () => {
         let page;
         beforeEach(async () => {
@@ -74,20 +74,24 @@ for (const engine of ['chromium', 'webkit']) {
 
         test('eligible → unlisted → eligible releases native layout', async () => {
           const original = await css(page, box, 'display');
-          await announce(page, holiday);
+          await announce(page, mitten);
           await selectSku(page, 'UNLISTED');
           assert.equal(await page.locator(ticket).count(), 0);
           assert.equal(await page.locator(box).getAttribute('data-sm-price-promo-layout'), null);
           assert.equal(await css(page, box, 'display'), original);
           await selectSku(page, 'K3-NAV');
-          assert.equal(await code(page), 'HOLIDAY10');
+          assert.equal(await code(page), 'MITTEN10');
         });
         test('K12 and allowlisted SKU show the correct accessible offer and pricing', async () => {
-          await announce(page, holiday);
-          for (const [offer, amount] of [['HOLIDAY5', '5%'], ['HOLIDAY10', '10%']]) {
-            if (offer === 'HOLIDAY10') await selectSku(page, 'K3-NON');
+          await announce(page, mitten);
+          for (const [offer, amount] of [['MITTEN5', '5%'], ['MITTEN10', '10%']]) {
+            if (offer === 'MITTEN10') await selectSku(page, 'K3-NON');
             assert.equal(await code(page), offer);
-            assert.equal(await page.locator('.sm-price-ticket__amount').innerText(), amount);
+            assert.equal(await page.locator('.sm-price-promo__label').innerText(), amount + ' off at checkout');
+            assert.equal(await page.locator('.sm-price-promo__code').innerText(), offer);
+            assert.equal(await page.locator('.sm-price-promo__tag[aria-hidden=true]').count(), 1);
+            assert.equal(await css(page, ticket, 'background-color'), 'rgb(255, 244, 235)');
+            assert.equal(await css(page, ticket + ' button', 'background-color'), 'rgb(168, 53, 11)');
             assert.equal(await page.getByRole('button', { name: 'Copy coupon code ' + offer }).count(), 1);
             assert.equal(await css(page, box, 'display'), 'grid');
             assert.equal(await page.locator('[itemprop=price]').innerText(), '$849.00');
@@ -99,28 +103,46 @@ for (const engine of ['chromium', 'webkit']) {
             }
           }
         });
+        test('both 12-inch kits get 5%, exclusions clear it and the module gets 10%', async () => {
+          await announce(page, mitten);
+          for (const [item, expected] of [['K12E','MITTEN5'], ['GIFT',null], ['AP4-12','MITTEN10'], ['K12','MITTEN5']]) {
+            await selectSku(page, item);
+            if (!expected) {
+              assert.equal(await page.locator(ticket).count(), 0);
+              continue;
+            }
+            assert.equal(await code(page), expected);
+            const copy = page.getByRole('button', { name: 'Copy coupon code ' + expected });
+            await copy.focus();
+            assert.notEqual(await css(page, ticket + ' button', 'outline-style'), 'none');
+            assert.equal(await page.locator(ticket).evaluate(el => el.scrollWidth <= el.clientWidth &&
+              el.querySelector('button').offsetHeight >= 44 && el.offsetHeight < 90), true);
+          }
+          await announce(page, 'Save 10% with code HOLIDAY10.');
+          assert.equal(await page.locator(ticket).count(), 0);
+        });
         test('announcement removal and insertion via DOM observer', async () => {
-          await announce(page, holiday);
+          await announce(page, mitten);
           await page.locator(banner).evaluate(el => { window.savedBanner = el; el.remove(); });
           await page.locator(ticket).waitFor({ state: 'detached' });
           await page.evaluate(() => document.body.prepend(window.savedBanner));
-          assert.equal(await code(page), 'HOLIDAY5');
+          assert.equal(await code(page), 'MITTEN5');
         });
         test('gray matches a fresh gray ticket across theme transitions', async () => {
           const appearance = () => page.locator(ticket).evaluate(el =>
             ['display','gridTemplateColumns','overflow','backgroundColor','padding','color'].map(p => getComputedStyle(el)[p]));
           await announce(page, gray);
           const initial = await appearance();
-          await announce(page, holiday);
-          const evergreen = await appearance();
+          await announce(page, mitten);
+          const brand = await appearance();
           await announce(page, gray);
           assert.deepEqual(await appearance(), initial);
-          await announce(page, holiday);
-          assert.deepEqual(await appearance(), evergreen);
+          await announce(page, mitten);
+          assert.deepEqual(await appearance(), brand);
         });
         test('discount is visible on an initially ineligible page', async () => {
           await selectSku(page, 'UNLISTED');
-          await announce(page, holiday);
+          await announce(page, mitten);
           assert.equal(await page.locator(discount).isVisible(), true);
           assert.equal(await page.locator('.details-product-price-discount__value').isVisible(), true);
         });
@@ -129,7 +151,7 @@ for (const engine of ['chromium', 'webkit']) {
             window.nativeDiscount = el;
             el.addEventListener('click', () => { window.discountClicked = true; });
           });
-          await announce(page, holiday);
+          await announce(page, mitten);
           assert.equal(await page.locator(discount).isVisible(), false);
           assert.equal(await page.evaluate(() => window.nativeDiscount.isConnected), true);
           await announce(page, '');
@@ -141,19 +163,19 @@ for (const engine of ['chromium', 'webkit']) {
           await page.locator('s').evaluate(el => { el.parentElement.style.cssText = 'margin-left:7px!important;margin-top:2px'; });
           const styles = () => page.locator(box + ', .details-product-price-compare__container').evaluateAll(els => els.map(e => e.style.cssText));
           const initial = await styles();
-          await announce(page, holiday);
+          await announce(page, mitten);
           await announce(page, '');
           assert.deepEqual(await styles(), initial);
         });
         test('Ecwid style updates survive another scan and cleanup', async () => {
-          await announce(page, holiday);
+          await announce(page, mitten);
           await page.locator(box).evaluate(el => el.style.setProperty('column-gap','21px','important'));
           await navigate(page);
           await announce(page, '');
           assert.deepEqual(await page.locator(box).evaluate(el => [el.style.columnGap, el.style.getPropertyPriority('column-gap')]), ['21px','important']);
         });
         test('PayPal replacement and later reuse preserves native styling', async () => {
-          await announce(page, holiday);
+          await announce(page, mitten);
           await page.locator(paypal).evaluate(el => {
             window.oldPayPal = el;
             const other = document.createElement('div');
@@ -167,20 +189,20 @@ for (const engine of ['chromium', 'webkit']) {
           assert.equal(await css(page, paypal, 'grid-area'), 'native');
           assert.equal(await page.locator(paypal).evaluate(el => el.style.getPropertyPriority('grid-area')), 'important');
           await page.locator(paypal).evaluate(el => el.replaceWith(window.oldPayPal));
-          await announce(page, holiday);
+          await announce(page, mitten);
           assert.equal(await css(page, paypal, 'grid-row-start'), 'paypal');
         });
         test('detached price container releases its ticket and can be reused', async () => {
-          await announce(page, holiday);
+          await announce(page, mitten);
           await navigate(page, () => { window.oldBox = document.querySelector('.product-details-module__content'); window.oldBox.remove(); });
           assert.equal(await page.evaluate(() => window.oldBox.querySelector('.sm-price-promo') === null), true);
           await navigate(page, () => document.querySelector('.product-details__product-price-row').append(window.oldBox));
-          assert.equal(await code(page), 'HOLIDAY5');
+          assert.equal(await code(page), 'MITTEN5');
         });
         test('direct replacement and repeated scans settle without coupon mutations', async () => {
-          await announce(page, holiday);
+          await announce(page, mitten);
           await navigate(page, html => { document.querySelector('.product-details__product-price-row').innerHTML = html; }, pricing);
-          assert.equal(await code(page), 'HOLIDAY5');
+          assert.equal(await code(page), 'MITTEN5');
           await page.locator(box).evaluate(el => {
             window.mutations = 0;
             new MutationObserver(records => { window.mutations += records.length; }).observe(el, { subtree:true, childList:true, attributes:true, characterData:true });
@@ -193,24 +215,24 @@ for (const engine of ['chromium', 'webkit']) {
           assert.equal(await page.locator(ticket).count(), 1);
         });
         test('a pending copy from K12 cannot announce the previous offer on the new kit', async () => {
-          await announce(page, holiday);
+          await announce(page, mitten);
           await page.evaluate(() => Object.defineProperty(navigator, 'clipboard', {
             value: { writeText() { return new Promise(resolve => { window.finishCopy = resolve; }); } }
           }));
-          await page.getByRole('button', { name: 'Copy coupon code HOLIDAY5' }).click();
+          await page.getByRole('button', { name: 'Copy coupon code MITTEN5' }).click();
           await selectSku(page, 'K3-NAV');
           await page.evaluate(() => window.finishCopy());
           assert.equal(await page.locator(ticket + ' [role=status]').textContent(), '');
           assert.equal(await page.locator(ticket + ' button').innerText(), 'Copy');
         });
         test('Copy uses the current offer and announces success', async () => {
-          await announce(page, holiday);
+          await announce(page, mitten);
           await selectSku(page, 'ADP-WL');
           // Keep the OS clipboard untouched. Only the clipboard sink is substituted.
           await page.evaluate(() => Object.defineProperty(navigator, 'clipboard', { value: { async writeText(text) { window.copied = text; } } }));
-          await page.getByRole('button', { name: 'Copy coupon code HOLIDAY10' }).click();
-          assert.equal(await page.evaluate(() => window.copied), 'HOLIDAY10');
-          assert.equal(await page.locator(ticket + ' [role=status]').textContent(), 'Code copied: HOLIDAY10');
+          await page.getByRole('button', { name: 'Copy coupon code MITTEN10' }).click();
+          assert.equal(await page.evaluate(() => window.copied), 'MITTEN10');
+          assert.equal(await page.locator(ticket + ' [role=status]').textContent(), 'Code copied: MITTEN10');
         });
       });
     }
